@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from jtj import stats
+from clinjudge.core import stats
 
 
 def test_wilson_known_values():

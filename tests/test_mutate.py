@@ -1,7 +1,12 @@
 import pytest
 
-from jtj.mutate import apply_mutation, apply_mutations
-from jtj.schema import Mutation, ReferenceNote, risk_tier
+from clinjudge.core.variants import apply_error as apply_mutation
+from clinjudge.core.variants import apply_errors
+from clinjudge.studies.clinical_notes.schema import SECTIONS, Mutation, ReferenceNote, risk_tier
+
+
+def apply_mutations(note, mutations):
+    return apply_errors(note.model_dump(), mutations, SECTIONS)
 
 NOTE = ReferenceNote(
     presenting_complaint="Left ankle injury 2 hours ago.",

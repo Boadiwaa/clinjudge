@@ -9,14 +9,14 @@ from types import SimpleNamespace
 import flet as ft
 import pytest
 
-from jtj import protocol
-from jtj.app import components as C
-from jtj.app import theme
-from jtj.app.data import AppData, load
-from jtj.app.main import PAGES
-from jtj.metrics import compute_all
-from jtj.mutate import build_variant_notes, load_cases
-from jtj.schema import TIERS
+from clinjudge.app import components as C
+from clinjudge.app import theme
+from clinjudge.app.data import AppData, load
+from clinjudge.app.main import PAGES
+from clinjudge.core.answer_key import TIERS
+from clinjudge.core.metrics import compute_all
+from clinjudge.core.protocol import markdown
+from clinjudge.studies.clinical_notes import protocol
 
 QUERIES = [{}, {"mode": "explain"}, {"mode": "explain", "error": "case_07_a_e2"}, {"variant": "clean", "mode": "explain"},
            {"type": "LATERALITY"}, {"tier": "High+"}, {"setting": "REMOTE", "mode": "challenge"},
@@ -29,20 +29,25 @@ def make_ctx(data: AppData, narrow=False, dark=False, query=None):
     page = SimpleNamespace(theme_mode=ft.ThemeMode.DARK if dark else ft.ThemeMode.LIGHT,
                            platform_brightness=ft.Brightness.LIGHT)
     return C.Ctx(page=page, data=data, p=theme.DARK if dark else theme.LIGHT, narrow=narrow, go=lambda r: None,
-                 rerender=lambda: None, query=query or {}, state={}, after=[])
+                 rerender=lambda: None, query=query or {}, state={}, after=[],
+                 studies=[("clinical_notes", "Clinical notes"), ("example", "Example")], on_study=lambda s: None)
+
+
+def without_results(d: AppData) -> AppData:
+    return AppData(study=d.study, items=d.items, outputs=d.outputs, summary=d.summary)
 
 
 @pytest.fixture(scope="module")
 def empty():
-    d = load()
-    return AppData(cases=d.cases, notes=d.notes, summary=d.summary)
+    return without_results(load("clinical_notes"))
 
 
 @pytest.fixture(scope="module")
 def full(tmp_path_factory):
     """Synthetic judge outputs: each judge 'finds' a deterministic subset of errors plus one stray flag."""
     tmp = tmp_path_factory.mktemp("outputs")
-    cases = load_cases()
+    d0 = load("clinical_notes")
+    cases = d0.items
     for j, keep in (("J0", 3), ("J1", 2), ("J2", 1)):
         (tmp / j).mkdir()
         for c in cases:
@@ -52,13 +57,8 @@ def full(tmp_path_factory):
                        "rationale": "test"} for i, m in enumerate(v.mutations) if i % keep == 0]
                 fs.append({"type": "UNSPECIFIED", "note_span": "stray flag text for testing", "rationale": "test"})
                 (tmp / j / f"{v.variant_id}.json").write_text(json.dumps({"output": {"findings": fs}}))
-    res = compute_all(cases, tmp, n_boot=50)
-    notes = {}
-    for c in cases:
-        notes.update(build_variant_notes(c))
-    from jtj.metrics import answer_key_summary
-
-    d = AppData(cases=cases, notes=notes, summary=answer_key_summary(cases), metrics=res["metrics"],
+    res = compute_all(d0.study, cases, tmp, n_boot=50)
+    d = AppData(study=d0.study, items=cases, outputs=d0.outputs, summary=d0.summary, metrics=res["metrics"],
                 matches=res["matches"], flags=res["flags"])
     assert d.complete
     return d
@@ -80,12 +80,12 @@ def test_pages_build_with_full_results(full, route):
 
 def test_challenge_reveal_scoring(empty):
     """Marking the sentence with the wrong side and the missing-allergy section catches 2 of 3."""
-    from jtj.app.pages import explorer
-    from jtj.app.data import sentences
+    from clinjudge.app.data import sentences
+    from clinjudge.app.pages import explorer
 
     ctx = make_ctx(empty, query={"case": "case_07", "variant": "a"})
     st = explorer._challenge_state(ctx, "case_07_a")
-    text = empty.notes["case_07_a"]["examination"]
+    text = empty.outputs["case_07_a"]["examination"]
     idx = next(i for i, (a, b) in enumerate(sentences(text)) if "right lateral malleolus" in text[a:b])
     st["marks"].add(("examination", idx))
     st["missing"].add("medications_allergies")
@@ -96,10 +96,10 @@ def test_challenge_reveal_scoring(empty):
 
 
 def test_every_seeded_error_is_locatable_in_its_note(empty):
-    for c in empty.cases:
+    for c in empty.items:
         for v in c.variants:
             for m in v.mutations:
-                spans = [s for s in empty.spans(v.variant_id, m.section) if s.mutation.error_id == m.error_id]
+                spans = [s for s in empty.spans(v.variant_id, m.part) if s.mutation.error_id == m.error_id]
                 assert spans, m.error_id
 
 
@@ -127,7 +127,7 @@ def test_tier_and_text_colours_meet_wcag_aa(pal):
 
 
 def test_protocol_markdown_has_all_sections_and_prompts(empty):
-    md = protocol.markdown(empty.cases)
+    md = markdown(empty.study, empty.items)
     for heading in ("Background", "Related work", "Error taxonomy", "Matching rule", "Sample size",
                     "External validity: why seeded errors", "Limitations", "References"):
         assert f"## {heading}" in md
@@ -150,7 +150,7 @@ def test_related_work_citations_resolve_to_references():
 
 @pytest.mark.parametrize("dark", [False, True], ids=["light", "dark"])
 def test_heatmap_cells_meet_wcag_aa(empty, dark):
-    from jtj.app.pages.scorecard import _cell_color
+    from clinjudge.app.pages.scorecard import _cell_color
 
     ctx = make_ctx(empty, dark=dark)
     for i in range(11):
@@ -163,9 +163,9 @@ def test_web_shell_has_title_preview_and_icons():
     import json
     import re
 
-    assets = Path(__file__).resolve().parents[1] / "src" / "jtj" / "app" / "assets"
+    assets = Path(__file__).resolve().parents[1] / "src" / "clinjudge" / "app" / "assets"
     html = (assets / "index.html").read_text()
-    assert "<title>Judge the Judge</title>" in html and "Flet application" not in html
+    assert f"<title>{C.APP_NAME}</title>" in html and "Flet application" not in html
     for tag in ("og:title", "og:description", "og:image", "twitter:card"):
         assert f'"{tag}"' in html
     local = re.findall(r'(?:href|src)="((?:icons/)?[\w.-]+\.png)"', html)

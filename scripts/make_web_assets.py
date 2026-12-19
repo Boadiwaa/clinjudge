@@ -9,21 +9,25 @@ brand or the public URL; the outputs are committed. Needs Pillow (a dev dependen
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from jtj.app.theme import DARK, LIGHT  # noqa: E402
+from clinjudge.app.components import APP_NAME  # noqa: E402
+from clinjudge.app.theme import DARK, LIGHT  # noqa: E402
 
-ASSETS = Path(__file__).resolve().parents[1] / "src" / "jtj" / "app" / "assets"
+ASSETS = Path(__file__).resolve().parents[1] / "src" / "clinjudge" / "app" / "assets"
 FONTS = ASSETS / "fonts"
-URL = "https://judge-the-judge.fly.dev"
-TITLE = "Judge the Judge"
-DESCRIPTION = ("How well do LLM judges catch errors in AI-written clinical notes? An independent pilot study: "
-               "174 planted errors in 72 notes from synthetic UK consultations, three judge designs, honest "
-               "confidence intervals.")
+URL = os.environ.get("CLINJUDGE_URL", "https://clinjudge.fly.dev")  # placeholder until a deployment exists
+TITLE = APP_NAME
+HEADLINE = "How well do automated judges find errors?"  # draft: to be rewritten by the author
+DESCRIPTION = ("An open-source toolkit for measuring how well LLM judges and automated checks find planted errors "
+               "in clinical AI outputs: notes written from consultations and lab-result explanations for "
+               "patients, with clinician-validated answer keys and honest confidence intervals.")
+CHIPS = ("Clinical notes", "Lab-result explanations", "Open source")
 SS = 4  # supersampling factor for smooth edges
 
 
@@ -73,17 +77,18 @@ def preview_image() -> Image.Image:
     semi = lambda n: ImageFont.truetype(str(FONTS / "Inter-SemiBold.ttf"), n)  # noqa: E731
     img.paste(lg := logo(84), (80, 72), lg)
     d.text((184, 86), TITLE, font=serif(46), fill=DARK.text)
-    d.text((80, 214), "Who checks the checker?", font=serif(82), fill=DARK.text)
-    d.text((80, 330), "How well do LLM judges catch errors in", font=sans(36), fill=DARK.text_muted)
-    d.text((80, 378), "AI-written clinical notes?", font=sans(36), fill=DARK.text_muted)
+    d.text((80, 214), "How well do automated", font=serif(72), fill=DARK.text)
+    d.text((80, 296), "judges find errors?", font=serif(72), fill=DARK.text)
+    d.text((80, 410), "Planted errors, exact answer keys, clinician validation.", font=sans(32),
+           fill=DARK.text_muted)
     x = 80
-    for i, chip in enumerate(("174 planted errors", "72 notes", "3 judge designs")):
+    for i, chip in enumerate(CHIPS):
         f = semi(28)
         w = d.textlength(chip, font=f)
         d.rounded_rectangle((x, 466, x + w + 40, 520), radius=27, fill=DARK.accent_soft, outline=DARK.border)
         d.text((x + 20, 476), chip, font=f, fill=DARK.accent)
         x += w + 56
-    d.text((80, 562), "Independent pilot study · synthetic UK consultations", font=sans(24), fill=DARK.text_muted)
+    d.text((80, 562), "Synthetic data only · not a medical device", font=sans(24), fill=DARK.text_muted)
     host = URL.removeprefix("https://")
     d.text((W - 80 - d.textlength(host, font=semi(24)), 562), host, font=semi(24), fill=DARK.accent)
     return img
@@ -100,15 +105,15 @@ def index_html() -> str:
   <!-- Link previews (Open Graph, Twitter) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{TITLE}">
-  <meta property="og:title" content="{TITLE}: who checks the checker?">
+  <meta property="og:title" content="{TITLE}: {HEADLINE}">
   <meta property="og:description" content="{DESCRIPTION}">
   <meta property="og:url" content="{URL}/">
   <meta property="og:image" content="{URL}/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{TITLE}: who checks the checker? 174 planted errors, 72 notes, 3 judge designs.">
+  <meta property="og:image:alt" content="{TITLE}: {HEADLINE}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{TITLE}: who checks the checker?">
+  <meta name="twitter:title" content="{TITLE}: {HEADLINE}">
   <meta name="twitter:description" content="{DESCRIPTION}">
   <meta name="twitter:image" content="{URL}/og-image.png">"""
     reps = [

@@ -1,6 +1,6 @@
 """Hand-built matcher cases (BUILD_SPEC §2.6, §7: at least 10, incl. near-misses and omissions)."""
-from jtj.match import match_note
-from jtj.schema import Finding, Mutation
+from clinjudge.studies.clinical_notes.match import match_note
+from clinjudge.studies.clinical_notes.schema import Finding, Mutation
 
 
 def mut(**kw) -> Mutation:

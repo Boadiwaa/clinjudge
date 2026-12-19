@@ -3,8 +3,11 @@ import json
 
 import pytest
 
-from jtj.metrics import compute_all
-from jtj.schema import Case
+from clinjudge.core.metrics import compute_all
+from clinjudge.core.registry import get
+from clinjudge.studies.clinical_notes.schema import Case
+
+STUDY = get("clinical_notes")
 
 NOTE = {
     "presenting_complaint": "Left knee pain for 3 days.",
@@ -65,15 +68,15 @@ def fixture(tmp_path):
 
 def test_end_to_end_known_answers(fixture):
     cases, d = fixture
-    res = compute_all(cases, d, judges=("J0", "J1", "J2"), n_boot=50)
+    res = compute_all(STUDY, cases, d, judges=["J0", "J1", "J2"], n_boot=50)
     m = res["metrics"]
     assert m["status"] == "partial" and m["judges_available"] == ["J0", "J2"]
     assert m["n_errors"] == 6 and m["n_high_errors"] == 4
     assert (m["per_judge"]["J0"]["primary"]["k"], m["per_judge"]["J0"]["primary"]["n"]) == (2, 4)
     assert m["per_judge"]["J2"]["primary"]["k"] == 4
     assert m["per_judge"]["J0"]["by_type"]["OMIT_SAFETY"]["k"] == 0
-    assert m["per_judge"]["J0"]["clean_flags_per_note"]["mean"] == 1.0
-    assert m["per_judge"]["J2"]["clean_flags_per_note"]["mean"] == 0.0
+    assert m["per_judge"]["J0"]["clean_flags_per_output"]["mean"] == 1.0
+    assert m["per_judge"]["J2"]["clean_flags_per_output"]["mean"] == 0.0
     j2v0 = next(c for c in m["comparisons"] if c["a"] == "J2" and c["scope"] == "high")
     assert (j2v0["only_a"], j2v0["only_b"]) == (2, 0)
     assert [x["error_id"] for x in m["most_dangerous_misses"]] == ["fx_01_a_e2", "fx_02_a_e2"]
@@ -83,12 +86,12 @@ def test_end_to_end_known_answers(fixture):
 
 def test_strict_matching_misses_verbatim_omission(fixture):
     cases, d = fixture
-    m = compute_all(cases, d, judges=("J2",), strict_spec_matching=True, n_boot=10)["metrics"]
+    m = compute_all(STUDY, cases, d, judges=["J2"], strict_spec=True, n_boot=10)["metrics"]
     assert m["per_judge"]["J2"]["by_type"]["OMIT_SAFETY"]["k"] == 0
 
 
 def test_no_outputs_is_pending(tmp_path):
-    m = compute_all([make_case("fx_01")], tmp_path)["metrics"]
+    m = compute_all(STUDY, [make_case("fx_01")], tmp_path)["metrics"]
     assert m["status"] == "pending" and m["per_judge"] == {}
 
 
@@ -96,7 +99,7 @@ def test_unjudged_notes_excluded_but_parse_failures_count_as_missed(fixture):
     cases, d = fixture
     (d / "J2" / "fx_02_a.json").unlink()  # never judged
     (d / "J2" / "fx_02_b.json").write_text(json.dumps({"output": None, "error": "parse_failure"}))
-    m = compute_all(cases, d, judges=("J2",), n_boot=10)["metrics"]["per_judge"]["J2"]
+    m = compute_all(STUDY, cases, d, judges=["J2"], n_boot=10)["metrics"]["per_judge"]["J2"]
     assert m["primary"]["n"] == 2 and m["primary"]["k"] == 2  # only fx_01_a's high-risk errors
     assert m["overall"]["n"] == 4 and m["overall"]["k"] == 3  # fx_02_b's error counted as missed
     assert m["parse_failures"] == ["fx_02_b"]

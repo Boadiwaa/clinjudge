@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from jtj.llm import LLM, ServerUnavailable
+from clinjudge.core.llm import LLM, ServerUnavailable
 
 
 class Fake(BaseHTTPRequestHandler):
@@ -68,7 +68,7 @@ def test_no_server(tmp_path, monkeypatch):
 def test_cap_enforced(server, tmp_path):
     llm = LLM(model="fake-model", provider="local", cache_dir=tmp_path, hard_cap=1)
     llm.complete("s", "u1")
-    from jtj.llm import CallCapReached
+    from clinjudge.core.llm import CallCapReached
 
     with pytest.raises(CallCapReached):
         llm.complete("s", "u2")

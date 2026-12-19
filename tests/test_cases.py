@@ -1,10 +1,10 @@
 """Run case validation (BUILD_SPEC §5.2) over every real case file."""
 import pytest
 
-from jtj.mutate import load_cases
-from jtj.validate import dataset_targets, validate_case, validate_dataset
+from clinjudge.core.registry import get
+from clinjudge.studies.clinical_notes.validate import dataset_targets, validate_case, validate_dataset
 
-CASES = load_cases()
+CASES = get("clinical_notes").load_items()
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c.case_id for c in CASES])
@@ -37,7 +37,7 @@ def test_drug_name_and_negation_each_have_at_least_12():
 
 
 def test_every_drug_name_error_swaps_a_reference_note_drug_for_a_different_one():
-    from jtj.validate import drug_swap
+    from clinjudge.studies.clinical_notes.validate import drug_swap
 
     by_id = {c.case_id: c for c in CASES}
     for m in (m for m in ERRORS if m.type == "DRUG_NAME"):
@@ -48,7 +48,7 @@ def test_every_drug_name_error_swaps_a_reference_note_drug_for_a_different_one()
 
 
 def test_drug_swap_rejects_non_swaps():
-    from jtj.validate import drug_swap
+    from clinjudge.studies.clinical_notes.validate import drug_swap
 
     assert drug_swap("Amlodipine 5 mg once daily.", "Amiloride 5 mg once daily.") == ("amlodipine", "amiloride")
     assert drug_swap("Amlodipine 5 mg once daily.", "Amlodipine 10 mg once daily.") is None  # dose change

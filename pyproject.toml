@@ -1,12 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
 [project]
-name = "judge-the-judge"
-version = "1.0"
-description = "A clinician-validated mini-study of LLM judges for AI-generated clinical notes"
+name = "clinjudge"
+version = "0.1.0"
+description = "Measure how well LLM judges and automated checks find errors in clinical AI outputs"
+readme = "README.md"
 authors = [{ name = "Paulina Mensah" }]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
+keywords = ["llm-as-a-judge", "evaluation", "clinical ai", "inter-rater agreement", "llm evaluation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "pydantic>=2.10",
+    "rapidfuzz>=3.10",
+    "numpy>=1.26",
+    "scipy>=1.12",
+]
+
+[project.optional-dependencies]
+app = ["flet[all]==1.0.5"]
+anthropic = ["anthropic>=0.40"]
+dev = ["pytest>=8", "mypy>=1.13", "ruff>=0.8", "pandas>=2.2", "irrCAC==0.4.4", "flet[all]==1.0.5"]
+
+[project.scripts]
+clinjudge = "clinjudge.cli:main"
+
+[project.urls]
+Source = "https://github.com/Boadiwaa/clinjudge"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clinjudge"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/clinjudge", "tests", "docs", "README.md", "LICENSE", "LICENSE-DATA.md", "CITATION.cff"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "tests"]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/clinjudge/app/**" = ["E501", "E741"]
+# frozen judge prompts and published protocol text: wrapping them would change prompt hashes or wording
+"src/clinjudge/studies/clinical_notes/judges.py" = ["E501"]
+"src/clinjudge/studies/clinical_notes/protocol.py" = ["E501"]
+"tests/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["clinjudge.core", "clinjudge.studies", "clinjudge.cli"]
+mypy_path = "src"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true

@@ -2,7 +2,7 @@
 import io
 import zipfile
 
-from jtj.app import usage
+from clinjudge.app import usage
 
 
 def test_log_summary_and_export(tmp_path, monkeypatch):

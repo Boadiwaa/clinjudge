@@ -1,0 +1,35 @@
+{
+  "name": "clinjudge",
+  "short_name": "clinjudge",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F5F7F8",
+  "theme_color": "#0B6A72",
+  "description": "An open-source toolkit for measuring how well LLM judges and automated checks find planted errors in clinical AI outputs: notes written from consultations and lab-result explanations for patients, with clinician-validated answer keys and honest confidence intervals.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

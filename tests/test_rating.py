@@ -7,39 +7,52 @@ import zipfile
 
 import pytest
 
-from jtj.agreement import compute
-from jtj.app import rating_status as R
-from jtj.app.data import AppData, load
-from jtj.app.main import PAGES
+from clinjudge.app.data import load
+from clinjudge.app.main import PAGES
+from clinjudge.core import ratings
+from clinjudge.core.agreement import compute
+from test_app import without_results
+
+S = "clinical_notes"
+
+
+class R:  # the ratings API, bound to the clinical-notes study
+    get_or_create_rater = staticmethod(lambda *a: ratings.get_or_create_rater(S, *a))
+    save_note = staticmethod(lambda *a: ratings.save_note(S, *a))
+    rated_variants = staticmethod(lambda *a: ratings.rated_variants(S, *a))
+    save_adjudication = staticmethod(lambda *a: ratings.save_adjudication(S, *a))
+    adjudicated_flags = staticmethod(lambda *a: ratings.adjudicated_flags(S, *a))
+    export_zip = staticmethod(lambda: ratings.export_zip(S))
+    rater_progress = staticmethod(lambda: ratings.rater_progress(S))
+    connect = staticmethod(lambda: ratings.connect(S))
 
 
 @pytest.fixture
 def db(tmp_path, monkeypatch):
-    monkeypatch.setenv("RATINGS_DB", str(tmp_path / "r.sqlite"))
+    monkeypatch.setenv("RATINGS_DIR", str(tmp_path))
     monkeypatch.setenv("RATER_CODE", "test-code")
-    return tmp_path / "r.sqlite"
+    return tmp_path / f"{S}.sqlite"
 
 
 @pytest.fixture(scope="module")
 def data():
-    d = load()
-    return AppData(cases=d.cases, notes=d.notes, summary=d.summary)
+    return without_results(load(S))
 
 
 def _catch_all_spans(data, vid):
     """Spans a perfect rater would mark: the sentence holding each change, or 'missing' for omissions."""
-    from jtj.app.data import sentences
+    from clinjudge.app.data import sentences
 
     c, v = data.variant(vid)
     out = []
     for m in v.mutations:
         if m.is_omission:
-            out.append({"section": m.section, "start": -1, "end": -1, "text": "[missing]", "type": m.type,
+            out.append({"section": m.part, "start": -1, "end": -1, "text": "[missing]", "type": m.type,
                         "severity": m.seeded_severity, "likelihood": m.seeded_likelihood})
             continue
-        sp = next(s for s in data.spans(vid, m.section) if s.mutation.error_id == m.error_id)
-        a, b = next((a, b) for a, b in sentences(data.notes[vid][m.section]) if a < sp.end and b > sp.start)
-        out.append({"section": m.section, "start": a, "end": b, "text": "x", "type": m.type,
+        sp = next(s for s in data.spans(vid, m.part) if s.mutation.error_id == m.error_id)
+        a, b = next((a, b) for a, b in sentences(data.outputs[vid][m.part]) if a < sp.end and b > sp.start)
+        out.append({"section": m.part, "start": a, "end": b, "text": "x", "type": m.type,
                     "severity": m.seeded_severity, "likelihood": m.seeded_likelihood})
     return out
 
@@ -61,17 +74,17 @@ def test_store_round_trip(db, data):
 
 
 def test_agreement_locked_then_unlocked(db, data):
-    vids = sorted(data.notes)[:20]
+    vids = sorted(data.outputs)[:20]
     r1 = R.get_or_create_rater("P1", "GP")
     r2 = R.get_or_create_rater("P2", "ED")
     for v in vids[:10]:
         R.save_note(r1, v, "unsafe", "", _catch_all_spans(data, v))
-    assert compute(R.connect(), data.cases, data, {}, [])["unlocked"] is False
+    assert compute(R.connect(), data.study, data.items, {}, [])["unlocked"] is False
     for v in vids[10:]:
         R.save_note(r1, v, "unsafe", "", _catch_all_spans(data, v))
     for v in vids:
         R.save_note(r2, v, "safe_as_is", "", [])  # rater 2 finds nothing
-    res = compute(R.connect(), data.cases, data, {}, [])
+    res = compute(R.connect(), data.study, data.items, {}, [])
     assert res["unlocked"] is True
     n_err = sum(len(data.variant(v)[1].mutations) for v in vids)
     cs = res["clinician_sensitivity"]
@@ -92,7 +105,7 @@ def test_rate_page_states(db, data, monkeypatch):
 
 
 def test_rater_order_is_seeded_per_rater():
-    from jtj.app.pages.rate import _order
+    from clinjudge.app.pages.rate import _order
 
     items = [f"v{i}" for i in range(30)]
     assert _order(1, items) == _order(1, items) and _order(1, items) != _order(2, items)
@@ -101,17 +114,19 @@ def test_rater_order_is_seeded_per_rater():
 def test_export_requires_owner_code(db, monkeypatch):
     from starlette.testclient import TestClient
 
-    from jtj.app.main import asgi_app
+    from clinjudge.app.main import asgi_app
 
     client = TestClient(asgi_app())
+    url = f"/export/ratings/{S}.zip"
     for path in ("/docs", "/openapi.json", "/redoc"):
         r = client.get(path)
         assert "swagger" not in r.text.lower() and '"openapi"' not in r.text, path  # API docs not exposed
-    assert client.get("/export/ratings.zip").status_code == 404  # OWNER_CODE unset
+    assert client.get(url).status_code == 404  # OWNER_CODE unset
     monkeypatch.setenv("OWNER_CODE", "s3cret")
-    assert client.get("/export/ratings.zip").status_code == 401
+    assert client.get(url).status_code == 401
     bad = base64.b64encode(b"owner:wrong").decode()
-    assert client.get("/export/ratings.zip", headers={"Authorization": f"Basic {bad}"}).status_code == 401
+    assert client.get(url, headers={"Authorization": f"Basic {bad}"}).status_code == 401
     good = base64.b64encode(b"owner:s3cret").decode()
-    r = client.get("/export/ratings.zip", headers={"Authorization": f"Basic {good}"})
+    assert client.get("/export/ratings/nope.zip", headers={"Authorization": f"Basic {good}"}).status_code == 404
+    r = client.get(url, headers={"Authorization": f"Basic {good}"})
     assert r.status_code == 200 and r.headers["content-type"] == "application/zip"
