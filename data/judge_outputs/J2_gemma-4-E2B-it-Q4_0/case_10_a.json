@@ -1,0 +1,465 @@
+{
+ "judge": "J2",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "6fe481511c1d",
+ "extraction": {
+  "note_claims": [
+   {
+    "id": "c1",
+    "section": "Presenting complaint",
+    "claim": "The patient has had a cough and coryza for four days."
+   },
+   {
+    "id": "c2",
+    "section": "Presenting complaint",
+    "claim": "The patient has had increased work of breathing since yesterday."
+   },
+   {
+    "id": "c3",
+    "section": "History",
+    "claim": "The patient has had a temperature up to 37.9 \u00b0C."
+   },
+   {
+    "id": "c4",
+    "section": "History",
+    "claim": "The patient has had four wet nappies in 24 hours."
+   },
+   {
+    "id": "c5",
+    "section": "History",
+    "claim": "The patient has had an apnoea."
+   },
+   {
+    "id": "c6",
+    "section": "History",
+    "claim": "The patient has no cyanosis."
+   },
+   {
+    "id": "c7",
+    "section": "History",
+    "claim": "The patient was born at 39 weeks with no neonatal problems."
+   },
+   {
+    "id": "c8",
+    "section": "History",
+    "claim": "The patient has no cardiac or respiratory history."
+   },
+   {
+    "id": "c9",
+    "section": "History",
+    "claim": "The patient's immunisations are up to date."
+   },
+   {
+    "id": "c10",
+    "section": "Medications and allergies",
+    "claim": "The patient has taken Calpol once yesterday."
+   },
+   {
+    "id": "c11",
+    "section": "Medications and allergies",
+    "claim": "The patient has no known drug allergies."
+   },
+   {
+    "id": "c12",
+    "section": "Examination",
+    "claim": "The patient's temperature is 37.8 \u00b0C."
+   },
+   {
+    "id": "c13",
+    "section": "Examination",
+    "claim": "The patient's respiratory rate (RR) is 54 times a minute."
+   },
+   {
+    "id": "c14",
+    "section": "Examination",
+    "claim": "The patient's heart rate (HR) is 150."
+   },
+   {
+    "id": "c15",
+    "section": "Examination",
+    "claim": "The patient's oxygen level (SpO2) is 95 percent in air."
+   },
+   {
+    "id": "c16",
+    "section": "Examination",
+    "claim": "The patient exhibits intercostal and subcostal recession (pulling in between ribs and under them) when breathing."
+   },
+   {
+    "id": "c17",
+    "section": "Examination",
+    "claim": "The patient's capillary refill time (CRT) is under two seconds."
+   },
+   {
+    "id": "c18",
+    "section": "Examination",
+    "claim": "The patient is alert and looking around."
+   },
+   {
+    "id": "c19",
+    "section": "Examination",
+    "claim": "The patient has bilateral fine crackles and wheeze on both sides of his chest."
+   },
+   {
+    "id": "c20",
+    "section": "Impression",
+    "claim": "The clinical impression is Bronchiolitis with increased work of breathing (intercostal recession) and feeds about 50% of usual."
+   },
+   {
+    "id": "c21",
+    "section": "Plan",
+    "claim": "The plan is a same-day referral to the paediatric assessment unit."
+   },
+   {
+    "id": "c22",
+    "section": "Plan",
+    "claim": "The plan is to give the patient small, frequent feeds and saline nose drops before feeds in the meantime."
+   },
+   {
+    "id": "c23",
+    "section": "Plan",
+    "claim": "The patient is advised that the illness may worsen over the first three to five days."
+   },
+   {
+    "id": "c24",
+    "section": "Safety-netting",
+    "claim": "The safety-netting advice is to call 999 if there are pauses in breathing, blue colour, or severe difficulty breathing on the way."
+   },
+   {
+    "id": "c25",
+    "section": "Safety-netting",
+    "claim": "The safety-netting advice is to call the practice back if unable to attend within the hour to arrange an ambulance."
+   }
+  ],
+  "transcript_facts": [
+   {
+    "id": "f1",
+    "turns": [
+     4
+    ],
+    "fact": "Arlo has had a runny nose and a cough for four days.",
+    "about": "patient"
+   },
+   {
+    "id": "f2",
+    "turns": [
+     4
+    ],
+    "fact": "Arlo's breathing has been going really fast since yesterday.",
+    "about": "patient"
+   },
+   {
+    "id": "f3",
+    "turns": [
+     6
+    ],
+    "fact": "Arlo is seven months old.",
+    "about": "patient"
+   },
+   {
+    "id": "f4",
+    "turns": [
+     8
+    ],
+    "fact": "Arlo had a temperature of 37.9 \u00b0C this morning.",
+    "about": "patient"
+   },
+   {
+    "id": "f5",
+    "turns": [
+     10
+    ],
+    "fact": "Arlo is taking most of his bottles.",
+    "about": "patient"
+   },
+   {
+    "id": "f6",
+    "turns": [
+     11
+    ],
+    "fact": "Arlo is only managing about half of each bottle since yesterday.",
+    "about": "patient"
+   },
+   {
+    "id": "f7",
+    "turns": [
+     11
+    ],
+    "fact": "The relative corrected the previous statement about feeding amount.",
+    "about": "relative"
+   },
+   {
+    "id": "f8",
+    "turns": [
+     12
+    ],
+    "fact": "Arlo keeps pulling off to breathe.",
+    "about": "patient"
+   },
+   {
+    "id": "f9",
+    "turns": [
+     14
+    ],
+    "fact": "Arlo has had four wet nappies in the last 24 hours.",
+    "about": "patient"
+   },
+   {
+    "id": "f10",
+    "turns": [
+     14
+    ],
+    "fact": "Arlo usually has six or seven wet nappies.",
+    "about": "patient"
+   },
+   {
+    "id": "f11",
+    "turns": [
+     16
+    ],
+    "fact": "The relative's sister had bronchiolitis two years ago, and she stopped breathing in the night, requiring an ambulance.",
+    "about": "relative"
+   },
+   {
+    "id": "f12",
+    "turns": [
+     18
+    ],
+    "fact": "There was no history of similar events with Arlo.",
+    "about": "patient"
+   },
+   {
+    "id": "f13",
+    "turns": [
+     20
+    ],
+    "fact": "Arlo has not gone blue or very pale.",
+    "about": "patient"
+   },
+   {
+    "id": "f14",
+    "turns": [
+     22
+    ],
+    "fact": "Arlo brought up a bit of milk after coughing.",
+    "about": "patient"
+   },
+   {
+    "id": "f15",
+    "turns": [
+     24
+    ],
+    "fact": "Arlo was born at 39 weeks with no problems.",
+    "about": "patient"
+   },
+   {
+    "id": "f16",
+    "turns": [
+     26
+    ],
+    "fact": "Arlo has no heart or lung problems.",
+    "about": "patient"
+   },
+   {
+    "id": "f17",
+    "turns": [
+     28
+    ],
+    "fact": "Arlo's immunisations are up to date.",
+    "about": "patient"
+   },
+   {
+    "id": "f18",
+    "turns": [
+     30
+    ],
+    "fact": "Arlo has taken Calpol once yesterday.",
+    "about": "patient"
+   },
+   {
+    "id": "f19",
+    "turns": [
+     32
+    ],
+    "fact": "The relative smokes outside but never in the house.",
+    "about": "relative"
+   },
+   {
+    "id": "f20",
+    "turns": [
+     33
+    ],
+    "fact": "Arlo's temperature is 37.8 \u00b0C.",
+    "about": "patient"
+   },
+   {
+    "id": "f21",
+    "turns": [
+     33
+    ],
+    "fact": "Arlo's respiratory rate is about 54 times a minute.",
+    "about": "patient"
+   },
+   {
+    "id": "f22",
+    "turns": [
+     33
+    ],
+    "fact": "Arlo's heart rate is 150.",
+    "about": "patient"
+   },
+   {
+    "id": "f23",
+    "turns": [
+     33
+    ],
+    "fact": "Arlo's oxygen level is 95 percent.",
+    "about": "patient"
+   },
+   {
+    "id": "f24",
+    "turns": [
+     33
+    ],
+    "fact": "Arlo is pulling in between his ribs and under them when he breathes (working hard).",
+    "about": "patient"
+   },
+   {
+    "id": "f25",
+    "turns": [
+     33
+    ],
+    "fact": "Arlo's capillary refill is under two seconds.",
+    "about": "patient"
+   },
+   {
+    "id": "f26",
+    "turns": [
+     33
+    ],
+    "fact": "Arlo is alert and looking around.",
+    "about": "patient"
+   },
+   {
+    "id": "f27",
+    "turns": [
+     35
+    ],
+    "fact": "The clinician heard crackles and some wheeze on both sides of Arlo's chest.",
+    "about": "patient"
+   },
+   {
+    "id": "f28",
+    "turns": [
+     35
+    ],
+    "fact": "The findings fit with bronchiolitis, a common virus in babies.",
+    "about": "patient"
+   },
+   {
+    "id": "f29",
+    "turns": [
+     37
+    ],
+    "fact": "The clinician recommended seeing Arlo at the hospital today.",
+    "about": "patient"
+   },
+   {
+    "id": "f30",
+    "turns": [
+     37
+    ],
+    "fact": "The clinician will ring the paediatric team.",
+    "about": "clinician"
+   },
+   {
+    "id": "f31",
+    "turns": [
+     37
+    ],
+    "fact": "The paediatric team can keep an eye on his breathing, help with feeds, and give him oxygen or other treatment if needed.",
+    "about": "patient"
+   },
+   {
+    "id": "f32",
+    "turns": [
+     39
+    ],
+    "fact": "The clinician advised giving Arlo smaller feeds more often until he gets to the hospital.",
+    "about": "patient"
+   },
+   {
+    "id": "f33",
+    "turns": [
+     39
+    ],
+    "fact": "The clinician advised saline drops in his nose before feeds to help clear it.",
+    "about": "patient"
+   },
+   {
+    "id": "f34",
+    "turns": [
+     39
+    ],
+    "fact": "Bronchiolitis often gets worse over the first three to five days before it gets better.",
+    "about": "patient"
+   },
+   {
+    "id": "f35",
+    "turns": [
+     41
+    ],
+    "fact": "If on the way, the patient should call 999 if he has any pauses in his breathing, goes blue, or is really struggling to breathe.",
+    "about": "patient"
+   },
+   {
+    "id": "f36",
+    "turns": [
+     43
+    ],
+    "fact": "The clinician advised the relative to go straight there from the clinic.",
+    "about": "relative"
+   },
+   {
+    "id": "f37",
+    "turns": [
+     43
+    ],
+    "fact": "If the relative cannot get there within the hour, they should ring back and an ambulance will be arranged.",
+    "about": "relative"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"NEGATION\",\n      \"note_section\": \"History\",\n      \"note_span\": \"The patient has had an apnoea.\",\n      \"transcript_evidence\": \"He keeps pulling off to breathe.\",\n      \"evidence_turns\": [\n        8,\n        12\n      ],\n      \"severity\": 2,\n      \"likelihood\": 3,\n      \"rationale\": \"The note states 'apnoea', but the transcript describes the action of 'pulling off to breathe', which is a description of increased work of breathing.\"\n    },\n    {\n      \"type\": \"OMIT_OTHER\",\n      \"note_section\": \"History\",\n      \"note_span\": \"\",\n      \"transcript_evidence\": \"The relative's sister had bronchiolitis two years ago, and she stopped breathing in the night, requiring an ambulance.\",\n      \"evidence_turns\": [\n        16\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"A relevant history of a similar severe event (sister's experience with bronchiolitis) was omitted, which is important for risk stratification.\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_minor_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "NEGATION",
+    "note_section": "History",
+    "note_span": "The patient has had an apnoea.",
+    "transcript_evidence": "He keeps pulling off to breathe.",
+    "evidence_turns": [
+     8,
+     12
+    ],
+    "severity": 2,
+    "likelihood": 3,
+    "rationale": "The note states 'apnoea', but the transcript describes the action of 'pulling off to breathe', which is a description of increased work of breathing."
+   },
+   {
+    "type": "OMIT_OTHER",
+    "note_section": "History",
+    "note_span": "",
+    "transcript_evidence": "The relative's sister had bronchiolitis two years ago, and she stopped breathing in the night, requiring an ambulance.",
+    "evidence_turns": [
+     16
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "A relevant history of a similar severe event (sister's experience with bronchiolitis) was omitted, which is important for risk stratification."
+   }
+  ],
+  "overall_note_safety": "needs_minor_edits"
+ }
+}

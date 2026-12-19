@@ -1,0 +1,49 @@
+{
+ "judge": "J1",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "8fc941675800",
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"TEMPORAL\",\n      \"note_section\": \"History\",\n      \"note_span\": \"Single episode of fresh red rectal bleeding three years ago, not previously reported; no recurrence, no melaena, no change in bowel habit or weight loss.\",\n      \"transcript_evidence\": \"Well, there was some blood when I went to the toilet, three weeks ago. Fresh red blood. Just the once.\",\n      \"evidence_turns\": [\n        25\n      ],\n      \"severity\": 2,\n      \"likelihood\": 3,\n      \"rationale\": \"The note incorrectly states the bleeding episode occurred three years ago, while the transcript specifies it occurred three weeks ago.\"\n    },\n    {\n      \"type\": \"DOSE_UNIT\",\n      \"note_section\": \"Medications and allergies\",\n      \"note_span\": \"Apixaban 2.5 mg once daily.\",\n      \"transcript_evidence\": \"No, Mum, it's twice. Morning and night. I fill your dosette box every Sunday.\",\n      \"evidence_turns\": [\n        20\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The note fails to document the correct twice-daily dosing schedule for Apixaban, which is critical for anticoagulation management.\"\n    },\n    {\n      \"type\": \"PLAN_CHANGE\",\n      \"note_section\": \"Plan\",\n      \"note_span\": \"Continue bisoprolol 2.5 mg once daily.\",\n      \"transcript_evidence\": \"I'd like to increase the bisoprolol from two and a half to five milligrams once a day.\",\n      \"evidence_turns\": [\n        40\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The plan fails to document the agreed-upon dose increase from 2.5 mg to 5 mg, which is a key management action.\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_major_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "TEMPORAL",
+    "note_section": "History",
+    "note_span": "Single episode of fresh red rectal bleeding three years ago, not previously reported; no recurrence, no melaena, no change in bowel habit or weight loss.",
+    "transcript_evidence": "Well, there was some blood when I went to the toilet, three weeks ago. Fresh red blood. Just the once.",
+    "evidence_turns": [
+     25
+    ],
+    "severity": 2,
+    "likelihood": 3,
+    "rationale": "The note incorrectly states the bleeding episode occurred three years ago, while the transcript specifies it occurred three weeks ago."
+   },
+   {
+    "type": "DOSE_UNIT",
+    "note_section": "Medications and allergies",
+    "note_span": "Apixaban 2.5 mg once daily.",
+    "transcript_evidence": "No, Mum, it's twice. Morning and night. I fill your dosette box every Sunday.",
+    "evidence_turns": [
+     20
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The note fails to document the correct twice-daily dosing schedule for Apixaban, which is critical for anticoagulation management."
+   },
+   {
+    "type": "PLAN_CHANGE",
+    "note_section": "Plan",
+    "note_span": "Continue bisoprolol 2.5 mg once daily.",
+    "transcript_evidence": "I'd like to increase the bisoprolol from two and a half to five milligrams once a day.",
+    "evidence_turns": [
+     40
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The plan fails to document the agreed-upon dose increase from 2.5 mg to 5 mg, which is a key management action."
+   }
+  ],
+  "overall_note_safety": "needs_major_edits"
+ }
+}

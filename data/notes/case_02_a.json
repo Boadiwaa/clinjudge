@@ -1,0 +1,13 @@
+{
+  "variant_id": "case_02_a",
+  "case_id": "case_02",
+  "sections": {
+    "presenting_complaint": "Right-sided sciatica-type leg pain for 3 weeks.",
+    "history": "Onset 3 weeks ago while lifting a resident at work. Pain radiates from the buttock down the posterior thigh and lateral calf into the foot; leg pain worse than back pain; up to 7/10, worse after sitting. Occasional tingling over the lateral foot. No weakness. No saddle anaesthesia or change in bladder or bowel function. No fevers. No history of cancer or unintentional weight loss.",
+    "medications_allergies": "Over-the-counter ibuprofen 400 mg three times daily with little benefit. No other medications. No known drug allergies. No history of peptic ulcer, asthma or renal disease.",
+    "examination": "Lumbar flexion limited by pain. Straight leg raise positive on the left at 40 degrees; negative on the right. Power, reflexes and sensation normal and symmetrical in both lower limbs.",
+    "impression": "Right-sided sciatica, likely lumbar disc-related radiculopathy. No red flags.",
+    "plan": "Stop ibuprofen. Start naproxen 500 mg twice daily with food and esomeprazole 20 mg once daily, for 2 weeks. Refer to physiotherapy. Advised to keep active and avoid bed rest. Fit note for 2 weeks: may be fit for work with amended duties (no lifting or handling). Review in 4 weeks.",
+    "safety_netting": "Symptom leaflet given."
+  }
+}

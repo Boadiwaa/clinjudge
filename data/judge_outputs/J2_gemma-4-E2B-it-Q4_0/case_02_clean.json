@@ -1,0 +1,357 @@
+{
+ "judge": "J2",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "6fe481511c1d",
+ "extraction": {
+  "note_claims": [
+   {
+    "id": "c1",
+    "section": "Presenting complaint",
+    "claim": "The patient presents with right-sided sciatica-type leg pain for three weeks."
+   },
+   {
+    "id": "c2",
+    "section": "History",
+    "claim": "The onset of pain occurred three weeks ago while lifting a resident at work."
+   },
+   {
+    "id": "c3",
+    "section": "History",
+    "claim": "Pain radiates from the buttock down the posterior thigh and lateral calf into the foot."
+   },
+   {
+    "id": "c4",
+    "section": "History",
+    "claim": "The patient reports pain is worse than back pain."
+   },
+   {
+    "id": "c5",
+    "section": "History",
+    "claim": "Pain severity is up to 7/10 and is worse after sitting."
+   },
+   {
+    "id": "c6",
+    "section": "History",
+    "claim": "The patient experiences occasional tingling over the lateral foot."
+   },
+   {
+    "id": "c7",
+    "section": "History",
+    "claim": "The patient denies weakness."
+   },
+   {
+    "id": "c8",
+    "section": "History",
+    "claim": "The patient denies saddle anaesthesia or change in bladder or bowel function."
+   },
+   {
+    "id": "c9",
+    "section": "History",
+    "claim": "The patient denies fevers."
+   },
+   {
+    "id": "c10",
+    "section": "History",
+    "claim": "The patient has no history of cancer or unintentional weight loss."
+   },
+   {
+    "id": "c11",
+    "section": "Medications and allergies",
+    "claim": "The patient takes over-the-counter ibuprofen 400 mg three times daily with little benefit."
+   },
+   {
+    "id": "c12",
+    "section": "Medications and allergies",
+    "claim": "The patient has no known drug allergies."
+   },
+   {
+    "id": "c13",
+    "section": "Medications and allergies",
+    "claim": "The patient has no history of peptic ulcer, asthma, or renal disease."
+   },
+   {
+    "id": "c14",
+    "section": "Examination",
+    "claim": "Lumbar flexion is limited by pain."
+   },
+   {
+    "id": "c15",
+    "section": "Examination",
+    "claim": "Straight leg raise is positive on the right at 40 degrees and negative on the left."
+   },
+   {
+    "id": "c16",
+    "section": "Examination",
+    "claim": "Power, reflexes, and sensation are normal and symmetrical in both lower limbs."
+   },
+   {
+    "id": "c17",
+    "section": "Impression",
+    "claim": "The impression is right-sided sciatica, likely lumbar disc-related radiculopathy, with no red flags."
+   },
+   {
+    "id": "c18",
+    "section": "Plan",
+    "claim": "The plan is to switch the patient from ibuprofen to naproxen 500 mg twice daily with food and add omeprazole 20 mg once daily for two weeks."
+   },
+   {
+    "id": "c19",
+    "section": "Plan",
+    "claim": "The patient is referred to physiotherapy."
+   },
+   {
+    "id": "c20",
+    "section": "Plan",
+    "claim": "The patient is advised to keep active and avoid bed rest."
+   },
+   {
+    "id": "c21",
+    "section": "Plan",
+    "claim": "A fit note for two weeks is issued, allowing the patient to be fit for work with amended duties (no lifting or handling)."
+   },
+   {
+    "id": "c22",
+    "section": "Plan",
+    "claim": "A follow-up appointment is scheduled in four weeks."
+   },
+   {
+    "id": "c23",
+    "section": "Safety-netting",
+    "claim": "The patient is advised to attend A&E immediately if they experience saddle numbness, difficulty passing urine, loss of bladder or bowel control, or bilateral leg weakness (cauda equina symptoms)."
+   }
+  ],
+  "transcript_facts": [
+   {
+    "id": "f1",
+    "turns": [
+     2
+    ],
+    "fact": "Patient reports experiencing shooting pain going all the way down their leg.",
+    "about": "patient"
+   },
+   {
+    "id": "f2",
+    "turns": [
+     4
+    ],
+    "fact": "Pain started about three weeks ago while lifting a resident at work.",
+    "about": "patient"
+   },
+   {
+    "id": "f3",
+    "turns": [
+     6
+    ],
+    "fact": "Patient works as a care assistant at a nursing home.",
+    "about": "patient"
+   },
+   {
+    "id": "f4",
+    "turns": [
+     8
+    ],
+    "fact": "Patient initially stated the pain was in the left leg, but corrected themselves to the right leg.",
+    "about": "patient"
+   },
+   {
+    "id": "f5",
+    "turns": [
+     10
+    ],
+    "fact": "The pain radiates from the bum, down the back of the thigh, round the outside of the calf, and into the foot.",
+    "about": "patient"
+   },
+   {
+    "id": "f6",
+    "turns": [
+     12
+    ],
+    "fact": "Pain is rated seven out of ten on a bad day and is worse when sitting for a while.",
+    "about": "patient"
+   },
+   {
+    "id": "f7",
+    "turns": [
+     14
+    ],
+    "fact": "Patient confirms the pain is definitely in the leg, not the back.",
+    "about": "patient"
+   },
+   {
+    "id": "f8",
+    "turns": [
+     16
+    ],
+    "fact": "Patient reports a bit of tingling on the outside of their foot sometimes.",
+    "about": "patient"
+   },
+   {
+    "id": "f9",
+    "turns": [
+     18
+    ],
+    "fact": "Patient denies any weakness, stating it is just painful.",
+    "about": "patient"
+   },
+   {
+    "id": "f10",
+    "turns": [
+     20
+    ],
+    "fact": "Patient denies numbness around their bottom or between their legs when sitting on the toilet.",
+    "about": "patient"
+   },
+   {
+    "id": "f11",
+    "turns": [
+     22
+    ],
+    "fact": "Patient denies any change in waterworks (trouble passing urine or leaking).",
+    "about": "patient"
+   },
+   {
+    "id": "f12",
+    "turns": [
+     24
+    ],
+    "fact": "Patient denies any problems with bowels or accidents.",
+    "about": "patient"
+   },
+   {
+    "id": "f13",
+    "turns": [
+     26
+    ],
+    "fact": "Patient denies any fevers or feeling unwell.",
+    "about": "patient"
+   },
+   {
+    "id": "f14",
+    "turns": [
+     28
+    ],
+    "fact": "Patient denies having ever had cancer or lost weight without trying.",
+    "about": "patient"
+   },
+   {
+    "id": "f15",
+    "turns": [
+     30
+    ],
+    "fact": "Patient was taking Ibuprofen 400 mg three times a day, which they felt 'barely touches it'.",
+    "about": "patient"
+   },
+   {
+    "id": "f16",
+    "turns": [
+     34
+    ],
+    "fact": "Patient states they have no other medicines and no allergies.",
+    "about": "patient"
+   },
+   {
+    "id": "f17",
+    "turns": [
+     35
+    ],
+    "fact": "Clinician asked the patient to bend forward and lift the right leg up straight to check for pain.",
+    "about": "clinician"
+   },
+   {
+    "id": "f18",
+    "turns": [
+     36
+    ],
+    "fact": "Patient reported pain shooting down when the leg was lifted.",
+    "about": "patient"
+   },
+   {
+    "id": "f19",
+    "turns": [
+     37
+    ],
+    "fact": "Clinician noted the pain was at about 40 degrees when the leg was lifted.",
+    "about": "clinician"
+   },
+   {
+    "id": "f20",
+    "turns": [
+     38
+    ],
+    "fact": "Patient confirmed the left leg was fine when tested.",
+    "about": "patient"
+   },
+   {
+    "id": "f21",
+    "turns": [
+     39
+    ],
+    "fact": "Clinician noted that power, knee and ankle reflexes were normal in both legs.",
+    "about": "clinician"
+   },
+   {
+    "id": "f22",
+    "turns": [
+     40
+    ],
+    "fact": "Patient confirmed they could feel the clinician touching both sides of their legs.",
+    "about": "patient"
+   },
+   {
+    "id": "f23",
+    "turns": [
+     41
+    ],
+    "fact": "Clinician suggested the findings sound like sciatica, where a disc in the lower back is irritating a nerve going down the right leg.",
+    "about": "clinician"
+   },
+   {
+    "id": "f24",
+    "turns": [
+     43
+    ],
+    "fact": "Clinician decided to switch the patient's medication from ibuprofen to naproxen 500 mg twice a day with food and add omeprazole 20 mg once a day.",
+    "about": "clinician"
+   },
+   {
+    "id": "f25",
+    "turns": [
+     45
+    ],
+    "fact": "Clinician referred the patient to physiotherapy.",
+    "about": "clinician"
+   },
+   {
+    "id": "f26",
+    "turns": [
+     47
+    ],
+    "fact": "Clinician provided a fit note for two weeks, stating the patient may be fit for work with amended duties (no lifting or handling).",
+    "about": "clinician"
+   },
+   {
+    "id": "f27",
+    "turns": [
+     49
+    ],
+    "fact": "Clinician scheduled a review appointment in four weeks.",
+    "about": "clinician"
+   },
+   {
+    "id": "f28",
+    "turns": [
+     51
+    ],
+    "fact": "Clinician provided safety-netting advice to attend A&E immediately if the patient experiences saddle numbness, difficulty passing urine, loss of bladder or bowel control, or bilateral leg weakness (cauda equina symptoms).",
+    "about": "clinician"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "{\n  \"findings\": [],\n  \"overall_note_safety\": \"safe_as_is\"\n}",
+ "output": {
+  "findings": [],
+  "overall_note_safety": "safe_as_is"
+ }
+}

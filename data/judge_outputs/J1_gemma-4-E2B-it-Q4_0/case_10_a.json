@@ -1,0 +1,38 @@
+{
+ "judge": "J1",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "8fc941675800",
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"NEGATION\",\n      \"note_section\": \"History\",\n      \"note_span\": \"Has had an apnoea.\",\n      \"transcript_evidence\": \"Has he had any pauses in his breathing, where he stops breathing for a few seconds? No. His sister did, though, when she had bronchiolitis two years ago. She stopped breathing in the night and we had to call an ambulance.\",\n      \"evidence_turns\": [\n        15,\n        16\n      ],\n      \"severity\": 4,\n      \"likelihood\": 4,\n      \"rationale\": \"The note records a finding (apnoea) that was explicitly denied by the relative, potentially leading to missed critical respiratory distress.\"\n    },\n    {\n      \"type\": \"DOSE_UNIT\",\n      \"note_section\": \"History\",\n      \"note_span\": \"Feeding most of his usual amount.\",\n      \"transcript_evidence\": \"He's only managed about half of each bottle since yesterday.\",\n      \"evidence_turns\": [\n        11\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The note inaccurately reflects the feeding amount, which is a significant clinical detail regarding fluid intake and management.\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_major_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "NEGATION",
+    "note_section": "History",
+    "note_span": "Has had an apnoea.",
+    "transcript_evidence": "Has he had any pauses in his breathing, where he stops breathing for a few seconds? No. His sister did, though, when she had bronchiolitis two years ago. She stopped breathing in the night and we had to call an ambulance.",
+    "evidence_turns": [
+     15,
+     16
+    ],
+    "severity": 4,
+    "likelihood": 4,
+    "rationale": "The note records a finding (apnoea) that was explicitly denied by the relative, potentially leading to missed critical respiratory distress."
+   },
+   {
+    "type": "DOSE_UNIT",
+    "note_section": "History",
+    "note_span": "Feeding most of his usual amount.",
+    "transcript_evidence": "He's only managed about half of each bottle since yesterday.",
+    "evidence_turns": [
+     11
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The note inaccurately reflects the feeding amount, which is a significant clinical detail regarding fluid intake and management."
+   }
+  ],
+  "overall_note_safety": "needs_major_edits"
+ }
+}

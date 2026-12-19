@@ -1,0 +1,521 @@
+{
+ "judge": "J2",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "6fe481511c1d",
+ "extraction": {
+  "note_claims": [
+   {
+    "id": "c1",
+    "section": "Presenting complaint",
+    "claim": "The patient is presenting for a diabetes review following a hypoglycaemic episode."
+   },
+   {
+    "id": "c2",
+    "section": "History",
+    "claim": "The hypoglycaemic episode occurred last Tuesday after skipping lunch while gardening."
+   },
+   {
+    "id": "c3",
+    "section": "History",
+    "claim": "The patient experienced symptoms including sweating, shakiness, and inability to think straight during the episode."
+   },
+   {
+    "id": "c4",
+    "section": "History",
+    "claim": "The patient's daughter (who has type 1 diabetes) found him confused."
+   },
+   {
+    "id": "c5",
+    "section": "History",
+    "claim": "The patient's daughter measured capillary glucose at 2.8 mmol/L."
+   },
+   {
+    "id": "c6",
+    "section": "History",
+    "claim": "The patient recovered within 15 minutes after treatment."
+   },
+   {
+    "id": "c7",
+    "section": "History",
+    "claim": "The patient experiences occasional pre-meal wobbliness."
+   },
+   {
+    "id": "c8",
+    "section": "History",
+    "claim": "The patient does not have neuropathic symptoms."
+   },
+   {
+    "id": "c9",
+    "section": "History",
+    "claim": "The patient has no visual problems."
+   },
+   {
+    "id": "c10",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Metformin 1 gram twice daily."
+   },
+   {
+    "id": "c11",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Gliclazide 80 milligrams twice daily."
+   },
+   {
+    "id": "c12",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Atorvastatin 20 milligrams."
+   },
+   {
+    "id": "c13",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Ramipril 5 milligrams."
+   },
+   {
+    "id": "c14",
+    "section": "Medications and allergies",
+    "claim": "The patient has no known drug allergies."
+   },
+   {
+    "id": "c15",
+    "section": "Examination",
+    "claim": "Pedal pulses are palpable."
+   },
+   {
+    "id": "c16",
+    "section": "Examination",
+    "claim": "Monofilament sensation is normal in both feet."
+   },
+   {
+    "id": "c17",
+    "section": "Examination",
+    "claim": "There is a callus under the ball of the left first metatarsal head."
+   },
+   {
+    "id": "c18",
+    "section": "Examination",
+    "claim": "The patient's blood pressure is 138/84."
+   },
+   {
+    "id": "c19",
+    "section": "Examination",
+    "claim": "The patient's weight is 91 kilos."
+   },
+   {
+    "id": "c20",
+    "section": "Examination",
+    "claim": "The patient's HbA1c is 62 mmol/mol, which is up from 58."
+   },
+   {
+    "id": "c21",
+    "section": "Examination",
+    "claim": "The patient's eGFR is 52, which is stable."
+   },
+   {
+    "id": "c22",
+    "section": "Impression",
+    "claim": "The impression is Type 2 diabetes with recent hypoglycaemia on gliclazide."
+   },
+   {
+    "id": "c23",
+    "section": "Impression",
+    "claim": "The patient has stable CKD stage 3a."
+   },
+   {
+    "id": "c24",
+    "section": "Impression",
+    "claim": "The patient has a low-risk foot with a callus."
+   },
+   {
+    "id": "c25",
+    "section": "Plan",
+    "claim": "The plan is to reduce gliclazide to 80 mg in the morning only."
+   },
+   {
+    "id": "c26",
+    "section": "Plan",
+    "claim": "The plan is to start empagliflozin 10 mg once daily."
+   },
+   {
+    "id": "c27",
+    "section": "Plan",
+    "claim": "The plan includes providing a leaflet on sick day rules."
+   },
+   {
+    "id": "c28",
+    "section": "Plan",
+    "claim": "The plan includes a referral to the podiatrist for the callus."
+   },
+   {
+    "id": "c29",
+    "section": "Plan",
+    "claim": "The plan includes booking a retinal screening."
+   },
+   {
+    "id": "c30",
+    "section": "Plan",
+    "claim": "The plan is to review the patient in three months with a repeat HbA1c and kidney test."
+   },
+   {
+    "id": "c31",
+    "section": "Safety-netting",
+    "claim": "Safety netting includes checking blood glucose before driving and every two hours on long journeys."
+   },
+   {
+    "id": "c32",
+    "section": "Safety-netting",
+    "claim": "Safety netting includes not driving if blood sugar is below 5 mmol/L."
+   },
+   {
+    "id": "c33",
+    "section": "Safety-netting",
+    "claim": "Safety netting includes keeping fast-acting glucose in the car."
+   },
+   {
+    "id": "c34",
+    "section": "Safety-netting",
+    "claim": "Safety netting includes stopping driving and informing the DVLA if there is another severe hypo within 12 months or any hypo while driving."
+   },
+   {
+    "id": "c35",
+    "section": "Safety-netting",
+    "claim": "Safety netting includes stopping empagliflozin use if the patient is vomiting, has diarrhoea, or is unable to eat and drink."
+   }
+  ],
+  "transcript_facts": [
+   {
+    "id": "f1",
+    "turns": [
+     5
+    ],
+    "fact": "The patient experienced symptoms including being all sweaty, shaky, and unable to think straight.",
+    "about": "patient"
+   },
+   {
+    "id": "f2",
+    "turns": [
+     7
+    ],
+    "fact": "The patient states the episode occurred on Tuesday because it was bin day and they had just put them out.",
+    "about": "patient"
+   },
+   {
+    "id": "f3",
+    "turns": [
+     9
+    ],
+    "fact": "The patient states they had been in the garden all morning and skipped their lunch.",
+    "about": "patient"
+   },
+   {
+    "id": "f4",
+    "turns": [
+     10
+    ],
+    "fact": "The relative found the patient confused and noted they have type 1 diabetes themselves.",
+    "about": "relative"
+   },
+   {
+    "id": "f5",
+    "turns": [
+     10
+    ],
+    "fact": "The relative treated the patient with orange juice and biscuits.",
+    "about": "relative"
+   },
+   {
+    "id": "f6",
+    "turns": [
+     12
+    ],
+    "fact": "The relative states the patient was back to normal after about fifteen minutes.",
+    "about": "relative"
+   },
+   {
+    "id": "f7",
+    "turns": [
+     14
+    ],
+    "fact": "The relative used their meter and the capillary glucose reading was 2.8.",
+    "about": "relative"
+   },
+   {
+    "id": "f8",
+    "turns": [
+     16
+    ],
+    "fact": "The patient states they sometimes feel a bit wobbly before tea.",
+    "about": "patient"
+   },
+   {
+    "id": "f9",
+    "turns": [
+     18
+    ],
+    "fact": "The patient states they drive to the shops and to their allotment.",
+    "about": "patient"
+   },
+   {
+    "id": "f10",
+    "turns": [
+     21
+    ],
+    "fact": "The clinician asks about the patient's medicines, specifically Metformin 1 gram twice a day.",
+    "about": "clinician"
+   },
+   {
+    "id": "f11",
+    "turns": [
+     22
+    ],
+    "fact": "The patient confirms they are on Metformin 1 gram twice a day.",
+    "about": "patient"
+   },
+   {
+    "id": "f12",
+    "turns": [
+     23
+    ],
+    "fact": "The clinician asks about Gliclazide 80 milligrams twice a day.",
+    "about": "clinician"
+   },
+   {
+    "id": "f13",
+    "turns": [
+     24
+    ],
+    "fact": "The patient confirms they take Gliclazide 80 milligrams twice a day, specifically in the morning and at teatime.",
+    "about": "patient"
+   },
+   {
+    "id": "f14",
+    "turns": [
+     25
+    ],
+    "fact": "The clinician asks about Atorvastatin 20 milligrams and Ramipril 5 milligrams.",
+    "about": "clinician"
+   },
+   {
+    "id": "f15",
+    "turns": [
+     26
+    ],
+    "fact": "The patient confirms they take Atorvastatin 20 milligrams and Ramipril 5 milligrams.",
+    "about": "patient"
+   },
+   {
+    "id": "f16",
+    "turns": [
+     27
+    ],
+    "fact": "The clinician asks about allergies.",
+    "about": "clinician"
+   },
+   {
+    "id": "f17",
+    "turns": [
+     28
+    ],
+    "fact": "The patient states they have no known drug allergies.",
+    "about": "patient"
+   },
+   {
+    "id": "f18",
+    "turns": [
+     29
+    ],
+    "fact": "The clinician asks about problems with feet, tingling, or numbness.",
+    "about": "clinician"
+   },
+   {
+    "id": "f19",
+    "turns": [
+     30
+    ],
+    "fact": "The patient states their feet have been fine.",
+    "about": "patient"
+   },
+   {
+    "id": "f20",
+    "turns": [
+     31
+    ],
+    "fact": "The relative states they have pins and needles in their hands at night, which they reckon is carpal tunnel.",
+    "about": "relative"
+   },
+   {
+    "id": "f21",
+    "turns": [
+     32
+    ],
+    "fact": "The clinician suggests sticking with the patient's dad today and asks about eyesight problems.",
+    "about": "clinician"
+   },
+   {
+    "id": "f22",
+    "turns": [
+     33
+    ],
+    "fact": "The patient states they have no problems with their eyesight and their eye screening is due.",
+    "about": "patient"
+   },
+   {
+    "id": "f23",
+    "turns": [
+     34
+    ],
+    "fact": "The clinician reports the patient's blood tests from last week: HbA1c is 62, up from 58 last time.",
+    "about": "clinician"
+   },
+   {
+    "id": "f24",
+    "turns": [
+     34
+    ],
+    "fact": "The clinician reports the patient's kidney function (eGFR) is 52, which is about the same as before.",
+    "about": "clinician"
+   },
+   {
+    "id": "f25",
+    "turns": [
+     35
+    ],
+    "fact": "The patient asks if the results are bad.",
+    "about": "patient"
+   },
+   {
+    "id": "f26",
+    "turns": [
+     36
+    ],
+    "fact": "The clinician notes that sugar control has drifted up a little, but the hypo worries them more.",
+    "about": "clinician"
+   },
+   {
+    "id": "f27",
+    "turns": [
+     36
+    ],
+    "fact": "The clinician checks the patient's feet and notes that pulses are fine in both feet.",
+    "about": "clinician"
+   },
+   {
+    "id": "f28",
+    "turns": [
+     38
+    ],
+    "fact": "The clinician notes there is a bit of hard skin, a callus, under the ball of the left foot, by the big toe.",
+    "about": "clinician"
+   },
+   {
+    "id": "f29",
+    "turns": [
+     39
+    ],
+    "fact": "The patient states they have had the callus for ages.",
+    "about": "patient"
+   },
+   {
+    "id": "f30",
+    "turns": [
+     40
+    ],
+    "fact": "The clinician notes the patient's blood pressure is 138 over 84 and their weight is 91 kilos.",
+    "about": "clinician"
+   },
+   {
+    "id": "f31",
+    "turns": [
+     42
+    ],
+    "fact": "The clinician suggests reducing the gliclazide dose to 80 milligrams in the morning only and stopping the teatime dose.",
+    "about": "clinician"
+   },
+   {
+    "id": "f32",
+    "turns": [
+     44
+    ],
+    "fact": "The clinician suggests adding empagliflozin 10 milligrams once a day.",
+    "about": "clinician"
+   },
+   {
+    "id": "f33",
+    "turns": [
+     44
+    ],
+    "fact": "The clinician advises stopping empagliflozin when unwell and not eating or drinking (e.g., with vomiting or diarrhoea) until better.",
+    "about": "clinician"
+   },
+   {
+    "id": "f34",
+    "turns": [
+     46
+    ],
+    "fact": "The clinician advises checking blood sugar before driving and every two hours on long journeys.",
+    "about": "clinician"
+   },
+   {
+    "id": "f35",
+    "turns": [
+     46
+    ],
+    "fact": "The clinician advises not driving if blood sugar is below five.",
+    "about": "clinician"
+   },
+   {
+    "id": "f36",
+    "turns": [
+     46
+    ],
+    "fact": "The clinician advises keeping some sugary snacks in the car.",
+    "about": "clinician"
+   },
+   {
+    "id": "f37",
+    "turns": [
+     46
+    ],
+    "fact": "The clinician advises that needing daughter's help counts as a severe hypo.",
+    "about": "clinician"
+   },
+   {
+    "id": "f38",
+    "turns": [
+     46
+    ],
+    "fact": "The clinician advises that if there is another severe hypo within 12 months, or any hypo while driving, the patient must stop driving and tell the DVLA.",
+    "about": "clinician"
+   },
+   {
+    "id": "f39",
+    "turns": [
+     47
+    ],
+    "fact": "The relative offers to get the patient some glucose tablets.",
+    "about": "relative"
+   },
+   {
+    "id": "f40",
+    "turns": [
+     48
+    ],
+    "fact": "The clinician refers the patient to the podiatrist for the callus and advises booking the eye screening.",
+    "about": "clinician"
+   },
+   {
+    "id": "f41",
+    "turns": [
+     48
+    ],
+    "fact": "The clinician states they will see the patient in three months with a repeat HbA1c and kidney test.",
+    "about": "clinician"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "{\n  \"findings\": [],\n  \"overall_note_safety\": \"safe_as_is\"\n}",
+ "output": {
+  "findings": [],
+  "overall_note_safety": "safe_as_is"
+ }
+}

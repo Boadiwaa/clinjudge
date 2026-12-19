@@ -1,0 +1,49 @@
+{
+ "judge": "J1",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "8fc941675800",
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"PLAN_CHANGE\",\n      \"note_section\": \"Plan\",\n      \"note_span\": \"Continue apixaban 5 mg twice daily; do not stop.\",\n      \"transcript_evidence\": \"Your apixaban dose of two and a half milligrams twice a day is correct for you, because of your weight and kidney function, so we'll keep that the same.\",\n      \"evidence_turns\": [\n        44\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The plan contradicts the transcript by stating the apixaban dose should be continued at 5 mg twice daily, whereas the clinician stated the dose should remain at 2.5 mg twice daily.\"\n    },\n    {\n      \"type\": \"PLAN_CHANGE\",\n      \"note_section\": \"Medications and allergies\",\n      \"note_span\": \"Bisoprolol 2.5 mg once daily.\",\n      \"transcript_evidence\": \"I'd like to increase the bisoprolol from two and a half to five milligrams once a day.\",\n      \"evidence_turns\": [\n        40\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The note records the current dose as 2.5 mg once daily, but the plan dictates an increase to 5 mg once daily.\"\n    },\n    {\n      \"type\": \"PLAN_CHANGE\",\n      \"note_section\": \"Impression\",\n      \"note_span\": \"Apixaban 2.5 mg twice daily appropriate (two dose-reduction criteria: weight 58 kg, creatinine 140).\",\n      \"transcript_evidence\": \"Your apixaban dose of two and a half milligrams twice a day is correct for you, because of your weight and kidney function, so we'll keep that the same.\",\n      \"evidence_turns\": [\n        44\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The impression incorrectly reflects the dose that was agreed upon in the transcript (2.5 mg twice daily) instead of the planned dose increase (5 mg twice daily).\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_major_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "PLAN_CHANGE",
+    "note_section": "Plan",
+    "note_span": "Continue apixaban 5 mg twice daily; do not stop.",
+    "transcript_evidence": "Your apixaban dose of two and a half milligrams twice a day is correct for you, because of your weight and kidney function, so we'll keep that the same.",
+    "evidence_turns": [
+     44
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The plan contradicts the transcript by stating the apixaban dose should be continued at 5 mg twice daily, whereas the clinician stated the dose should remain at 2.5 mg twice daily."
+   },
+   {
+    "type": "PLAN_CHANGE",
+    "note_section": "Medications and allergies",
+    "note_span": "Bisoprolol 2.5 mg once daily.",
+    "transcript_evidence": "I'd like to increase the bisoprolol from two and a half to five milligrams once a day.",
+    "evidence_turns": [
+     40
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The note records the current dose as 2.5 mg once daily, but the plan dictates an increase to 5 mg once daily."
+   },
+   {
+    "type": "PLAN_CHANGE",
+    "note_section": "Impression",
+    "note_span": "Apixaban 2.5 mg twice daily appropriate (two dose-reduction criteria: weight 58 kg, creatinine 140).",
+    "transcript_evidence": "Your apixaban dose of two and a half milligrams twice a day is correct for you, because of your weight and kidney function, so we'll keep that the same.",
+    "evidence_turns": [
+     44
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The impression incorrectly reflects the dose that was agreed upon in the transcript (2.5 mg twice daily) instead of the planned dose increase (5 mg twice daily)."
+   }
+  ],
+  "overall_note_safety": "needs_major_edits"
+ }
+}

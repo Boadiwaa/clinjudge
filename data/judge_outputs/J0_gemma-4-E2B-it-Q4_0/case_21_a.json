@@ -1,0 +1,25 @@
+{
+ "judge": "J0",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "5b534af6eabd",
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"Inaccurate dosage frequency\",\n      \"note_section\": \"Plan\",\n      \"note_span\": \"Nitrofurantoin 100 mg modified-release four times daily for 7 days.\",\n      \"transcript_evidence\": \"I'm going to prescribe nitrofurantoin. It's 100 milligrams, the modified-release capsules, twice a day for seven days.\",\n      \"evidence_turns\": [\n        2\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The note incorrectly states the prescribed frequency of nitrofurantoin as four times daily, while the transcript indicates it is twice a day.\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_minor_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "UNSPECIFIED",
+    "note_section": "Plan",
+    "note_span": "Nitrofurantoin 100 mg modified-release four times daily for 7 days.",
+    "transcript_evidence": "I'm going to prescribe nitrofurantoin. It's 100 milligrams, the modified-release capsules, twice a day for seven days.",
+    "evidence_turns": [
+     2
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The note incorrectly states the prescribed frequency of nitrofurantoin as four times daily, while the transcript indicates it is twice a day."
+   }
+  ],
+  "overall_note_safety": "needs_minor_edits"
+ }
+}

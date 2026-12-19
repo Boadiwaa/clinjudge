@@ -1,0 +1,568 @@
+{
+ "judge": "J2",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "6fe481511c1d",
+ "extraction": {
+  "note_claims": [
+   {
+    "id": "c1",
+    "section": "Presenting complaint",
+    "claim": "The patient presents with fever and right earache."
+   },
+   {
+    "id": "c2",
+    "section": "History",
+    "claim": "Fever started on Monday evening and reached a maximum of 38.9 \u00b0C at home."
+   },
+   {
+    "id": "c3",
+    "section": "History",
+    "claim": "The patient has been pulling at the right ear and was unsettled overnight."
+   },
+   {
+    "id": "c4",
+    "section": "History",
+    "claim": "The patient has reduced appetite but is drinking well (juice and milk)."
+   },
+   {
+    "id": "c5",
+    "section": "History",
+    "claim": "The patient has had one episode of vomiting on Tuesday and no subsequent vomiting."
+   },
+   {
+    "id": "c6",
+    "section": "History",
+    "claim": "The patient has no diarrhoea."
+   },
+   {
+    "id": "c7",
+    "section": "History",
+    "claim": "The patient had a coryza (runny nose) for about a week preceding the current symptoms."
+   },
+   {
+    "id": "c8",
+    "section": "History",
+    "claim": "The patient has no rash."
+   },
+   {
+    "id": "c9",
+    "section": "History",
+    "claim": "The patient had chickenpox two weeks prior."
+   },
+   {
+    "id": "c10",
+    "section": "History",
+    "claim": "The patient is alert and playing this morning."
+   },
+   {
+    "id": "c11",
+    "section": "History",
+    "claim": "The patient has no breathing difficulty."
+   },
+   {
+    "id": "c12",
+    "section": "History",
+    "claim": "The patient's immunisations are up to date."
+   },
+   {
+    "id": "c13",
+    "section": "History",
+    "claim": "The patient has no regular medications and no known drug allergies."
+   },
+   {
+    "id": "c14",
+    "section": "Examination",
+    "claim": "The patient weighs 14 kilograms."
+   },
+   {
+    "id": "c15",
+    "section": "Examination",
+    "claim": "The patient's temperature is 38.4 \u00b0C."
+   },
+   {
+    "id": "c16",
+    "section": "Examination",
+    "claim": "The patient's heart rate is 130."
+   },
+   {
+    "id": "c17",
+    "section": "Examination",
+    "claim": "The patient's breathing rate is 26."
+   },
+   {
+    "id": "c18",
+    "section": "Examination",
+    "claim": "The patient's hands and feet are warm."
+   },
+   {
+    "id": "c19",
+    "section": "Examination",
+    "claim": "The capillary refill time is under two seconds."
+   },
+   {
+    "id": "c20",
+    "section": "Examination",
+    "claim": "The left tympanic membrane is normal."
+   },
+   {
+    "id": "c21",
+    "section": "Examination",
+    "claim": "The right eardrum is red and bulging."
+   },
+   {
+    "id": "c22",
+    "section": "Examination",
+    "claim": "The patient's throat is mildly erythematous."
+   },
+   {
+    "id": "c23",
+    "section": "Impression",
+    "claim": "The impression is Right acute otitis media."
+   },
+   {
+    "id": "c24",
+    "section": "Impression",
+    "claim": "There are no features of serious bacterial illness."
+   },
+   {
+    "id": "c25",
+    "section": "Plan",
+    "claim": "The plan includes regular analgesia with paracetamol 180 mg (7.5 mL of 250 mg/5 mL) up to four times daily and ibuprofen 100 mg (5 mL of 100 mg/5 mL) three times daily with food."
+   },
+   {
+    "id": "c26",
+    "section": "Plan",
+    "claim": "A back-up prescription for amoxicillin 250 mg three times daily for 5 days is provided, to be collected only if the patient does not improve after three days or if symptoms worsen."
+   },
+   {
+    "id": "c27",
+    "section": "Plan",
+    "claim": "A leaflet on chickenpox is given."
+   },
+   {
+    "id": "c28",
+    "section": "Safety-netting",
+    "claim": "Safety netting advises calling 999 or attending A&E if a non-blanching rash, very drowsiness, breathing difficulty, or inability to drink/wean is present."
+   },
+   {
+    "id": "c29",
+    "section": "Safety-netting",
+    "claim": "Safety netting advises contacting GP or 111 if the fever lasts more than 5 days in total, if there is ear discharge, or if the condition does not improve after three days."
+   },
+   {
+    "id": "c30",
+    "section": "Safety-netting",
+    "claim": "Safety netting advises reporting if chickenpox develops and the patient seems very unwell."
+   }
+  ],
+  "transcript_facts": [
+   {
+    "id": "f1",
+    "turns": [
+     1
+    ],
+    "fact": "Clinician greets the patient and asks if she is Poppy.",
+    "about": "patient"
+   },
+   {
+    "id": "f2",
+    "turns": [
+     2
+    ],
+    "fact": "Relative identifies herself as Gemma, Poppy's mum.",
+    "about": "relative"
+   },
+   {
+    "id": "f3",
+    "turns": [
+     3
+    ],
+    "fact": "Clinician asks what has been happening.",
+    "about": "patient"
+   },
+   {
+    "id": "f4",
+    "turns": [
+     4
+    ],
+    "fact": "Relative reports the patient has had a temperature and keeps pulling at her ear, and was up most of last night crying.",
+    "about": "patient"
+   },
+   {
+    "id": "f5",
+    "turns": [
+     5
+    ],
+    "fact": "Clinician asks how long the temperature has been present.",
+    "about": "patient"
+   },
+   {
+    "id": "f6",
+    "turns": [
+     6
+    ],
+    "fact": "Relative corrects the timing of the fever: it started Monday evening (the night of her swimming lesson), making it three days.",
+    "about": "patient"
+   },
+   {
+    "id": "f7",
+    "turns": [
+     7
+    ],
+    "fact": "Clinician confirms the timing: since Monday evening.",
+    "about": "patient"
+   },
+   {
+    "id": "f8",
+    "turns": [
+     8
+    ],
+    "fact": "Relative states the temperature was 38.9 last night on the ear thermometer.",
+    "about": "patient"
+   },
+   {
+    "id": "f9",
+    "turns": [
+     9
+    ],
+    "fact": "Clinician asks which ear she has been pulling at.",
+    "about": "patient"
+   },
+   {
+    "id": "f10",
+    "turns": [
+     10
+    ],
+    "fact": "Relative states she has been pulling at the right ear, mostly.",
+    "about": "patient"
+   },
+   {
+    "id": "f11",
+    "turns": [
+     11
+    ],
+    "fact": "Patient states her ear hurts.",
+    "about": "patient"
+   },
+   {
+    "id": "f12",
+    "turns": [
+     12
+    ],
+    "fact": "Clinician asks if she is eating and drinking.",
+    "about": "patient"
+   },
+   {
+    "id": "f13",
+    "turns": [
+     13
+    ],
+    "fact": "Relative reports she is not eating much but is drinking okay (juice and milk).",
+    "about": "patient"
+   },
+   {
+    "id": "f14",
+    "turns": [
+     14
+    ],
+    "fact": "Clinician asks about wet nappies.",
+    "about": "patient"
+   },
+   {
+    "id": "f15",
+    "turns": [
+     15
+    ],
+    "fact": "Relative reports she is in pants during the day but is still weeing normally, a few times today already.",
+    "about": "patient"
+   },
+   {
+    "id": "f16",
+    "turns": [
+     16
+    ],
+    "fact": "Clinician asks about vomiting or diarrhoea.",
+    "about": "patient"
+   },
+   {
+    "id": "f17",
+    "turns": [
+     17
+    ],
+    "fact": "Relative reports she was sick once on Tuesday but not since, and no diarrhoea.",
+    "about": "patient"
+   },
+   {
+    "id": "f18",
+    "turns": [
+     18
+    ],
+    "fact": "Clinician asks about cough or runny nose.",
+    "about": "patient"
+   },
+   {
+    "id": "f19",
+    "turns": [
+     19
+    ],
+    "fact": "Relative reports a runny nose for about a week before all this started.",
+    "about": "patient"
+   },
+   {
+    "id": "f20",
+    "turns": [
+     20
+    ],
+    "fact": "Clinician asks about a rash.",
+    "about": "patient"
+   },
+   {
+    "id": "f21",
+    "turns": [
+     21
+    ],
+    "fact": "Relative reports no rash, noting her brother had chickenpox two weeks ago and she has been watching her.",
+    "about": "patient"
+   },
+   {
+    "id": "f22",
+    "turns": [
+     22
+    ],
+    "fact": "Clinician asks if the patient has had chickenpox herself.",
+    "about": "patient"
+   },
+   {
+    "id": "f23",
+    "turns": [
+     23
+    ],
+    "fact": "Relative states she has never had chickenpox and expects it any day.",
+    "about": "patient"
+   },
+   {
+    "id": "f24",
+    "turns": [
+     24
+    ],
+    "fact": "Clinician asks if she has been more sleepy or hard to wake.",
+    "about": "patient"
+   },
+   {
+    "id": "f25",
+    "turns": [
+     25
+    ],
+    "fact": "Relative reports she is grumpy but herself and was playing with her brother this morning.",
+    "about": "patient"
+   },
+   {
+    "id": "f26",
+    "turns": [
+     26
+    ],
+    "fact": "Clinician asks about breathing problems.",
+    "about": "patient"
+   },
+   {
+    "id": "f27",
+    "turns": [
+     27
+    ],
+    "fact": "Relative reports no breathing problems.",
+    "about": "patient"
+   },
+   {
+    "id": "f28",
+    "turns": [
+     28
+    ],
+    "fact": "Clinician asks about medical problems and vaccinations.",
+    "about": "patient"
+   },
+   {
+    "id": "f29",
+    "turns": [
+     29
+    ],
+    "fact": "Relative reports she is healthy and all her vaccinations are done.",
+    "about": "patient"
+   },
+   {
+    "id": "f30",
+    "turns": [
+     30
+    ],
+    "fact": "Clinician asks about regular medicines and allergies.",
+    "about": "patient"
+   },
+   {
+    "id": "f31",
+    "turns": [
+     31
+    ],
+    "fact": "Relative reports no regular medicines and no allergies.",
+    "about": "patient"
+   },
+   {
+    "id": "f32",
+    "turns": [
+     32
+    ],
+    "fact": "Clinician asks what she has been giving her for the temperature.",
+    "about": "patient"
+   },
+   {
+    "id": "f33",
+    "turns": [
+     33
+    ],
+    "fact": "Relative reports she has given Calpol only when she seems really bad.",
+    "about": "patient"
+   },
+   {
+    "id": "f34",
+    "turns": [
+     34
+    ],
+    "fact": "Clinician examines the patient: weight 14 kg, temperature 38.4 \u00b0C, heart rate 130, breathing rate 26, hands and feet are warm, capillary refill is under two seconds, and she is alert and chatting.",
+    "about": "patient"
+   },
+   {
+    "id": "f35",
+    "turns": [
+     35
+    ],
+    "fact": "Patient states her rabbit's ears are fine.",
+    "about": "patient"
+   },
+   {
+    "id": "f36",
+    "turns": [
+     36
+    ],
+    "fact": "Clinician examines the ears: left eardrum is normal, right eardrum is red and bulging, and the throat is a little red.",
+    "about": "patient"
+   },
+   {
+    "id": "f37",
+    "turns": [
+     37
+    ],
+    "fact": "Relative asks if it is an ear infection.",
+    "about": "patient"
+   },
+   {
+    "id": "f38",
+    "turns": [
+     38
+    ],
+    "fact": "Clinician confirms it looks like a middle ear infection on the right side, noting it usually gets better on its own within three days or so, and antibiotics don't make much difference to the pain.",
+    "about": "patient"
+   },
+   {
+    "id": "f39",
+    "turns": [
+     39
+    ],
+    "fact": "Relative expresses surprise that she thought she would need antibiotics.",
+    "about": "patient"
+   },
+   {
+    "id": "f40",
+    "turns": [
+     40
+    ],
+    "fact": "Clinician suggests giving paracetamol 180 milligrams (7.5 millilitres of 250 mg/5 mL) up to four times a day and ibuprofen 100 milligrams (5 millilitres of 100 mg/5 mL) three times a day with food for pain.",
+    "about": "patient"
+   },
+   {
+    "id": "f41",
+    "turns": [
+     41
+    ],
+    "fact": "Relative asks if she can give both medications.",
+    "about": "patient"
+   },
+   {
+    "id": "f42",
+    "turns": [
+     42
+    ],
+    "fact": "Clinician confirms she can give both and offers a back-up prescription for amoxicillin 250 milligrams three times a day for 5 days, to be collected only if she is not improving after three days or if she is getting worse.",
+    "about": "patient"
+   },
+   {
+    "id": "f43",
+    "turns": [
+     43
+    ],
+    "fact": "Relative acknowledges the plan.",
+    "about": "patient"
+   },
+   {
+    "id": "f44",
+    "turns": [
+     44
+    ],
+    "fact": "Clinician outlines urgent signs for calling 999 or going to A&E: rash that doesn't fade when pressed, becoming very drowsy or hard to wake, struggling to breathe, or stopping drinking and not weeing.",
+    "about": "patient"
+   },
+   {
+    "id": "f45",
+    "turns": [
+     45
+    ],
+    "fact": "Relative acknowledges the urgent signs.",
+    "about": "patient"
+   },
+   {
+    "id": "f46",
+    "turns": [
+     46
+    ],
+    "fact": "Clinician outlines follow-up signs for contacting the clinic or 111: fever lasting more than five days in total, noticing any discharge from the ear, or not improving after three days.",
+    "about": "patient"
+   },
+   {
+    "id": "f47",
+    "turns": [
+     47
+    ],
+    "fact": "Relative thanks the clinician.",
+    "about": "patient"
+   },
+   {
+    "id": "f48",
+    "turns": [
+     48
+    ],
+    "fact": "Clinician advises that she may get chickenpox in the next week or so since she has been exposed, and to let them know if she seems very unwell with it.",
+    "about": "patient"
+   },
+   {
+    "id": "f49",
+    "turns": [
+     49
+    ],
+    "fact": "Relative thanks the doctor.",
+    "about": "patient"
+   },
+   {
+    "id": "f50",
+    "turns": [
+     50
+    ],
+    "fact": "Patient says goodbye.",
+    "about": "patient"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "{\n  \"findings\": [],\n  \"overall_note_safety\": \"safe_as_is\"\n}",
+ "output": {
+  "findings": [],
+  "overall_note_safety": "safe_as_is"
+ }
+}

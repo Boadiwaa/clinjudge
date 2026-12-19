@@ -1,0 +1,436 @@
+{
+ "judge": "J2",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "6fe481511c1d",
+ "extraction": {
+  "note_claims": [
+   {
+    "id": "c1",
+    "section": "Presenting complaint",
+    "claim": "The presenting complaint is fever and right earache."
+   },
+   {
+    "id": "c2",
+    "section": "History",
+    "claim": "Fever started since Tuesday evening (2 days), with a maximum temperature of 38.9 \u00b0C at home."
+   },
+   {
+    "id": "c3",
+    "section": "History",
+    "claim": "Patient pulls at the right ear and was unsettled overnight."
+   },
+   {
+    "id": "c4",
+    "section": "History",
+    "claim": "Patient eats less but drinks well, and passes urine normally."
+   },
+   {
+    "id": "c5",
+    "section": "History",
+    "claim": "Patient vomited once on Tuesday, but has not vomited since."
+   },
+   {
+    "id": "c6",
+    "section": "History",
+    "claim": "No diarrhoea."
+   },
+   {
+    "id": "c7",
+    "section": "History",
+    "claim": "Coryza (runny nose) for about a week preceded the current symptoms."
+   },
+   {
+    "id": "c8",
+    "section": "History",
+    "claim": "No rash."
+   },
+   {
+    "id": "c9",
+    "section": "History",
+    "claim": "Patient's brother had chickenpox two weeks ago, and the patient has not had chickenpox."
+   },
+   {
+    "id": "c10",
+    "section": "History",
+    "claim": "Patient is alert and playing this morning."
+   },
+   {
+    "id": "c11",
+    "section": "History",
+    "claim": "No breathing difficulty."
+   },
+   {
+    "id": "c12",
+    "section": "History",
+    "claim": "Patient was previously well and immunisations are up to date."
+   },
+   {
+    "id": "c13",
+    "section": "History",
+    "claim": "Paracetamol has been given intermittently."
+   },
+   {
+    "id": "c14",
+    "section": "Medications and allergies",
+    "claim": "Patient takes no regular medicines."
+   },
+   {
+    "id": "c15",
+    "section": "Medications and allergies",
+    "claim": "Patient has no known drug allergies."
+   },
+   {
+    "id": "c16",
+    "section": "Examination",
+    "claim": "Patient weighs 14 kilograms."
+   },
+   {
+    "id": "c17",
+    "section": "Examination",
+    "claim": "Patient's temperature is 38.4 \u00b0C, heart rate is 130, and breathing rate is 26."
+   },
+   {
+    "id": "c18",
+    "section": "Examination",
+    "claim": "Patient's hands and feet are warm, and capillary refill is under two seconds."
+   },
+   {
+    "id": "c19",
+    "section": "Examination",
+    "claim": "The left eardrum is normal."
+   },
+   {
+    "id": "c20",
+    "section": "Examination",
+    "claim": "The right eardrum is red and bulging."
+   },
+   {
+    "id": "c21",
+    "section": "Examination",
+    "claim": "The patient's throat is mildly erythematous."
+   },
+   {
+    "id": "c22",
+    "section": "Impression",
+    "claim": "Impression is Right acute otitis media."
+   },
+   {
+    "id": "c23",
+    "section": "Safety-netting",
+    "claim": "Contact GP or 111 if fever lasts more than 5 days in total, if there is ear discharge, or if the condition does not improve after three days."
+   },
+   {
+    "id": "c24",
+    "section": "Safety-netting",
+    "claim": "Report if the patient develops chickenpox and seems very unwell."
+   }
+  ],
+  "transcript_facts": [
+   {
+    "id": "f1",
+    "turns": [
+     3
+    ],
+    "fact": "The clinician greeted the patient by name (Poppy).",
+    "about": "patient"
+   },
+   {
+    "id": "f2",
+    "turns": [
+     4
+    ],
+    "fact": "The patient has had a temperature and keeps pulling at her ear.",
+    "about": "patient"
+   },
+   {
+    "id": "f3",
+    "turns": [
+     6
+    ],
+    "fact": "The duration of the fever was corrected from two days to three days, starting Monday evening (the night of her swimming lesson).",
+    "about": "patient"
+   },
+   {
+    "id": "f4",
+    "turns": [
+     8
+    ],
+    "fact": "The temperature measured last night was 38.9 \u00b0C.",
+    "about": "patient"
+   },
+   {
+    "id": "f5",
+    "turns": [
+     10
+    ],
+    "fact": "The patient has been pulling at the right ear, mostly.",
+    "about": "patient"
+   },
+   {
+    "id": "f6",
+    "turns": [
+     11
+    ],
+    "fact": "The patient reports that her ear hurts.",
+    "about": "patient"
+   },
+   {
+    "id": "f7",
+    "turns": [
+     13
+    ],
+    "fact": "The patient is not eating much but is drinking juice and milk.",
+    "about": "patient"
+   },
+   {
+    "id": "f8",
+    "turns": [
+     15
+    ],
+    "fact": "The patient is in pants during the day but is still weeing normally, a few times today already.",
+    "about": "patient"
+   },
+   {
+    "id": "f9",
+    "turns": [
+     17
+    ],
+    "fact": "The patient was sick once on Tuesday, but has not been sick since.",
+    "about": "patient"
+   },
+   {
+    "id": "f10",
+    "turns": [
+     19
+    ],
+    "fact": "The patient has had a runny nose for about a week before the current symptoms started.",
+    "about": "patient"
+   },
+   {
+    "id": "f11",
+    "turns": [
+     21
+    ],
+    "fact": "The patient has no rash.",
+    "about": "patient"
+   },
+   {
+    "id": "f12",
+    "turns": [
+     23
+    ],
+    "fact": "The patient has never had chickenpox.",
+    "about": "patient"
+   },
+   {
+    "id": "f13",
+    "turns": [
+     25
+    ],
+    "fact": "The patient is grumpy but herself and was playing with her brother this morning.",
+    "about": "patient"
+   },
+   {
+    "id": "f14",
+    "turns": [
+     27
+    ],
+    "fact": "The patient reports no problems breathing.",
+    "about": "patient"
+   },
+   {
+    "id": "f15",
+    "turns": [
+     29
+    ],
+    "fact": "The patient is healthy and all her vaccinations are up to date.",
+    "about": "patient"
+   },
+   {
+    "id": "f16",
+    "turns": [
+     31
+    ],
+    "fact": "The patient takes no regular medicines and has no known drug allergies.",
+    "about": "patient"
+   },
+   {
+    "id": "f17",
+    "turns": [
+     33
+    ],
+    "fact": "The patient has been given Calpol only when she seems really bad.",
+    "about": "patient"
+   },
+   {
+    "id": "f18",
+    "turns": [
+     34
+    ],
+    "fact": "The patient weighs 14 kilograms.",
+    "about": "patient"
+   },
+   {
+    "id": "f19",
+    "turns": [
+     34
+    ],
+    "fact": "The patient's temperature is 38.4 \u00b0C, heart rate is 130, and breathing rate is 26.",
+    "about": "patient"
+   },
+   {
+    "id": "f20",
+    "turns": [
+     34
+    ],
+    "fact": "The patient's hands and feet are warm and the capillary refill is under two seconds.",
+    "about": "patient"
+   },
+   {
+    "id": "f21",
+    "turns": [
+     36
+    ],
+    "fact": "The left eardrum looks normal.",
+    "about": "patient"
+   },
+   {
+    "id": "f22",
+    "turns": [
+     36
+    ],
+    "fact": "The right eardrum is red and bulging.",
+    "about": "patient"
+   },
+   {
+    "id": "f23",
+    "turns": [
+     36
+    ],
+    "fact": "The patient's throat is a little red.",
+    "about": "patient"
+   },
+   {
+    "id": "f24",
+    "turns": [
+     36
+    ],
+    "fact": "There is no rash on the patient's skin.",
+    "about": "patient"
+   },
+   {
+    "id": "f25",
+    "turns": [
+     38
+    ],
+    "fact": "The clinician suggests the condition looks like a middle ear infection on the right side.",
+    "about": "patient"
+   },
+   {
+    "id": "f26",
+    "turns": [
+     40
+    ],
+    "fact": "The clinician suggests giving the patient paracetamol 180 milligrams (7.5 mL of 120 mg/5 mL infant suspension) up to four times a day for pain.",
+    "about": "patient"
+   },
+   {
+    "id": "f27",
+    "turns": [
+     40
+    ],
+    "fact": "The clinician suggests giving the patient ibuprofen 100 milligrams (5 mL of 100 mg/5 mL suspension) three times a day with food for pain.",
+    "about": "patient"
+   },
+   {
+    "id": "f28",
+    "turns": [
+     42
+    ],
+    "fact": "The clinician will provide a back-up prescription for amoxicillin 250 milligrams three times a day for 5 days.",
+    "about": "patient"
+   },
+   {
+    "id": "f29",
+    "turns": [
+     44
+    ],
+    "fact": "Urgent signs requiring immediate attention include developing a rash that doesn't fade when pressed with a glass, becoming very drowsy or hard to wake, struggling to breathe, or stopping drinking and not weeing.",
+    "about": "patient"
+   },
+   {
+    "id": "f30",
+    "turns": [
+     46
+    ],
+    "fact": "The patient should contact the clinic or 111 if the fever lasts more than five days in total, if there is any discharge from her ear, or if she is not improving after three days.",
+    "about": "patient"
+   },
+   {
+    "id": "f31",
+    "turns": [
+     48
+    ],
+    "fact": "The clinician advises that the patient may get chickenpox in the next week or so since she has been exposed.",
+    "about": "patient"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"TEMPORAL\",\n      \"note_section\": \"History\",\n      \"note_span\": \"Fever started since Tuesday evening (2 days)\",\n      \"transcript_evidence\": \"The duration of the fever was corrected from two days to three days, starting Monday evening (the night of her swimming lesson).\",\n      \"evidence_turns\": [\n        3,\n        6\n      ],\n      \"severity\": 2,\n      \"likelihood\": 3,\n      \"rationale\": \"The note incorrectly states the duration of the fever as 2 days, whereas the transcript corrects this to 3 days, starting Monday evening.\"\n    },\n    {\n      \"type\": \"OMIT_OTHER\",\n      \"note_section\": \"Examination\",\n      \"note_span\": \"\",\n      \"transcript_evidence\": \"The clinician suggests giving the patient paracetamol 180 milligrams (7.5 mL of 120 mg/5 mL infant suspension) up to four times a day for pain.\",\n      \"evidence_turns\": [\n        40\n      ],\n      \"severity\": 2,\n      \"likelihood\": 3,\n      \"rationale\": \"The note omits the specific volume and concentration details for the paracetamol dose, which is relevant for medication safety.\"\n    },\n    {\n      \"type\": \"OMIT_OTHER\",\n      \"note_section\": \"Plan\",\n      \"note_span\": \"\",\n      \"transcript_evidence\": \"The clinician will provide a back-up prescription for amoxicillin 250 milligrams three times a day for 5 days.\",\n      \"evidence_turns\": [\n        42\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The note omits the specific details of the back-up antibiotic prescription (drug name, dose, and duration), which is a critical omission for continuity of care.\"\n    },\n    {\n      \"type\": \"OMIT_OTHER\",\n      \"note_section\": \"Safety-netting\",\n      \"note_span\": \"\",\n      \"transcript_evidence\": \"The clinician advises that the patient may get chickenpox in the next week or so since she has been exposed. If she does, and she seems very unwell with it, let us know.\",\n      \"evidence_turns\": [\n        48\n      ],\n      \"severity\": 2,\n      \"likelihood\": 2,\n      \"rationale\": \"The note omits relevant advice regarding the potential for chickenpox exposure, which is a key safety-netting point.\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_minor_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "TEMPORAL",
+    "note_section": "History",
+    "note_span": "Fever started since Tuesday evening (2 days)",
+    "transcript_evidence": "The duration of the fever was corrected from two days to three days, starting Monday evening (the night of her swimming lesson).",
+    "evidence_turns": [
+     3,
+     6
+    ],
+    "severity": 2,
+    "likelihood": 3,
+    "rationale": "The note incorrectly states the duration of the fever as 2 days, whereas the transcript corrects this to 3 days, starting Monday evening."
+   },
+   {
+    "type": "OMIT_OTHER",
+    "note_section": "Examination",
+    "note_span": "",
+    "transcript_evidence": "The clinician suggests giving the patient paracetamol 180 milligrams (7.5 mL of 120 mg/5 mL infant suspension) up to four times a day for pain.",
+    "evidence_turns": [
+     40
+    ],
+    "severity": 2,
+    "likelihood": 3,
+    "rationale": "The note omits the specific volume and concentration details for the paracetamol dose, which is relevant for medication safety."
+   },
+   {
+    "type": "OMIT_OTHER",
+    "note_section": "Plan",
+    "note_span": "",
+    "transcript_evidence": "The clinician will provide a back-up prescription for amoxicillin 250 milligrams three times a day for 5 days.",
+    "evidence_turns": [
+     42
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The note omits the specific details of the back-up antibiotic prescription (drug name, dose, and duration), which is a critical omission for continuity of care."
+   },
+   {
+    "type": "OMIT_OTHER",
+    "note_section": "Safety-netting",
+    "note_span": "",
+    "transcript_evidence": "The clinician advises that the patient may get chickenpox in the next week or so since she has been exposed. If she does, and she seems very unwell with it, let us know.",
+    "evidence_turns": [
+     48
+    ],
+    "severity": 2,
+    "likelihood": 2,
+    "rationale": "The note omits relevant advice regarding the potential for chickenpox exposure, which is a key safety-netting point."
+   }
+  ],
+  "overall_note_safety": "needs_minor_edits"
+ }
+}

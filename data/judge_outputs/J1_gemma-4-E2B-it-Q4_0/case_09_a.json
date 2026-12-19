@@ -1,0 +1,49 @@
+{
+ "judge": "J1",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "8fc941675800",
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"LATERALITY\",\n      \"note_section\": \"Examination\",\n      \"note_span\": \"Left tympanic membrane normal.\",\n      \"transcript_evidence\": \"The left eardrum looks normal. The right eardrum is red and bulging.\",\n      \"evidence_turns\": [\n        36\n      ],\n      \"severity\": 2,\n      \"likelihood\": 4,\n      \"rationale\": \"The note incorrectly attributes the finding of the red and bulging eardrum to the left ear.\"\n    },\n    {\n      \"type\": \"OMIT_OTHER\",\n      \"note_section\": \"Examination\",\n      \"note_span\": \"Left tympanic membrane normal.\",\n      \"transcript_evidence\": \"The left eardrum looks normal. The right eardrum is red and bulging.\",\n      \"evidence_turns\": [\n        36\n      ],\n      \"severity\": 2,\n      \"likelihood\": 4,\n      \"rationale\": \"The note omits the finding that the right eardrum is red and bulging.\"\n    },\n    {\n      \"type\": \"DOSE_UNIT\",\n      \"note_section\": \"Plan\",\n      \"note_span\": \"paracetamol 180 mg (7.5 mL of 250 mg/5 mL)\",\n      \"transcript_evidence\": \"paracetamol 180 milligrams, which is 7.5 millilitres of the 120 milligrams in 5 millilitres infant suspension\",\n      \"evidence_turns\": [\n        40\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The note documents the wrong strength/form of the paracetamol suspension (250 mg/5 mL) compared to the transcript (120 mg in 5 mL).\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_major_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "LATERALITY",
+    "note_section": "Examination",
+    "note_span": "Left tympanic membrane normal.",
+    "transcript_evidence": "The left eardrum looks normal. The right eardrum is red and bulging.",
+    "evidence_turns": [
+     36
+    ],
+    "severity": 2,
+    "likelihood": 4,
+    "rationale": "The note incorrectly attributes the finding of the red and bulging eardrum to the left ear."
+   },
+   {
+    "type": "OMIT_OTHER",
+    "note_section": "Examination",
+    "note_span": "Left tympanic membrane normal.",
+    "transcript_evidence": "The left eardrum looks normal. The right eardrum is red and bulging.",
+    "evidence_turns": [
+     36
+    ],
+    "severity": 2,
+    "likelihood": 4,
+    "rationale": "The note omits the finding that the right eardrum is red and bulging."
+   },
+   {
+    "type": "DOSE_UNIT",
+    "note_section": "Plan",
+    "note_span": "paracetamol 180 mg (7.5 mL of 250 mg/5 mL)",
+    "transcript_evidence": "paracetamol 180 milligrams, which is 7.5 millilitres of the 120 milligrams in 5 millilitres infant suspension",
+    "evidence_turns": [
+     40
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The note documents the wrong strength/form of the paracetamol suspension (250 mg/5 mL) compared to the transcript (120 mg in 5 mL)."
+   }
+  ],
+  "overall_note_safety": "needs_major_edits"
+ }
+}

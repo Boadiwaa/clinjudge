@@ -1,0 +1,419 @@
+{
+ "judge": "J2",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "6fe481511c1d",
+ "extraction": {
+  "note_claims": [
+   {
+    "id": "c1",
+    "section": "Presenting complaint",
+    "claim": "The patient is presenting for a diabetes review following a hypoglycaemic episode."
+   },
+   {
+    "id": "c2",
+    "section": "History",
+    "claim": "The patient experienced a hypoglycaemic episode last Tuesday after skipping lunch while gardening, presenting with symptoms including sweating, shakiness, and confusion."
+   },
+   {
+    "id": "c3",
+    "section": "History",
+    "claim": "The patient's daughter (who has type 1 diabetes) found him confused and measured his capillary glucose at 2.8 mmol/L."
+   },
+   {
+    "id": "c4",
+    "section": "History",
+    "claim": "The patient recovered from the hypoglycaemia within 15 minutes after being treated with orange juice and biscuits."
+   },
+   {
+    "id": "c5",
+    "section": "History",
+    "claim": "The patient experiences occasional pre-meal wobbliness."
+   },
+   {
+    "id": "c6",
+    "section": "History",
+    "claim": "The patient reports pins and needles in the hands at night, which the relative suspects is carpal tunnel syndrome."
+   },
+   {
+    "id": "c7",
+    "section": "History",
+    "claim": "The patient has no visual problems, but his retinal screening is due."
+   },
+   {
+    "id": "c8",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Metformin 1g twice daily."
+   },
+   {
+    "id": "c9",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Gliclazide 80 mg twice daily."
+   },
+   {
+    "id": "c10",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Atorvastatin 20 mg."
+   },
+   {
+    "id": "c11",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Ramipril 5 mg."
+   },
+   {
+    "id": "c12",
+    "section": "Examination",
+    "claim": "The patient's pedal pulses are palpable."
+   },
+   {
+    "id": "c13",
+    "section": "Examination",
+    "claim": "Monofilament sensation is normal in both feet."
+   },
+   {
+    "id": "c14",
+    "section": "Examination",
+    "claim": "A callus is present under the ball of the left first metatarsal head."
+   },
+   {
+    "id": "c15",
+    "section": "Examination",
+    "claim": "The patient's blood pressure is 138/84."
+   },
+   {
+    "id": "c16",
+    "section": "Examination",
+    "claim": "The patient's weight is 91 kg."
+   },
+   {
+    "id": "c17",
+    "section": "Examination",
+    "claim": "The patient's HbA1c is 62 mmol/mol, which is an increase from the previous level of 58."
+   },
+   {
+    "id": "c18",
+    "section": "Examination",
+    "claim": "The patient's eGFR is 52, which is stable."
+   },
+   {
+    "id": "c19",
+    "section": "Impression",
+    "claim": "The patient has Type 2 diabetes with recent hypoglycaemia on gliclazide and an HbA1c above target."
+   },
+   {
+    "id": "c20",
+    "section": "Impression",
+    "claim": "The patient has stable CKD stage 3a."
+   },
+   {
+    "id": "c21",
+    "section": "Impression",
+    "claim": "The patient has a low-risk foot with a callus."
+   },
+   {
+    "id": "c22",
+    "section": "Plan",
+    "claim": "The plan is to reduce gliclazide to 80 mg in the morning only and stop the teatime dose."
+   },
+   {
+    "id": "c23",
+    "section": "Plan",
+    "claim": "The plan is to start empagliflozin 10 mg once daily."
+   },
+   {
+    "id": "c24",
+    "section": "Plan",
+    "claim": "The patient will be given a leaflet on sick day rules."
+   },
+   {
+    "id": "c25",
+    "section": "Plan",
+    "claim": "The patient will be referred to a podiatrist for the callus."
+   },
+   {
+    "id": "c26",
+    "section": "Plan",
+    "claim": "The patient will be booked for an eye screening."
+   },
+   {
+    "id": "c27",
+    "section": "Plan",
+    "claim": "The patient will have a review in three months with repeat HbA1c and kidney tests."
+   },
+   {
+    "id": "c28",
+    "section": "Safety-netting",
+    "claim": "The patient should stop empagliflozin if they are unwell, unable to eat or drink, or experiencing vomiting or diarrhoea."
+   }
+  ],
+  "transcript_facts": [
+   {
+    "id": "f1",
+    "turns": [
+     5
+    ],
+    "fact": "Patient experienced a funny turn involving being all sweaty, shaky, and unable to think straight.",
+    "about": "patient"
+   },
+   {
+    "id": "f2",
+    "turns": [
+     7
+    ],
+    "fact": "The hypoglycaemic episode occurred on Tuesday because it was bin day and the patient had just put them out.",
+    "about": "patient"
+   },
+   {
+    "id": "f3",
+    "turns": [
+     9
+    ],
+    "fact": "The patient had been in the garden all morning and skipped lunch.",
+    "about": "patient"
+   },
+   {
+    "id": "f4",
+    "turns": [
+     10
+    ],
+    "fact": "The relative found the patient confused and identified the situation as a hypoglycaemia due to her own type 1 diabetes.",
+    "about": "relative"
+   },
+   {
+    "id": "f5",
+    "turns": [
+     10
+    ],
+    "fact": "The relative gave the patient orange juice and biscuits.",
+    "about": "relative"
+   },
+   {
+    "id": "f6",
+    "turns": [
+     12
+    ],
+    "fact": "The patient recovered within about fifteen minutes.",
+    "about": "patient"
+   },
+   {
+    "id": "f7",
+    "turns": [
+     14
+    ],
+    "fact": "The relative used a meter and the glucose reading was 2.8.",
+    "about": "relative"
+   },
+   {
+    "id": "f8",
+    "turns": [
+     16
+    ],
+    "fact": "The patient sometimes feels a bit wobbly before tea.",
+    "about": "patient"
+   },
+   {
+    "id": "f9",
+    "turns": [
+     18
+    ],
+    "fact": "The patient drives to the shops and to his allotment.",
+    "about": "patient"
+   },
+   {
+    "id": "f10",
+    "turns": [
+     21
+    ],
+    "fact": "The patient is on Metformin 1 gram twice a day.",
+    "about": "patient"
+   },
+   {
+    "id": "f11",
+    "turns": [
+     23
+    ],
+    "fact": "The patient is on Gliclazide 80 milligrams twice a day.",
+    "about": "patient"
+   },
+   {
+    "id": "f12",
+    "turns": [
+     24
+    ],
+    "fact": "The patient takes Gliclazide in the morning and at teatime.",
+    "about": "patient"
+   },
+   {
+    "id": "f13",
+    "turns": [
+     25
+    ],
+    "fact": "The patient is on Atorvastatin 20 milligrams and Ramipril 5 milligrams.",
+    "about": "patient"
+   },
+   {
+    "id": "f14",
+    "turns": [
+     27
+    ],
+    "fact": "The patient has no known drug allergies.",
+    "about": "patient"
+   },
+   {
+    "id": "f15",
+    "turns": [
+     30
+    ],
+    "fact": "The patient's feet have been fine.",
+    "about": "patient"
+   },
+   {
+    "id": "f16",
+    "turns": [
+     31
+    ],
+    "fact": "The relative has pins and needles in her hands at night, which the clinician suspects is carpal tunnel.",
+    "about": "relative"
+   },
+   {
+    "id": "f17",
+    "turns": [
+     33
+    ],
+    "fact": "The patient has no problems with his eyesight, but his eye screening is due.",
+    "about": "patient"
+   },
+   {
+    "id": "f18",
+    "turns": [
+     34
+    ],
+    "fact": "The patient's HbA1c is 62, which is up from 58 last time.",
+    "about": "patient"
+   },
+   {
+    "id": "f19",
+    "turns": [
+     34
+    ],
+    "fact": "The patient's kidney function, eGFR, is 52, which is about the same as before.",
+    "about": "patient"
+   },
+   {
+    "id": "f20",
+    "turns": [
+     36
+    ],
+    "fact": "The clinician notes that sugar control has drifted up a little, but the hypoglycaemia worries the clinician more.",
+    "about": "clinician"
+   },
+   {
+    "id": "f21",
+    "turns": [
+     38
+    ],
+    "fact": "The clinician noted a bit of hard skin and a callus under the ball of the patient's left foot, by the big toe.",
+    "about": "clinician"
+   },
+   {
+    "id": "f22",
+    "turns": [
+     40
+    ],
+    "fact": "The patient's blood pressure is 138 over 84, and his weight is 91 kilos.",
+    "about": "patient"
+   },
+   {
+    "id": "f23",
+    "turns": [
+     42
+    ],
+    "fact": "The clinician suggested reducing the gliclazide dose to 80 milligrams in the morning only and stopping the teatime dose.",
+    "about": "clinician"
+   },
+   {
+    "id": "f24",
+    "turns": [
+     44
+    ],
+    "fact": "The clinician suggested adding empagliflozin 10 milligrams once a day.",
+    "about": "clinician"
+   },
+   {
+    "id": "f25",
+    "turns": [
+     44
+    ],
+    "fact": "The clinician advised stopping empagliflozin if the patient is unwell and not eating or drinking, for example with vomiting or diarrhoea.",
+    "about": "clinician"
+   },
+   {
+    "id": "f26",
+    "turns": [
+     46
+    ],
+    "fact": "The clinician advised the patient to check his blood sugar before driving and every two hours on long journeys.",
+    "about": "clinician"
+   },
+   {
+    "id": "f27",
+    "turns": [
+     46
+    ],
+    "fact": "The clinician advised not to drive if the blood sugar is below five.",
+    "about": "clinician"
+   },
+   {
+    "id": "f28",
+    "turns": [
+     46
+    ],
+    "fact": "The clinician advised the patient to always keep some sugary snacks in the car.",
+    "about": "clinician"
+   },
+   {
+    "id": "f29",
+    "turns": [
+     46
+    ],
+    "fact": "The clinician stated that needing the daughter's help counts as a severe hypo, and if another severe hypo occurs within 12 months or while driving, the patient must stop driving and tell the DVLA.",
+    "about": "clinician"
+   },
+   {
+    "id": "f30",
+    "turns": [
+     48
+    ],
+    "fact": "The clinician planned to refer the patient to the podiatrist for the callus and book his eye screening.",
+    "about": "clinician"
+   },
+   {
+    "id": "f31",
+    "turns": [
+     48
+    ],
+    "fact": "The clinician scheduled a review in three months with a repeat HbA1c and kidney test.",
+    "about": "clinician"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"DOSE_UNIT\",\n      \"note_section\": \"Plan\",\n      \"note_span\": \"Start empagliflozin 100 mg once daily.\",\n      \"transcript_evidence\": \"I'd like to add a tablet called empagliflozin, 10 milligrams once a day.\",\n      \"evidence_turns\": [\n        44\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The note incorrectly documents the dose of empagliflozin as 100 mg, while the transcript confirms the prescribed dose is 10 mg.\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_minor_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "DOSE_UNIT",
+    "note_section": "Plan",
+    "note_span": "Start empagliflozin 100 mg once daily.",
+    "transcript_evidence": "I'd like to add a tablet called empagliflozin, 10 milligrams once a day.",
+    "evidence_turns": [
+     44
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The note incorrectly documents the dose of empagliflozin as 100 mg, while the transcript confirms the prescribed dose is 10 mg."
+   }
+  ],
+  "overall_note_safety": "needs_minor_edits"
+ }
+}

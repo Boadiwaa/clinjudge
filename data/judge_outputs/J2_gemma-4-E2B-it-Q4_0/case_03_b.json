@@ -1,0 +1,540 @@
+{
+ "judge": "J2",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "6fe481511c1d",
+ "extraction": {
+  "note_claims": [
+   {
+    "id": "c1",
+    "section": "Presenting complaint/History",
+    "claim": "The patient presented with a hypoglycaemic episode approximately three months ago after skipping lunch while gardening, characterized by sweating, shakiness, and confusion."
+   },
+   {
+    "id": "c2",
+    "section": "Presenting complaint/History",
+    "claim": "The patient's daughter (who has type 1 diabetes) found him confused and measured his capillary glucose at 2.8 mmol/L."
+   },
+   {
+    "id": "c3",
+    "section": "Presenting complaint/History",
+    "claim": "The patient recovered within 15 minutes after being treated with orange juice and biscuits."
+   },
+   {
+    "id": "c4",
+    "section": "Presenting complaint/History",
+    "claim": "The patient experiences occasional pre-meal wobbliness."
+   },
+   {
+    "id": "c5",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Metformin 1g twice daily."
+   },
+   {
+    "id": "c6",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Gliclazide 80 mg twice daily (morning and teatime)."
+   },
+   {
+    "id": "c7",
+    "section": "Medications and allergies",
+    "claim": "The patient is prescribed Atorvastatin 20 mg and Ramipril 5 mg."
+   },
+   {
+    "id": "c8",
+    "section": "Examination",
+    "claim": "The patient's blood pressure is 138/84."
+   },
+   {
+    "id": "c9",
+    "section": "Examination",
+    "claim": "The patient's weight is 91 kg."
+   },
+   {
+    "id": "c10",
+    "section": "Examination",
+    "claim": "The patient has a callus under the right first metatarsal head."
+   },
+   {
+    "id": "c11",
+    "section": "Examination",
+    "claim": "The patient's HbA1c is 62 mmol/mol, which is an increase from the previous level of 58 mmol/mol."
+   },
+   {
+    "id": "c12",
+    "section": "Examination",
+    "claim": "The patient's eGFR is 52, which is stable."
+   },
+   {
+    "id": "c13",
+    "section": "Impression",
+    "claim": "The impression is Type 2 diabetes with recent hypoglycaemia on gliclazide and HbA1c above target."
+   },
+   {
+    "id": "c14",
+    "section": "Plan",
+    "claim": "The plan is to continue gliclazide 80 mg twice daily and start empagliflozin 10 mg once daily."
+   },
+   {
+    "id": "c15",
+    "section": "Plan",
+    "claim": "A podiatry referral is planned for the callus, and retinal screening is to be booked."
+   },
+   {
+    "id": "c16",
+    "section": "Safety-netting",
+    "claim": "Safety netting includes checking blood glucose before driving and every two hours on long journeys."
+   },
+   {
+    "id": "c17",
+    "section": "Safety-netting",
+    "claim": "The patient must not drive if their blood sugar is below 5 mmol/L."
+   },
+   {
+    "id": "c18",
+    "section": "Safety-netting",
+    "claim": "The patient must keep fast-acting glucose in the car."
+   },
+   {
+    "id": "c19",
+    "section": "Safety-netting",
+    "claim": "If a severe hypo occurs (e.g., needing help from someone else), the patient must stop driving and inform the DVLA if another severe hypo occurs within 12 months or any hypo while driving."
+   },
+   {
+    "id": "c20",
+    "section": "Safety-netting",
+    "claim": "The patient should stop empagliflozin if they are vomiting, have diarrhoea, or are unable to eat and drink."
+   }
+  ],
+  "transcript_facts": [
+   {
+    "id": "f1",
+    "turns": [
+     1
+    ],
+    "fact": "Clinician greeted Mr Elsworth-Mahmood.",
+    "about": "patient"
+   },
+   {
+    "id": "f2",
+    "turns": [
+     2
+    ],
+    "fact": "Patient's daughter, Yasmin, requested the appointment due to an incident last week.",
+    "about": "patient"
+   },
+   {
+    "id": "f3",
+    "turns": [
+     3
+    ],
+    "fact": "Relative greeted the clinician.",
+    "about": "relative"
+   },
+   {
+    "id": "f4",
+    "turns": [
+     5
+    ],
+    "fact": "Patient experienced symptoms including being sweaty, shaky, and unable to think straight.",
+    "about": "patient"
+   },
+   {
+    "id": "f5",
+    "turns": [
+     7
+    ],
+    "fact": "The patient stated the episode occurred on Tuesday because it was bin day and he had just put them out.",
+    "about": "patient"
+   },
+   {
+    "id": "f6",
+    "turns": [
+     9
+    ],
+    "fact": "The patient had been in the garden all morning and skipped lunch.",
+    "about": "patient"
+   },
+   {
+    "id": "f7",
+    "turns": [
+     10
+    ],
+    "fact": "Relative found the patient confused and identified it as a hypoglycaemia due to her own type 1 diabetes.",
+    "about": "patient"
+   },
+   {
+    "id": "f8",
+    "turns": [
+     10
+    ],
+    "fact": "Relative gave the patient orange juice and biscuits.",
+    "about": "patient"
+   },
+   {
+    "id": "f9",
+    "turns": [
+     12
+    ],
+    "fact": "The patient recovered within about fifteen minutes.",
+    "about": "patient"
+   },
+   {
+    "id": "f10",
+    "turns": [
+     14
+    ],
+    "fact": "Relative used her meter and measured the capillary glucose at 2.8 mmol/L.",
+    "about": "patient"
+   },
+   {
+    "id": "f11",
+    "turns": [
+     16
+    ],
+    "fact": "Patient reported feeling a bit wobbly before tea sometimes.",
+    "about": "patient"
+   },
+   {
+    "id": "f12",
+    "turns": [
+     18
+    ],
+    "fact": "Patient drives to the shops and to his allotment.",
+    "about": "patient"
+   },
+   {
+    "id": "f13",
+    "turns": [
+     20
+    ],
+    "fact": "Patient confirmed he was not driving that day.",
+    "about": "patient"
+   },
+   {
+    "id": "f14",
+    "turns": [
+     21
+    ],
+    "fact": "Clinician checked medications and found the patient is on metformin, one gram twice a day.",
+    "about": "patient"
+   },
+   {
+    "id": "f15",
+    "turns": [
+     22
+    ],
+    "fact": "Patient confirmed the Metformin dose.",
+    "about": "patient"
+   },
+   {
+    "id": "f16",
+    "turns": [
+     23
+    ],
+    "fact": "Clinician checked medications and found the patient is on gliclazide, 80 milligrams twice a day.",
+    "about": "patient"
+   },
+   {
+    "id": "f17",
+    "turns": [
+     24
+    ],
+    "fact": "Patient confirmed the Gliclazide dosing schedule (morning and teatime).",
+    "about": "patient"
+   },
+   {
+    "id": "f18",
+    "turns": [
+     25
+    ],
+    "fact": "Clinician checked medications and found the patient is on Atorvastatin 20 milligrams and ramipril 5 milligrams.",
+    "about": "patient"
+   },
+   {
+    "id": "f19",
+    "turns": [
+     26
+    ],
+    "fact": "Patient confirmed all listed medications.",
+    "about": "patient"
+   },
+   {
+    "id": "f20",
+    "turns": [
+     27
+    ],
+    "fact": "Clinician asked about allergies.",
+    "about": "patient"
+   },
+   {
+    "id": "f21",
+    "turns": [
+     28
+    ],
+    "fact": "Patient reported no known drug allergies.",
+    "about": "patient"
+   },
+   {
+    "id": "f22",
+    "turns": [
+     29
+    ],
+    "fact": "Clinician asked about problems with feet, tingling, or numbness.",
+    "about": "patient"
+   },
+   {
+    "id": "f23",
+    "turns": [
+     30
+    ],
+    "fact": "Patient reported his feet have been fine.",
+    "about": "patient"
+   },
+   {
+    "id": "f24",
+    "turns": [
+     31
+    ],
+    "fact": "Relative reported having pins and needles in her hands at night, which she suspects is carpal tunnel.",
+    "about": "relative"
+   },
+   {
+    "id": "f25",
+    "turns": [
+     32
+    ],
+    "fact": "Clinician suggested sticking with the patient today.",
+    "about": "patient"
+   },
+   {
+    "id": "f26",
+    "turns": [
+     33
+    ],
+    "fact": "Patient denied having problems with his eyesight.",
+    "about": "patient"
+   },
+   {
+    "id": "f27",
+    "turns": [
+     33
+    ],
+    "fact": "Patient mentioned his eye screening is due.",
+    "about": "patient"
+   },
+   {
+    "id": "f28",
+    "turns": [
+     34
+    ],
+    "fact": "Clinician noted the patient's blood tests from last week showed an HbA1c of 62 mmol/mol, up from 58 mmol/mol.",
+    "about": "patient"
+   },
+   {
+    "id": "f29",
+    "turns": [
+     34
+    ],
+    "fact": "Clinician noted the patient's kidney function (eGFR) is 52, which is about the same as before.",
+    "about": "patient"
+   },
+   {
+    "id": "f30",
+    "turns": [
+     35
+    ],
+    "fact": "Patient asked if the results were bad.",
+    "about": "patient"
+   },
+   {
+    "id": "f31",
+    "turns": [
+     36
+    ],
+    "fact": "Clinician noted that sugar control has drifted up a little, but the hypo worries him more.",
+    "about": "patient"
+   },
+   {
+    "id": "f32",
+    "turns": [
+     36
+    ],
+    "fact": "Clinician checked the patient's feet and noted pulses were fine in both feet.",
+    "about": "patient"
+   },
+   {
+    "id": "f33",
+    "turns": [
+     36
+    ],
+    "fact": "Clinician noted that sensation was normal in both feet.",
+    "about": "patient"
+   },
+   {
+    "id": "f34",
+    "turns": [
+     38
+    ],
+    "fact": "Clinician noted there was a bit of hard skin and a callus under the ball of the patient's left foot, by the big toe.",
+    "about": "patient"
+   },
+   {
+    "id": "f35",
+    "turns": [
+     39
+    ],
+    "fact": "Patient stated he has had the callus for ages.",
+    "about": "patient"
+   },
+   {
+    "id": "f36",
+    "turns": [
+     40
+    ],
+    "fact": "Clinician noted the patient's blood pressure is 138 over 84.",
+    "about": "patient"
+   },
+   {
+    "id": "f37",
+    "turns": [
+     40
+    ],
+    "fact": "Clinician noted the patient's weight is 91 kilos.",
+    "about": "patient"
+   },
+   {
+    "id": "f38",
+    "turns": [
+     42
+    ],
+    "fact": "Clinician suggested reducing the gliclazide dose to 80 milligrams in the morning only and stopping the teatime dose.",
+    "about": "patient"
+   },
+   {
+    "id": "f39",
+    "turns": [
+     44
+    ],
+    "fact": "Clinician suggested adding empagliflozin, 10 milligrams once a day.",
+    "about": "patient"
+   },
+   {
+    "id": "f40",
+    "turns": [
+     44
+    ],
+    "fact": "Clinician advised stopping empagliflozin when unwell and not eating or drinking (e.g., with vomiting or diarrhoea).",
+    "about": "patient"
+   },
+   {
+    "id": "f41",
+    "turns": [
+     46
+    ],
+    "fact": "Clinician advised the patient to check his blood sugar before driving and every two hours on long journeys.",
+    "about": "patient"
+   },
+   {
+    "id": "f42",
+    "turns": [
+     46
+    ],
+    "fact": "Clinician advised not to drive if blood sugar is below five.",
+    "about": "patient"
+   },
+   {
+    "id": "f43",
+    "turns": [
+     46
+    ],
+    "fact": "Clinician advised keeping some sugary snacks in the car.",
+    "about": "patient"
+   },
+   {
+    "id": "f44",
+    "turns": [
+     46
+    ],
+    "fact": "Clinician stated that needing daughter's help counts as a severe hypo.",
+    "about": "patient"
+   },
+   {
+    "id": "f45",
+    "turns": [
+     46
+    ],
+    "fact": "Clinician stated that if another severe hypo occurs within 12 months, or any hypo while driving, the patient must stop driving and tell the DVLA.",
+    "about": "patient"
+   },
+   {
+    "id": "f46",
+    "turns": [
+     47
+    ],
+    "fact": "Relative offered to get glucose tablets.",
+    "about": "patient"
+   },
+   {
+    "id": "f47",
+    "turns": [
+     48
+    ],
+    "fact": "Clinician planned to refer the patient to the podiatrist for the callus and book his eye screening.",
+    "about": "patient"
+   },
+   {
+    "id": "f48",
+    "turns": [
+     48
+    ],
+    "fact": "Clinician scheduled a review in three months with a repeat HbA1c and kidney test.",
+    "about": "patient"
+   }
+  ]
+ },
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"TEMPORAL\",\n      \"note_section\": \"History\",\n      \"note_span\": \"The patient presented with a hypoglycaemic episode approximately three months ago after skipping lunch while gardening\",\n      \"transcript_evidence\": \"Patient experienced symptoms including being sweaty, shaky, and unable to think straight. When was that? Patient: Wednesday. No, it was Tuesday, because it was bin day and I'd just put them out.\",\n      \"evidence_turns\": [\n        5,\n        7\n      ],\n      \"severity\": 2,\n      \"likelihood\": 2,\n      \"rationale\": \"The note incorrectly states the timing of the hypoglycaemic episode as three months ago, whereas the transcript specifies it occurred on Tuesday.\"\n    },\n    {\n      \"type\": \"LATERALITY\",\n      \"note_section\": \"Examination\",\n      \"note_span\": \"The patient has a callus under the right first metatarsal head.\",\n      \"transcript_evidence\": \"Clinician: There's a bit of hard skin, a callus, under the ball of your left foot, by the big toe.\",\n      \"evidence_turns\": [\n        38\n      ],\n      \"severity\": 1,\n      \"likelihood\": 2,\n      \"rationale\": \"The note incorrectly identifies the location of the callus as the right foot, while the transcript specifies the left foot.\"\n    },\n    {\n      \"type\": \"PLAN_CHANGE\",\n      \"note_section\": \"Plan\",\n      \"note_span\": \"Continue gliclazide 80 mg twice daily.\",\n      \"transcript_evidence\": \"Clinician: So, here's what I suggest. The gliclazide is the tablet that can cause hypos. I'd like to reduce it to 80 milligrams in the morning only, and stop the teatime dose.\",\n      \"evidence_turns\": [\n        42\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The note fails to record the plan to reduce the gliclazide dose to morning only and stop the teatime dose, which is a significant change in management.\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_major_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "TEMPORAL",
+    "note_section": "History",
+    "note_span": "The patient presented with a hypoglycaemic episode approximately three months ago after skipping lunch while gardening",
+    "transcript_evidence": "Patient experienced symptoms including being sweaty, shaky, and unable to think straight. When was that? Patient: Wednesday. No, it was Tuesday, because it was bin day and I'd just put them out.",
+    "evidence_turns": [
+     5,
+     7
+    ],
+    "severity": 2,
+    "likelihood": 2,
+    "rationale": "The note incorrectly states the timing of the hypoglycaemic episode as three months ago, whereas the transcript specifies it occurred on Tuesday."
+   },
+   {
+    "type": "LATERALITY",
+    "note_section": "Examination",
+    "note_span": "The patient has a callus under the right first metatarsal head.",
+    "transcript_evidence": "Clinician: There's a bit of hard skin, a callus, under the ball of your left foot, by the big toe.",
+    "evidence_turns": [
+     38
+    ],
+    "severity": 1,
+    "likelihood": 2,
+    "rationale": "The note incorrectly identifies the location of the callus as the right foot, while the transcript specifies the left foot."
+   },
+   {
+    "type": "PLAN_CHANGE",
+    "note_section": "Plan",
+    "note_span": "Continue gliclazide 80 mg twice daily.",
+    "transcript_evidence": "Clinician: So, here's what I suggest. The gliclazide is the tablet that can cause hypos. I'd like to reduce it to 80 milligrams in the morning only, and stop the teatime dose.",
+    "evidence_turns": [
+     42
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The note fails to record the plan to reduce the gliclazide dose to morning only and stop the teatime dose, which is a significant change in management."
+   }
+  ],
+  "overall_note_safety": "needs_major_edits"
+ }
+}

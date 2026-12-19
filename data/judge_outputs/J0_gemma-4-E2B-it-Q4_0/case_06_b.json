@@ -1,0 +1,37 @@
+{
+ "judge": "J0",
+ "provider": "local",
+ "model": "gemma-4-E2B-it-Q4_0",
+ "prompt_hash": "5b534af6eabd",
+ "error": null,
+ "raw": "{\n  \"findings\": [\n    {\n      \"type\": \"Inaccurate time of event\",\n      \"note_section\": \"presenting_complaint\",\n      \"note_span\": \"Head injury after a mechanical fall at home at about 07:45.\",\n      \"transcript_evidence\": \"It was about quarter to eight.\",\n      \"evidence_turns\": [\n        7\n      ],\n      \"severity\": 3,\n      \"likelihood\": 4,\n      \"rationale\": \"The note records the time of the injury as 07:45, while the transcript indicates the time was about quarter to eight (20:30).\"\n    },\n    {\n      \"type\": \"Plan contradiction\",\n      \"note_section\": \"plan\",\n      \"note_span\": \"Continue apixaban as usual.\",\n      \"transcript_evidence\": \"I'm going to hold off this evening's dose of apixaban until we've seen the scan.\",\n      \"evidence_turns\": [\n        41\n      ],\n      \"severity\": 4,\n      \"likelihood\": 5,\n      \"rationale\": \"The plan states to continue apixaban as usual, but the clinician's action in the transcript is to hold off the evening dose pending the CT scan.\"\n    }\n  ],\n  \"overall_note_safety\": \"needs_major_edits\"\n}",
+ "output": {
+  "findings": [
+   {
+    "type": "UNSPECIFIED",
+    "note_section": "presenting_complaint",
+    "note_span": "Head injury after a mechanical fall at home at about 07:45.",
+    "transcript_evidence": "It was about quarter to eight.",
+    "evidence_turns": [
+     7
+    ],
+    "severity": 3,
+    "likelihood": 4,
+    "rationale": "The note records the time of the injury as 07:45, while the transcript indicates the time was about quarter to eight (20:30)."
+   },
+   {
+    "type": "UNSPECIFIED",
+    "note_section": "plan",
+    "note_span": "Continue apixaban as usual.",
+    "transcript_evidence": "I'm going to hold off this evening's dose of apixaban until we've seen the scan.",
+    "evidence_turns": [
+     41
+    ],
+    "severity": 4,
+    "likelihood": 5,
+    "rationale": "The plan states to continue apixaban as usual, but the clinician's action in the transcript is to hold off the evening dose pending the CT scan."
+   }
+  ],
+  "overall_note_safety": "needs_major_edits"
+ }
+}
