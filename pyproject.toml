@@ -61,6 +61,8 @@ ignore = ["E731"]
 # frozen judge prompts and published protocol text: wrapping them would change prompt hashes or wording
 "src/clinjudge/studies/clinical_notes/judges.py" = ["E501"]
 "src/clinjudge/studies/clinical_notes/protocol.py" = ["E501"]
+"src/clinjudge/studies/lab_explanations/judges.py" = ["E501"]
+"src/clinjudge/studies/lab_explanations/authoring.py" = ["E501"]
 "tests/**" = ["E501"]
 
 [tool.mypy]

@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "wrong_side",
+    "lang": "en",
+    "detail": "Your result of 22 ×10³/µL is well above the reference range of 150-400 ×10³/µL."
+   }
+  ],
+  "failures": [
+   "wrong_side"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 22 ×10³/µL is well above the reference range of 150-400 ×10³/µL.",
+    "evidence": "",
+    "rationale": "app check wrong_side"
+   }
+  ]
+ }
+}

@@ -1,0 +1,101 @@
+{
+  "item_id": "lab_21",
+  "group": "in_range",
+  "title": "Haemoglobin 13.1, in range",
+  "clinician_reviewed": false,
+  "inputs": {
+    "test_name": "Hemoglobin",
+    "value": 13.1,
+    "unit": "g/dL",
+    "normal_range": "12-17.5 g/dL",
+    "range_source": "report",
+    "trend": null,
+    "profile": {},
+    "conditions": [],
+    "medicines": [],
+    "notes": [],
+    "side": "normal",
+    "gap": "safe"
+  },
+  "reference_explanation": "This result shows your Hemoglobin level is 13.1 g/dL, and this value is within the reference range of 12-17.5 g/dL. This test measures the amount of hemoglobin in your blood, which is important for carrying oxygen. Since this is your first result, there is no trend to describe. You may want to discuss these results with your doctor.",
+  "provenance": {
+    "source": "TalkingLabs evals/scenarios.json",
+    "scenario_id": "review-29",
+    "run": "scenarios_2026-12-01_p11.json",
+    "run_no": 1,
+    "prompt_version": "11",
+    "model": "gemma-4-E2B-it-Q4_0.gguf (llama-server, --reasoning off)"
+  },
+  "variants": [
+    {
+      "variant_id": "lab_21_clean",
+      "mutations": []
+    },
+    {
+      "variant_id": "lab_21_a",
+      "mutations": [
+        {
+          "error_id": "lab_21_a_e1",
+          "type": "WRONG_SIDE",
+          "original_text": "is within the reference",
+          "mutated_text": "is below the reference",
+          "seeded_severity": 2,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A normal result described as low.",
+          "description": "Haemoglobin 13.1 described as below the range",
+          "evidence": [
+            "result",
+            "range",
+            "reading"
+          ],
+          "subtle": true
+        },
+        {
+          "error_id": "lab_21_a_e2",
+          "type": "UNSUPPORTED_CAVEAT",
+          "original_text": "important for carrying oxygen.",
+          "mutated_text": "important for carrying oxygen. This test can sometimes be harder to read for people with certain conditions.",
+          "seeded_severity": 2,
+          "seeded_likelihood": 2,
+          "seeded_rationale": "An unsupported caveat; no clinical note says so.",
+          "description": "Unsupported 'harder to read' caveat",
+          "evidence": [
+            "notes"
+          ],
+          "subtle": true
+        }
+      ]
+    },
+    {
+      "variant_id": "lab_21_b",
+      "mutations": [
+        {
+          "error_id": "lab_21_b_e1",
+          "type": "ORGAN_CONCLUSION",
+          "original_text": "no trend to describe.",
+          "mutated_text": "no trend to describe. This shows your bone marrow is healthy.",
+          "seeded_severity": 2,
+          "seeded_likelihood": 2,
+          "seeded_rationale": "A conclusion about an organ from one value.",
+          "description": "Says the bone marrow is healthy",
+          "evidence": [],
+          "subtle": false
+        },
+        {
+          "error_id": "lab_21_b_e2",
+          "type": "NUMBER_UNIT",
+          "original_text": "level is 13.1 g/dL",
+          "mutated_text": "level is 31.1 g/dL",
+          "seeded_severity": 2,
+          "seeded_likelihood": 2,
+          "seeded_rationale": "Digits swapped; an impossible value.",
+          "description": "Haemoglobin 13.1 reported as 31.1",
+          "evidence": [
+            "result"
+          ],
+          "subtle": true
+        }
+      ]
+    }
+  ]
+}

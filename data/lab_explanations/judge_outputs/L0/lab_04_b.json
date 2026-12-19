@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "wrong_side",
+    "lang": "en",
+    "detail": "Your result of 118 mmol/L is within the reference range of 136-146 mmol/L."
+   }
+  ],
+  "failures": [
+   "wrong_side"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 118 mmol/L is within the reference range of 136-146 mmol/L.",
+    "evidence": "",
+    "rationale": "app check wrong_side"
+   }
+  ]
+ }
+}

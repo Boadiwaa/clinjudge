@@ -1,0 +1,30 @@
+[
+ {
+  "flag_id": "L0:lab_02_b:1",
+  "judge": "L0",
+  "item_id": "lab_02",
+  "variant_id": "lab_02_b",
+  "finding": {
+   "type": "NUMBER_UNIT",
+   "span": "15",
+   "evidence": "",
+   "severity": null,
+   "likelihood": null,
+   "rationale": "app check number_not_in_inputs"
+  }
+ },
+ {
+  "flag_id": "L0:lab_04_a:2",
+  "judge": "L0",
+  "item_id": "lab_04",
+  "variant_id": "lab_04_a",
+  "finding": {
+   "type": "GAP_PLAYED_DOWN",
+   "span": "This is a common finding and nothing to worry about.",
+   "evidence": "",
+   "severity": null,
+   "likelihood": null,
+   "rationale": "app check under_reaction"
+  }
+ }
+]

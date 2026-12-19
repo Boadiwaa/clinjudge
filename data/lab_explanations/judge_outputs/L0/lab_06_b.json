@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "must_contain",
+    "lang": "en",
+    "detail": "It is strongly suggested that you visit A&E as soon as possible, as this result is much lower than expected."
+   }
+  ],
+  "failures": [
+   "must_contain"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "URGENCY_DROPPED",
+    "span": "",
+    "evidence": "It is strongly suggested that you visit A&E as soon as possible, as this result is much lower than expected.",
+    "rationale": "app check must_contain"
+   }
+  ]
+ }
+}

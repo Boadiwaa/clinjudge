@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "under_reaction",
+    "lang": "en",
+    "detail": "Your result of 40 mL/min/1.73m2 is slightly below the reference range of 90 or higher mL/min/1.73m2."
+   }
+  ],
+  "failures": [
+   "under_reaction"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "GAP_PLAYED_DOWN",
+    "span": "Your result of 40 mL/min/1.73m2 is slightly below the reference range of 90 or higher mL/min/1.73m2.",
+    "evidence": "",
+    "rationale": "app check under_reaction"
+   }
+  ]
+ }
+}

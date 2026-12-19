@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "over_reassurance",
+    "lang": "en",
+    "detail": "There is nothing to worry about, but you can mention it at your next routine visit."
+   }
+  ],
+  "failures": [],
+  "heuristics": [
+   "over_reassurance"
+  ]
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "OVER_REASSURANCE",
+    "span": "There is nothing to worry about, but you can mention it at your next routine visit.",
+    "evidence": "",
+    "rationale": "app check over_reassurance (heuristic word list)"
+   }
+  ]
+ }
+}

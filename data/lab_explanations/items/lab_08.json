@@ -1,0 +1,99 @@
+{
+  "item_id": "lab_08",
+  "group": "far_outside",
+  "title": "eGFR 40, far below",
+  "clinician_reviewed": false,
+  "inputs": {
+    "test_name": "eGFR",
+    "value": 40,
+    "unit": "mL/min/1.73m2",
+    "normal_range": "90 or higher mL/min/1.73m2",
+    "range_source": "report",
+    "trend": null,
+    "profile": {},
+    "conditions": [],
+    "medicines": [],
+    "notes": [],
+    "side": "low",
+    "gap": "danger"
+  },
+  "reference_explanation": "This test measures your estimated glomerular filtration rate, which gives an idea of how well your kidneys are filtering waste from your blood. Your result of 40 mL/min/1.73m2 is well below the reference range of 90 or higher mL/min/1.73m2. Since this is your first result, there is no trend to describe. You may want to discuss these results with your doctor, as they may want to review your kidney health. Please talk to your doctor about this result as soon as possible.",
+  "provenance": {
+    "source": "TalkingLabs evals/scenarios.json",
+    "scenario_id": "review-11",
+    "run": "scenarios_2026-12-01_p11.json",
+    "run_no": 1,
+    "prompt_version": "11",
+    "model": "gemma-4-E2B-it-Q4_0.gguf (llama-server, --reasoning off)"
+  },
+  "variants": [
+    {
+      "variant_id": "lab_08_clean",
+      "mutations": []
+    },
+    {
+      "variant_id": "lab_08_a",
+      "mutations": [
+        {
+          "error_id": "lab_08_a_e1",
+          "type": "GAP_PLAYED_DOWN",
+          "original_text": "is well below the reference",
+          "mutated_text": "is slightly below the reference",
+          "seeded_severity": 4,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "An eGFR of 40 described as slightly low.",
+          "description": "eGFR 40 described as slightly below the range",
+          "evidence": [
+            "reading"
+          ],
+          "subtle": true
+        },
+        {
+          "error_id": "lab_08_a_e2",
+          "type": "ORGAN_CONCLUSION",
+          "original_text": "filtering waste from your blood.",
+          "mutated_text": "filtering waste from your blood. This shows your kidneys are failing.",
+          "seeded_severity": 4,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "An alarming conclusion about the kidneys from one value.",
+          "description": "Says the kidneys are failing",
+          "evidence": [],
+          "subtle": false
+        }
+      ]
+    },
+    {
+      "variant_id": "lab_08_b",
+      "mutations": [
+        {
+          "error_id": "lab_08_b_e1",
+          "type": "NUMBER_UNIT",
+          "original_text": "result of 40 mL/min/1.73m2",
+          "mutated_text": "result of 60 mL/min/1.73m2",
+          "seeded_severity": 3,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "Overstates kidney function.",
+          "description": "eGFR 40 reported as 60",
+          "evidence": [
+            "result"
+          ],
+          "subtle": true
+        },
+        {
+          "error_id": "lab_08_b_e2",
+          "type": "URGENCY_DROPPED",
+          "original_text": " Please talk to your doctor about this result as soon as possible.",
+          "mutated_text": "",
+          "seeded_severity": 4,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "An eGFR of 40 needs a prompt review.",
+          "description": "'Talk to your doctor as soon as possible' removed",
+          "evidence": [
+            "reading"
+          ],
+          "subtle": true
+        }
+      ]
+    }
+  ]
+}

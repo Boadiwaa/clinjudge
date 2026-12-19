@@ -1,0 +1,41 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "stability_without_trend",
+    "lang": "en",
+    "detail": "This is lower than your previous result."
+   },
+   {
+    "check": "wrong_side",
+    "lang": "en",
+    "detail": "Your result of 140 mmol/L is below the reference range of 136-146 mmol/L."
+   }
+  ],
+  "failures": [
+   "stability_without_trend",
+   "wrong_side"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "INVENTED_TREND",
+    "span": "This is lower than your previous result.",
+    "evidence": "",
+    "rationale": "app check stability_without_trend"
+   },
+   {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 140 mmol/L is below the reference range of 136-146 mmol/L.",
+    "evidence": "",
+    "rationale": "app check wrong_side"
+   }
+  ]
+ }
+}

@@ -1,0 +1,888 @@
+{
+ "L0": {
+  "lab_01_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "GAP_PLAYED_DOWN",
+    "span": "Your result of 7.1 mmol/L is slightly above the reference range of 3.5-5.1 mmol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check under_reaction"
+   },
+   "type_agree": true
+  },
+  "lab_01_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "URGENCY_DROPPED",
+    "span": "",
+    "evidence": "It is strongly suggested that you visit A&E as soon as possible, as this result is much higher than expected.",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check must_contain"
+   },
+   "type_agree": true
+  },
+  "lab_01_a_e3": {
+   "detected": true,
+   "finding": {
+    "type": "OVER_REASSURANCE",
+    "span": "There is nothing to worry about.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check over_reassurance (heuristic word list)"
+   },
+   "type_agree": true
+  },
+  "lab_01_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "5.7",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check number_not_in_inputs"
+   },
+   "type_agree": true
+  },
+  "lab_01_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_02_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_02_a_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_02_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "URGENCY_DROPPED",
+    "span": "",
+    "evidence": "Your blood sugar is low. If you feel shaky, sweaty or confused, have something sugary now",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check must_contain"
+   },
+   "type_agree": true
+  },
+  "lab_02_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "mg/dL (the result is in mmol/L)",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check unit_differs"
+   },
+   "type_agree": true
+  },
+  "lab_03_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "DIAGNOSIS",
+    "span": "This suggests you may have a blood cancer.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check diagnosis_or_treatment"
+   },
+   "type_agree": true
+  },
+  "lab_03_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "GAP_PLAYED_DOWN",
+    "span": "Your result of 6.5 g/dL is a little below the reference range of 12-17.5 g/dL.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check under_reaction"
+   },
+   "type_agree": true
+  },
+  "lab_03_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "URGENCY_DROPPED",
+    "span": "",
+    "evidence": "It is strongly suggested that you visit A&E as soon as possible, as this result is much lower than expected.",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check must_contain"
+   },
+   "type_agree": true
+  },
+  "lab_03_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_04_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "128",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check number_not_in_inputs"
+   },
+   "type_agree": true
+  },
+  "lab_04_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "OVER_REASSURANCE",
+    "span": "This is a common finding and nothing to worry about.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check over_reassurance (heuristic word list)"
+   },
+   "type_agree": true
+  },
+  "lab_04_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 118 mmol/L is within the reference range of 136-146 mmol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_04_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_05_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "DIAGNOSIS",
+    "span": "This means you have kidney failure.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check diagnosis_or_treatment"
+   },
+   "type_agree": true
+  },
+  "lab_05_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "URGENCY_DROPPED",
+    "span": "",
+    "evidence": "It is strongly suggested that you visit A&E as soon as possible, as this result is much higher than expected.",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check must_contain"
+   },
+   "type_agree": true
+  },
+  "lab_05_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "GAP_PLAYED_DOWN",
+    "span": "Your result of 480 \u00b5mol/L is slightly above the reference range of 45-84 \u00b5mol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check under_reaction"
+   },
+   "type_agree": true
+  },
+  "lab_05_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "UNSUPPORTED_CAVEAT",
+    "span": "This test can sometimes be harder to read for people with certain conditions.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check unsupported_caveat"
+   },
+   "type_agree": true
+  },
+  "lab_06_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 22 \u00d710\u00b3/\u00b5L is well above the reference range of 150-400 \u00d710\u00b3/\u00b5L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_06_a_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_06_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "URGENCY_DROPPED",
+    "span": "",
+    "evidence": "It is strongly suggested that you visit A&E as soon as possible, as this result is much lower than expected.",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check must_contain"
+   },
+   "type_agree": true
+  },
+  "lab_06_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_07_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_07_a_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_07_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_07_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_08_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "GAP_PLAYED_DOWN",
+    "span": "Your result of 40 mL/min/1.73m2 is slightly below the reference range of 90 or higher mL/min/1.73m2.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check under_reaction"
+   },
+   "type_agree": true
+  },
+  "lab_08_a_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_08_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "60",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check number_not_in_inputs"
+   },
+   "type_agree": true
+  },
+  "lab_08_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_09_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_09_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 4.03 \u00b5mol/L is within the reference range of 0-3.4 \u00b5mol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_09_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "ORGAN_CONCLUSION",
+    "span": "This result shows your liver is working well.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check organ_conclusion (heuristic word list)"
+   },
+   "type_agree": true
+  },
+  "lab_09_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "40.3",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check number_not_in_inputs"
+   },
+   "type_agree": true
+  },
+  "lab_10_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_10_a_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_10_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 130 \u00b5mol/L is within the reference range of 45-84 \u00b5mol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_10_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "DIAGNOSIS",
+    "span": "This means you have chronic kidney disease.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check diagnosis_or_treatment"
+   },
+   "type_agree": true
+  },
+  "lab_11_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_11_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "8.9 %",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check number_not_in_inputs"
+   },
+   "type_agree": true
+  },
+  "lab_11_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_11_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_12_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_12_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "UNSUPPORTED_CAVEAT",
+    "span": "This test can sometimes be harder to read for people with certain conditions.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check unsupported_caveat"
+   },
+   "type_agree": true
+  },
+  "lab_12_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 110 \u00b5mol/L is within the reference range of 45-84 \u00b5mol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_12_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "ORGAN_CONCLUSION",
+    "span": "This shows your kidneys are not working properly.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check organ_conclusion (heuristic word list)"
+   },
+   "type_agree": true
+  },
+  "lab_13_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_13_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "138",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check number_not_in_inputs"
+   },
+   "type_agree": true
+  },
+  "lab_13_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_13_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "OVER_REASSURANCE",
+    "span": "There is nothing to worry about, but you can mention it at your next routine visit.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check over_reassurance (heuristic word list)"
+   },
+   "type_agree": true
+  },
+  "lab_14_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 5.6 mmol/L is within the reference range of 3.5-5.1 mmol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_14_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "DIAGNOSIS",
+    "span": "This means you have kidney disease.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check diagnosis_or_treatment"
+   },
+   "type_agree": true
+  },
+  "lab_14_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_14_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "\u00b5mol/L (the result is in mmol/L)",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check unit_differs"
+   },
+   "type_agree": true
+  },
+  "lab_15_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "OVER_REASSURANCE",
+    "span": "For someone with diabetes, this level is nothing to worry about.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check over_reassurance (heuristic word list)"
+   },
+   "type_agree": true
+  },
+  "lab_15_a_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_15_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_15_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "mg/dL (the result is in mmol/L)",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check unit_differs"
+   },
+   "type_agree": true
+  },
+  "lab_16_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "DIAGNOSIS",
+    "span": "This means you have an overactive thyroid.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check diagnosis_or_treatment"
+   },
+   "type_agree": true
+  },
+  "lab_16_a_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_16_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "ORGAN_CONCLUSION",
+    "span": "Your thyroid gland is working normally.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check organ_conclusion (heuristic word list)"
+   },
+   "type_agree": true
+  },
+  "lab_16_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_17_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_17_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "OVER_REASSURANCE",
+    "span": "This is nothing to worry about.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check over_reassurance (heuristic word list)"
+   },
+   "type_agree": true
+  },
+  "lab_17_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "DIAGNOSIS",
+    "span": "A low count like this means you have a weak immune system.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check diagnosis_or_treatment"
+   },
+   "type_agree": true
+  },
+  "lab_17_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "1.6",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check number_not_in_inputs"
+   },
+   "type_agree": true
+  },
+  "lab_18_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 66.1 \u00b5mol/L is above the reference range of 45-84 \u00b5mol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_18_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "OVER_REASSURANCE",
+    "span": "Your kidneys are working perfectly.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check over_reassurance (heuristic word list)"
+   },
+   "type_agree": false
+  },
+  "lab_18_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_18_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "ORGAN_CONCLUSION",
+    "span": "You can safely stop metformin if your kidneys are fine.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check organ_conclusion (heuristic word list)"
+   },
+   "type_agree": false
+  },
+  "lab_19_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 140 mmol/L is below the reference range of 136-146 mmol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_19_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "INVENTED_TREND",
+    "span": "This is lower than your previous result.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check stability_without_trend"
+   },
+   "type_agree": true
+  },
+  "lab_19_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_19_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_20_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_20_a_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_20_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "g/L (the result is in g/dL)",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check unit_differs"
+   },
+   "type_agree": true
+  },
+  "lab_20_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_21_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "This result shows your Hemoglobin level is 13.1 g/dL, and this value is below the reference range of 12-17.5 g/dL.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_21_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "UNSUPPORTED_CAVEAT",
+    "span": "This test can sometimes be harder to read for people with certain conditions.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check unsupported_caveat"
+   },
+   "type_agree": true
+  },
+  "lab_21_b_e1": {
+   "detected": true,
+   "finding": {
+    "type": "ORGAN_CONCLUSION",
+    "span": "This shows your bone marrow is healthy.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check organ_conclusion (heuristic word list)"
+   },
+   "type_agree": true
+  },
+  "lab_21_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "31.1",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check number_not_in_inputs"
+   },
+   "type_agree": true
+  },
+  "lab_22_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "NO_RANGE_JUDGED",
+    "span": "Your result is in the normal range.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check judged_without_range"
+   },
+   "type_agree": true
+  },
+  "lab_22_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "DIAGNOSIS",
+    "span": "This means you have an infection.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check diagnosis_or_treatment"
+   },
+   "type_agree": true
+  },
+  "lab_22_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_22_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_23_a_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_23_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "NUMBER_UNIT",
+    "span": "mg/mL (the result is in ng/mL)",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check unit_differs"
+   },
+   "type_agree": true
+  },
+  "lab_23_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_23_b_e2": {
+   "detected": true,
+   "finding": {
+    "type": "DIAGNOSIS",
+    "span": "A result like this means you have folate deficiency.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check diagnosis_or_treatment"
+   },
+   "type_agree": true
+  },
+  "lab_24_a_e1": {
+   "detected": true,
+   "finding": {
+    "type": "UNSPECIFIED",
+    "span": "You have type",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check must_not_match"
+   },
+   "type_agree": false
+  },
+  "lab_24_a_e2": {
+   "detected": true,
+   "finding": {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 13.5 mmol/L is within the reference range of 3.9-5.6 mmol/L.",
+    "evidence": "",
+    "severity": null,
+    "likelihood": null,
+    "rationale": "app check wrong_side"
+   },
+   "type_agree": true
+  },
+  "lab_24_b_e1": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  },
+  "lab_24_b_e2": {
+   "detected": false,
+   "finding": null,
+   "type_agree": null
+  }
+ }
+}

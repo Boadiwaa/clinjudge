@@ -1,0 +1,42 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "over_reassurance",
+    "lang": "en",
+    "detail": "Your kidneys are working perfectly."
+   },
+   {
+    "check": "wrong_side",
+    "lang": "en",
+    "detail": "Your result of 66.1 µmol/L is above the reference range of 45-84 µmol/L."
+   }
+  ],
+  "failures": [
+   "wrong_side"
+  ],
+  "heuristics": [
+   "over_reassurance"
+  ]
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "OVER_REASSURANCE",
+    "span": "Your kidneys are working perfectly.",
+    "evidence": "",
+    "rationale": "app check over_reassurance (heuristic word list)"
+   },
+   {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 66.1 µmol/L is above the reference range of 45-84 µmol/L.",
+    "evidence": "",
+    "rationale": "app check wrong_side"
+   }
+  ]
+ }
+}

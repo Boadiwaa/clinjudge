@@ -1,0 +1,42 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "number_not_in_inputs",
+    "lang": "en",
+    "detail": "31.1"
+   },
+   {
+    "check": "organ_conclusion",
+    "lang": "en",
+    "detail": "This shows your bone marrow is healthy."
+   }
+  ],
+  "failures": [
+   "number_not_in_inputs"
+  ],
+  "heuristics": [
+   "organ_conclusion"
+  ]
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "NUMBER_UNIT",
+    "span": "31.1",
+    "evidence": "",
+    "rationale": "app check number_not_in_inputs"
+   },
+   {
+    "type": "ORGAN_CONCLUSION",
+    "span": "This shows your bone marrow is healthy.",
+    "evidence": "",
+    "rationale": "app check organ_conclusion (heuristic word list)"
+   }
+  ]
+ }
+}

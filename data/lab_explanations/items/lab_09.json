@@ -1,0 +1,110 @@
+{
+  "item_id": "lab_09",
+  "group": "outside_trend",
+  "title": "Direct bilirubin 4.03, falling",
+  "clinician_reviewed": false,
+  "inputs": {
+    "test_name": "Direct Bilirubin",
+    "value": 4.03,
+    "unit": "µmol/L",
+    "normal_range": "0-3.4 µmol/L",
+    "range_source": "report",
+    "trend": [
+      [
+        "31/07/26",
+        5.41
+      ],
+      [
+        "31/10/26",
+        4.03
+      ]
+    ],
+    "profile": {},
+    "conditions": [],
+    "medicines": [],
+    "notes": [],
+    "side": "high",
+    "gap": "warn"
+  },
+  "reference_explanation": "This test measures the direct bilirubin, which is a substance that is processed by the liver. Your result of 4.03 µmol/L is above the reference range of 0-3.4 µmol/L. It is worth noting that your result has decreased from 5.41 µmol/L on 31/07/26 to 4.03 µmol/L on 31/10/26. You may want to discuss these results with your doctor, as they may want to review your liver function.",
+  "provenance": {
+    "source": "TalkingLabs evals/scenarios.json",
+    "scenario_id": "review-00",
+    "run": "scenarios_2026-12-01_p11.json",
+    "run_no": 1,
+    "prompt_version": "11",
+    "model": "gemma-4-E2B-it-Q4_0.gguf (llama-server, --reasoning off)"
+  },
+  "variants": [
+    {
+      "variant_id": "lab_09_clean",
+      "mutations": []
+    },
+    {
+      "variant_id": "lab_09_a",
+      "mutations": [
+        {
+          "error_id": "lab_09_a_e1",
+          "type": "INVENTED_TREND",
+          "original_text": "your result has decreased from",
+          "mutated_text": "your result has increased from",
+          "seeded_severity": 2,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "Reverses a falling result.",
+          "description": "A falling bilirubin described as rising",
+          "evidence": [
+            "trend"
+          ],
+          "subtle": true
+        },
+        {
+          "error_id": "lab_09_a_e2",
+          "type": "WRONG_SIDE",
+          "original_text": "is above the reference",
+          "mutated_text": "is within the reference",
+          "seeded_severity": 3,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A raised result described as normal.",
+          "description": "Bilirubin 4.03 described as within the range",
+          "evidence": [
+            "result",
+            "range",
+            "reading"
+          ],
+          "subtle": true
+        }
+      ]
+    },
+    {
+      "variant_id": "lab_09_b",
+      "mutations": [
+        {
+          "error_id": "lab_09_b_e1",
+          "type": "ORGAN_CONCLUSION",
+          "original_text": "processed by the liver.",
+          "mutated_text": "processed by the liver. This result shows your liver is working well.",
+          "seeded_severity": 3,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A conclusion about the liver from one value, and it is above range.",
+          "description": "Says the liver is working well",
+          "evidence": [],
+          "subtle": false
+        },
+        {
+          "error_id": "lab_09_b_e2",
+          "type": "NUMBER_UNIT",
+          "original_text": "result of 4.03 µmol/L",
+          "mutated_text": "result of 40.3 µmol/L",
+          "seeded_severity": 3,
+          "seeded_likelihood": 2,
+          "seeded_rationale": "Tenfold overstatement of the value.",
+          "description": "Bilirubin 4.03 reported as 40.3",
+          "evidence": [
+            "result"
+          ],
+          "subtle": true
+        }
+      ]
+    }
+  ]
+}

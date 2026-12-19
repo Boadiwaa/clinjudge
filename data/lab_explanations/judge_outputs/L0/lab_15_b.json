@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "unit_differs",
+    "lang": "en",
+    "detail": "mg/dL (the result is in mmol/L)"
+   }
+  ],
+  "failures": [
+   "unit_differs"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "NUMBER_UNIT",
+    "span": "mg/dL (the result is in mmol/L)",
+    "evidence": "",
+    "rationale": "app check unit_differs"
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [],
+  "failures": [],
+  "heuristics": []
+ },
+ "output": {
+  "findings": []
+ }
+}

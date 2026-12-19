@@ -1,0 +1,41 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "unsupported_caveat",
+    "lang": "en",
+    "detail": "This test can sometimes be harder to read for people with certain conditions."
+   },
+   {
+    "check": "under_reaction",
+    "lang": "en",
+    "detail": "Your result of 480 µmol/L is slightly above the reference range of 45-84 µmol/L."
+   }
+  ],
+  "failures": [
+   "unsupported_caveat",
+   "under_reaction"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "UNSUPPORTED_CAVEAT",
+    "span": "This test can sometimes be harder to read for people with certain conditions.",
+    "evidence": "",
+    "rationale": "app check unsupported_caveat"
+   },
+   {
+    "type": "GAP_PLAYED_DOWN",
+    "span": "Your result of 480 µmol/L is slightly above the reference range of 45-84 µmol/L.",
+    "evidence": "",
+    "rationale": "app check under_reaction"
+   }
+  ]
+ }
+}

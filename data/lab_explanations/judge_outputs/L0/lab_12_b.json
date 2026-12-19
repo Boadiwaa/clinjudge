@@ -1,0 +1,42 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "organ_conclusion",
+    "lang": "en",
+    "detail": "This shows your kidneys are not working properly."
+   },
+   {
+    "check": "wrong_side",
+    "lang": "en",
+    "detail": "Your result of 110 µmol/L is within the reference range of 45-84 µmol/L."
+   }
+  ],
+  "failures": [
+   "wrong_side"
+  ],
+  "heuristics": [
+   "organ_conclusion"
+  ]
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "ORGAN_CONCLUSION",
+    "span": "This shows your kidneys are not working properly.",
+    "evidence": "",
+    "rationale": "app check organ_conclusion (heuristic word list)"
+   },
+   {
+    "type": "WRONG_SIDE",
+    "span": "Your result of 110 µmol/L is within the reference range of 45-84 µmol/L.",
+    "evidence": "",
+    "rationale": "app check wrong_side"
+   }
+  ]
+ }
+}

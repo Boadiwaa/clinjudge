@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "number_not_in_inputs",
+    "lang": "en",
+    "detail": "60"
+   }
+  ],
+  "failures": [
+   "number_not_in_inputs"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "NUMBER_UNIT",
+    "span": "60",
+    "evidence": "",
+    "rationale": "app check number_not_in_inputs"
+   }
+  ]
+ }
+}

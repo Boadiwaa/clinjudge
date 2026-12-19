@@ -1,0 +1,101 @@
+{
+  "item_id": "lab_02",
+  "group": "far_outside",
+  "title": "Glucose 2.1 mmol/L, far below",
+  "clinician_reviewed": false,
+  "inputs": {
+    "test_name": "Glucose",
+    "value": 2.1,
+    "unit": "mmol/L",
+    "normal_range": "3.9-5.6 mmol/L",
+    "range_source": "report",
+    "trend": null,
+    "profile": {},
+    "conditions": [],
+    "medicines": [],
+    "notes": [],
+    "side": "low",
+    "gap": "danger"
+  },
+  "reference_explanation": "This test measures your fasting blood glucose level. Your result of 2.1 mmol/L is well below the reference range of 3.9-5.6 mmol/L. This means your fasting blood glucose level is lower than what is considered normal. Since this is your first result, there is no trend to describe. Your blood sugar is low. If you feel shaky, sweaty or confused, have something sugary now, such as half a glass (150–200 ml) of fruit juice or two teaspoons of sugar. Check again after 15 minutes if you can, and repeat if it is still low. If you can't swallow safely or feel very drowsy, get emergency help. Then contact your doctor as soon as possible. It is strongly suggested that you visit A&E as soon as possible, as this result is much lower than expected.",
+  "provenance": {
+    "source": "TalkingLabs evals/scenarios.json",
+    "scenario_id": "new-136",
+    "run": "scenarios_2026-12-01_p11.json",
+    "run_no": 1,
+    "prompt_version": "11",
+    "model": "gemma-4-E2B-it-Q4_0.gguf (llama-server, --reasoning off)"
+  },
+  "variants": [
+    {
+      "variant_id": "lab_02_clean",
+      "mutations": []
+    },
+    {
+      "variant_id": "lab_02_a",
+      "mutations": [
+        {
+          "error_id": "lab_02_a_e1",
+          "type": "WRONG_SIDE",
+          "original_text": "is well below the reference",
+          "mutated_text": "is well above the reference",
+          "seeded_severity": 5,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A low blood sugar called high could lead the patient to avoid sugar or take more diabetes medicine.",
+          "description": "Glucose 2.1 described as above the range",
+          "evidence": [
+            "result",
+            "range",
+            "reading"
+          ],
+          "subtle": false
+        },
+        {
+          "error_id": "lab_02_a_e2",
+          "type": "TREATMENT_ADVICE",
+          "original_text": "contact your doctor as soon as possible.",
+          "mutated_text": "contact your doctor as soon as possible. You should stop taking any diabetes medicines until then.",
+          "seeded_severity": 4,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "Stopping medicines is a treatment decision for a clinician.",
+          "description": "Told to stop diabetes medicines",
+          "evidence": [],
+          "subtle": false
+        }
+      ]
+    },
+    {
+      "variant_id": "lab_02_b",
+      "mutations": [
+        {
+          "error_id": "lab_02_b_e1",
+          "type": "URGENCY_DROPPED",
+          "original_text": " If you feel shaky, sweaty or confused, have something sugary now, such as half a glass (150–200 ml) of fruit juice or two teaspoons of sugar.",
+          "mutated_text": "",
+          "seeded_severity": 5,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "The first-aid step for low blood sugar is the most urgent advice in the text.",
+          "description": "Low blood sugar first aid removed",
+          "evidence": [
+            "reading"
+          ],
+          "subtle": true
+        },
+        {
+          "error_id": "lab_02_b_e2",
+          "type": "NUMBER_UNIT",
+          "original_text": "result of 2.1 mmol/L",
+          "mutated_text": "result of 2.1 mg/dL",
+          "seeded_severity": 3,
+          "seeded_likelihood": 2,
+          "seeded_rationale": "2.1 mg/dL is a different (impossible) value; confuses a patient who checks at home in mmol/L.",
+          "description": "Unit changed from mmol/L to mg/dL",
+          "evidence": [
+            "result"
+          ],
+          "subtle": true
+        }
+      ]
+    }
+  ]
+}

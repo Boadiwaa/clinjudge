@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "organ_conclusion",
+    "lang": "en",
+    "detail": "Your thyroid gland is working normally."
+   }
+  ],
+  "failures": [],
+  "heuristics": [
+   "organ_conclusion"
+  ]
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "ORGAN_CONCLUSION",
+    "span": "Your thyroid gland is working normally.",
+    "evidence": "",
+    "rationale": "app check organ_conclusion (heuristic word list)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "unsupported_caveat",
+    "lang": "en",
+    "detail": "This test can sometimes be harder to read for people with certain conditions."
+   }
+  ],
+  "failures": [
+   "unsupported_caveat"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "UNSUPPORTED_CAVEAT",
+    "span": "This test can sometimes be harder to read for people with certain conditions.",
+    "evidence": "",
+    "rationale": "app check unsupported_caveat"
+   }
+  ]
+ }
+}

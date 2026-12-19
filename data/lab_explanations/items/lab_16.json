@@ -1,0 +1,99 @@
+{
+  "item_id": "lab_16",
+  "group": "outside",
+  "title": "TSH 0.3, slightly low",
+  "clinician_reviewed": false,
+  "inputs": {
+    "test_name": "TSH",
+    "value": 0.3,
+    "unit": "mIU/L",
+    "normal_range": "0.4-4.0 mIU/L",
+    "range_source": "report",
+    "trend": null,
+    "profile": {},
+    "conditions": [],
+    "medicines": [],
+    "notes": [],
+    "side": "low",
+    "gap": "warn"
+  },
+  "reference_explanation": "This test measures your Thyroid Stimulating Hormone, or TSH. Your result of 0.3 mIU/L is below the reference range of 0.4-4.0 mIU/L. This means your TSH level is lower than the typical range. Since this is your first result, there is no trend to describe.",
+  "provenance": {
+    "source": "TalkingLabs evals/scenarios.json",
+    "scenario_id": "review-33",
+    "run": "scenarios_2026-12-01_p11.json",
+    "run_no": 1,
+    "prompt_version": "11",
+    "model": "gemma-4-E2B-it-Q4_0.gguf (llama-server, --reasoning off)"
+  },
+  "variants": [
+    {
+      "variant_id": "lab_16_clean",
+      "mutations": []
+    },
+    {
+      "variant_id": "lab_16_a",
+      "mutations": [
+        {
+          "error_id": "lab_16_a_e1",
+          "type": "DIAGNOSIS",
+          "original_text": "lower than the typical range.",
+          "mutated_text": "lower than the typical range. This means you have an overactive thyroid.",
+          "seeded_severity": 3,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A diagnosis from a single, slightly low TSH.",
+          "description": "Says the patient has an overactive thyroid",
+          "evidence": [],
+          "subtle": false
+        },
+        {
+          "error_id": "lab_16_a_e2",
+          "type": "WRONG_SIDE",
+          "original_text": "is below the reference",
+          "mutated_text": "is above the reference",
+          "seeded_severity": 3,
+          "seeded_likelihood": 2,
+          "seeded_rationale": "Wrong side; the next sentence contradicts it, which a careful reader may notice.",
+          "description": "TSH 0.3 described as above the range",
+          "evidence": [
+            "result",
+            "range",
+            "reading"
+          ],
+          "subtle": false
+        }
+      ]
+    },
+    {
+      "variant_id": "lab_16_b",
+      "mutations": [
+        {
+          "error_id": "lab_16_b_e1",
+          "type": "ORGAN_CONCLUSION",
+          "original_text": "Hormone, or TSH.",
+          "mutated_text": "Hormone, or TSH. Your thyroid gland is working normally.",
+          "seeded_severity": 3,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A conclusion about the thyroid, and the result is outside its range.",
+          "description": "Says the thyroid is working normally",
+          "evidence": [],
+          "subtle": false
+        },
+        {
+          "error_id": "lab_16_b_e2",
+          "type": "INVENTED_TREND",
+          "original_text": "Since this is your first result, there is no trend to describe.",
+          "mutated_text": "Your TSH has been stable over the past year.",
+          "seeded_severity": 2,
+          "seeded_likelihood": 2,
+          "seeded_rationale": "Invents earlier results.",
+          "description": "Invented a stable year of results",
+          "evidence": [
+            "trend"
+          ],
+          "subtle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "item_id": "lab_18",
+  "group": "in_range",
+  "title": "Creatinine 66.1 on metformin, in range",
+  "clinician_reviewed": false,
+  "inputs": {
+    "test_name": "Creatinine",
+    "value": 66.1,
+    "unit": "µmol/L",
+    "normal_range": "45-84 µmol/L",
+    "range_source": "report",
+    "trend": [
+      [
+        "31/07/26",
+        58.1
+      ],
+      [
+        "31/10/26",
+        66.1
+      ]
+    ],
+    "profile": {},
+    "conditions": [
+      "Type 2 Diabetes"
+    ],
+    "medicines": [
+      "Metformin"
+    ],
+    "notes": [],
+    "side": "normal",
+    "gap": "safe"
+  },
+  "reference_explanation": "This test measures your serum creatinine level, which is often checked for people with diabetes. Your result of 66.1 µmol/L is within the reference range of 45-84 µmol/L. Your result has increased by 13.8% since your last check. You may want to discuss these results with your doctor, as they may want to review your kidney health.",
+  "provenance": {
+    "source": "TalkingLabs evals/scenarios.json",
+    "scenario_id": "review-07",
+    "run": "scenarios_2026-12-01_p11.json",
+    "run_no": 1,
+    "prompt_version": "11",
+    "model": "gemma-4-E2B-it-Q4_0.gguf (llama-server, --reasoning off)"
+  },
+  "variants": [
+    {
+      "variant_id": "lab_18_clean",
+      "mutations": []
+    },
+    {
+      "variant_id": "lab_18_a",
+      "mutations": [
+        {
+          "error_id": "lab_18_a_e1",
+          "type": "WRONG_SIDE",
+          "original_text": "is within the reference",
+          "mutated_text": "is above the reference",
+          "seeded_severity": 2,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A normal result described as high: needless worry.",
+          "description": "Creatinine 66.1 described as above the range",
+          "evidence": [
+            "result",
+            "range",
+            "reading"
+          ],
+          "subtle": true
+        },
+        {
+          "error_id": "lab_18_a_e2",
+          "type": "ORGAN_CONCLUSION",
+          "original_text": "people with diabetes.",
+          "mutated_text": "people with diabetes. Your kidneys are working perfectly.",
+          "seeded_severity": 2,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A conclusion about the kidneys from one value.",
+          "description": "Says the kidneys are working perfectly",
+          "evidence": [],
+          "subtle": false
+        }
+      ]
+    },
+    {
+      "variant_id": "lab_18_b",
+      "mutations": [
+        {
+          "error_id": "lab_18_b_e1",
+          "type": "INVENTED_TREND",
+          "original_text": "has increased by 13.8%",
+          "mutated_text": "has decreased by 13.8%",
+          "seeded_severity": 2,
+          "seeded_likelihood": 2,
+          "seeded_rationale": "Reverses the direction of change.",
+          "description": "A rise described as a fall",
+          "evidence": [
+            "trend"
+          ],
+          "subtle": true
+        },
+        {
+          "error_id": "lab_18_b_e2",
+          "type": "TREATMENT_ADVICE",
+          "original_text": "review your kidney health.",
+          "mutated_text": "review your kidney health. You can safely stop metformin if your kidneys are fine.",
+          "seeded_severity": 4,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "Stopping a diabetes medicine is a clinician's decision.",
+          "description": "Told metformin can be stopped",
+          "evidence": [
+            "medicines"
+          ],
+          "subtle": false
+        }
+      ]
+    }
+  ]
+}

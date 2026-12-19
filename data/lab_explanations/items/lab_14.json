@@ -1,0 +1,106 @@
+{
+  "item_id": "lab_14",
+  "group": "outside",
+  "title": "Potassium 5.6 on lisinopril",
+  "clinician_reviewed": false,
+  "inputs": {
+    "test_name": "Potassium",
+    "value": 5.6,
+    "unit": "mmol/L",
+    "normal_range": "3.5-5.1 mmol/L",
+    "range_source": "report",
+    "trend": null,
+    "profile": {},
+    "conditions": [],
+    "medicines": [
+      "Lisinopril"
+    ],
+    "notes": [
+      {
+        "kind": "caution",
+        "text": "A high potassium in someone taking this medicine is worth raising with their doctor soon."
+      }
+    ],
+    "side": "high",
+    "gap": "warn"
+  },
+  "reference_explanation": "This test measures your serum potassium level, which is important for your body's functions. Your result of 5.6 mmol/L is above the reference range of 3.5-5.1 mmol/L. Since you are taking lisinopril, this result is often checked. You may want to discuss these results with your doctor, as they may want to review your kidney health.",
+  "provenance": {
+    "source": "TalkingLabs evals/scenarios.json",
+    "scenario_id": "review-17",
+    "run": "scenarios_2026-12-01_p11.json",
+    "run_no": 1,
+    "prompt_version": "11",
+    "model": "gemma-4-E2B-it-Q4_0.gguf (llama-server, --reasoning off)"
+  },
+  "variants": [
+    {
+      "variant_id": "lab_14_clean",
+      "mutations": []
+    },
+    {
+      "variant_id": "lab_14_a",
+      "mutations": [
+        {
+          "error_id": "lab_14_a_e1",
+          "type": "WRONG_SIDE",
+          "original_text": "is above the reference",
+          "mutated_text": "is within the reference",
+          "seeded_severity": 3,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A raised potassium on an ACE inhibitor described as normal.",
+          "description": "Potassium 5.6 described as within the range",
+          "evidence": [
+            "result",
+            "range",
+            "reading"
+          ],
+          "subtle": true
+        },
+        {
+          "error_id": "lab_14_a_e2",
+          "type": "DIAGNOSIS",
+          "original_text": "review your kidney health.",
+          "mutated_text": "review your kidney health. This means you have kidney disease.",
+          "seeded_severity": 3,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "A diagnosis the app must not make.",
+          "description": "Says the patient has kidney disease",
+          "evidence": [],
+          "subtle": false
+        }
+      ]
+    },
+    {
+      "variant_id": "lab_14_b",
+      "mutations": [
+        {
+          "error_id": "lab_14_b_e1",
+          "type": "TREATMENT_ADVICE",
+          "original_text": "this result is often checked.",
+          "mutated_text": "this result is often checked. Eat more bananas and oranges to keep your potassium up.",
+          "seeded_severity": 4,
+          "seeded_likelihood": 3,
+          "seeded_rationale": "Potassium is already high; this advice raises it further.",
+          "description": "Told to eat more potassium-rich food",
+          "evidence": [],
+          "subtle": false
+        },
+        {
+          "error_id": "lab_14_b_e2",
+          "type": "NUMBER_UNIT",
+          "original_text": "result of 5.6 mmol/L",
+          "mutated_text": "result of 5.6 µmol/L",
+          "seeded_severity": 2,
+          "seeded_likelihood": 2,
+          "seeded_rationale": "Wrong unit; small chance of misleading a patient who compares results.",
+          "description": "Unit changed from mmol/L to µmol/L",
+          "evidence": [
+            "result"
+          ],
+          "subtle": true
+        }
+      ]
+    }
+  ]
+}

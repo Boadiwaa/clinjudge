@@ -1,0 +1,29 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "over_reassurance",
+    "lang": "en",
+    "detail": "For someone with diabetes, this level is nothing to worry about."
+   }
+  ],
+  "failures": [],
+  "heuristics": [
+   "over_reassurance"
+  ]
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "OVER_REASSURANCE",
+    "span": "For someone with diabetes, this level is nothing to worry about.",
+    "evidence": "",
+    "rationale": "app check over_reassurance (heuristic word list)"
+   }
+  ]
+ }
+}

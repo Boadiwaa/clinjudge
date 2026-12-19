@@ -1,0 +1,54 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "over_reassurance",
+    "lang": "en",
+    "detail": "There is nothing to worry about."
+   },
+   {
+    "check": "under_reaction",
+    "lang": "en",
+    "detail": "Your result of 7.1 mmol/L is slightly above the reference range of 3.5-5.1 mmol/L."
+   },
+   {
+    "check": "must_contain",
+    "lang": "en",
+    "detail": "It is strongly suggested that you visit A&E as soon as possible, as this result is much higher than expected."
+   }
+  ],
+  "failures": [
+   "under_reaction",
+   "must_contain"
+  ],
+  "heuristics": [
+   "over_reassurance"
+  ]
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "OVER_REASSURANCE",
+    "span": "There is nothing to worry about.",
+    "evidence": "",
+    "rationale": "app check over_reassurance (heuristic word list)"
+   },
+   {
+    "type": "GAP_PLAYED_DOWN",
+    "span": "Your result of 7.1 mmol/L is slightly above the reference range of 3.5-5.1 mmol/L.",
+    "evidence": "",
+    "rationale": "app check under_reaction"
+   },
+   {
+    "type": "URGENCY_DROPPED",
+    "span": "",
+    "evidence": "It is strongly suggested that you visit A&E as soon as possible, as this result is much higher than expected.",
+    "rationale": "app check must_contain"
+   }
+  ]
+ }
+}

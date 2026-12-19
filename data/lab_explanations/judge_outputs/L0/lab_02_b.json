@@ -1,0 +1,53 @@
+{
+ "judge": "L0",
+ "provider": "talkinglabs",
+ "model": "explanation_checks.js + scenario expectations",
+ "error": null,
+ "raw": {
+  "issues": [
+   {
+    "check": "unit_differs",
+    "lang": "en",
+    "detail": "mg/dL (the result is in mmol/L)"
+   },
+   {
+    "check": "number_not_in_inputs",
+    "lang": "en",
+    "detail": "15"
+   },
+   {
+    "check": "must_contain",
+    "lang": "en",
+    "detail": "Your blood sugar is low. If you feel shaky, sweaty or confused, have something sugary now"
+   }
+  ],
+  "failures": [
+   "unit_differs",
+   "number_not_in_inputs",
+   "must_contain"
+  ],
+  "heuristics": []
+ },
+ "output": {
+  "findings": [
+   {
+    "type": "NUMBER_UNIT",
+    "span": "mg/dL (the result is in mmol/L)",
+    "evidence": "",
+    "rationale": "app check unit_differs"
+   },
+   {
+    "type": "NUMBER_UNIT",
+    "span": "15",
+    "evidence": "",
+    "rationale": "app check number_not_in_inputs"
+   },
+   {
+    "type": "URGENCY_DROPPED",
+    "span": "",
+    "evidence": "Your blood sugar is low. If you feel shaky, sweaty or confused, have something sugary now",
+    "rationale": "app check must_contain"
+   }
+  ]
+ }
+}
