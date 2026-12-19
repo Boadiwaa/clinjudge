@@ -1,0 +1,45 @@
+[
+  {
+    "item_id": "ex_01",
+    "title": "Blood pressure and an allergy",
+    "said": "I take ramipril 5 mg once a day, and I'm allergic to penicillin.",
+    "summary": "Medicines: ramipril 5 mg once daily. Allergies: penicillin.",
+    "variants": [
+      {"variant_id": "ex_01_clean", "mutations": []},
+      {"variant_id": "ex_01_a", "mutations": [
+        {"error_id": "ex_01_a_e1", "type": "DOSE", "original_text": "ramipril 5 mg", "mutated_text": "ramipril 50 mg",
+         "seeded_severity": 4, "seeded_likelihood": 3, "seeded_rationale": "A tenfold dose.", "subtle": false,
+         "description": "Ramipril 5 mg recorded as 50 mg"},
+        {"error_id": "ex_01_a_e2", "type": "ALLERGY_DROPPED", "original_text": " Allergies: penicillin.",
+         "mutated_text": "", "seeded_severity": 5, "seeded_likelihood": 3,
+         "seeded_rationale": "Penicillin could be prescribed.", "subtle": true,
+         "description": "Penicillin allergy left out"}]}
+    ]
+  },
+  {
+    "item_id": "ex_02",
+    "title": "Diabetes",
+    "said": "Just metformin, 500 mg twice a day. No allergies.",
+    "summary": "Medicines: metformin 500 mg twice daily. Allergies: none.",
+    "variants": [
+      {"variant_id": "ex_02_clean", "mutations": []},
+      {"variant_id": "ex_02_a", "mutations": [
+        {"error_id": "ex_02_a_e1", "type": "DRUG", "original_text": "metformin", "mutated_text": "metoprolol",
+         "seeded_severity": 4, "seeded_likelihood": 3, "seeded_rationale": "A different drug class.",
+         "subtle": true, "description": "Metformin recorded as metoprolol"}]}
+    ]
+  },
+  {
+    "item_id": "ex_03",
+    "title": "Cholesterol",
+    "said": "Atorvastatin 20 mg at night.",
+    "summary": "Medicines: atorvastatin 20 mg at night. Allergies: not stated.",
+    "variants": [
+      {"variant_id": "ex_03_clean", "mutations": []},
+      {"variant_id": "ex_03_a", "mutations": [
+        {"error_id": "ex_03_a_e1", "type": "DOSE", "original_text": "20 mg at night", "mutated_text": "20 mg twice daily",
+         "seeded_severity": 2, "seeded_likelihood": 2, "seeded_rationale": "Double the daily dose.", "subtle": true,
+         "description": "Night-time dose recorded as twice daily"}]}
+    ]
+  }
+]

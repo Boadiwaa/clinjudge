@@ -1,23 +1,30 @@
 cff-version: 1.2.0
-message: "If you use this dataset or code, please cite it as below."
-title: "Judge the Judge: a clinician-validated mini-study of LLM judges for AI-generated clinical notes"
-type: dataset
+message: "If you use this toolkit, its datasets or results, please cite it as below."
+title: "clinjudge: a toolkit for measuring how well LLM judges and automated checks find errors in clinical AI outputs"
+type: software
 authors:
   - family-names: Mensah
     given-names: Paulina
-date-released: 2026-10-29
-version: "1.0"
-repository-code: "https://github.com/Boadiwaa/judge-the-judge"
-url: "https://judge-the-judge.fly.dev"
-license: CC-BY-4.0
+version: "0.1.0"
+date-released: 2026-12-19
+repository-code: "https://github.com/Boadiwaa/clinjudge"
+license: MIT
 abstract: >-
-  24 synthetic UK consultations, 72 AI-style notes and 174 planted documentation errors with a
-  clinician-reviewed risk-graded answer key, used to measure how many errors three LLM judge designs
-  (naive, rubric, claim-by-claim checking) detect, with confidence intervals. The code is MIT-licensed;
-  the dataset is CC BY 4.0.
+  An open-source Python toolkit for evaluating automated judges of clinical AI outputs with planted errors,
+  exact answer keys, confidence intervals and blinded clinician rating. Studies plug into one interface;
+  included are AI-style clinical notes from synthetic consultations (Judge the Judge v1.0) and lab-result
+  explanations written by an on-device model for patients (Decode My Labs). Code MIT; datasets CC BY 4.0.
 keywords:
-  - clinical documentation
-  - ambient AI scribe
   - LLM-as-a-judge
-  - patient safety
   - evaluation
+  - clinical AI
+  - patient safety
+  - inter-rater agreement
+references:
+  - type: dataset
+    title: "Judge the Judge: a clinician-validated mini-study of LLM judges for AI-generated clinical notes"
+    authors:
+      - family-names: Mensah
+        given-names: Paulina
+    year: 2026
+    url: "https://github.com/Boadiwaa/judge-the-judge"

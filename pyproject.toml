@@ -30,7 +30,7 @@ dependencies = [
 [project.optional-dependencies]
 app = ["flet[all]==1.0.5"]
 anthropic = ["anthropic>=0.40"]
-dev = ["pytest>=8", "mypy>=1.13", "ruff>=0.8", "pandas>=2.2", "irrCAC==0.4.4", "flet[all]==1.0.5"]
+dev = ["pytest>=8", "mypy>=1.13", "ruff>=0.8", "pandas>=2.2", "irrCAC==0.4.4", "flet[all]==1.0.5", "mkdocs>=1.6"]
 
 [project.scripts]
 clinjudge = "clinjudge.cli:main"

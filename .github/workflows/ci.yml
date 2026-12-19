@@ -20,3 +20,19 @@ jobs:
         run: mypy
       - name: Tests (includes the golden test of the published results)
         run: python -m pytest -q
+      - name: Docs build
+        run: mkdocs build --strict -d /tmp/site
+      - name: Package builds
+        run: pip install build && python -m build
+
+  latest-numerics:
+    # The dev extra pins numpy/scipy through irrCAC. Users of the core get whatever is current, so the golden
+    # test and the scoring tests also run against the latest numpy and scipy.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e . "numpy>=2" "scipy>=1.14" pytest
+      - run: python -m pytest -q tests/test_golden.py tests/test_lab_explanations.py tests/test_pipeline_fixture.py tests/test_architecture.py

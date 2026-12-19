@@ -1,4 +1,4 @@
-# Runtime dependencies for the web app only (the Docker image). The offline pipeline uses requirements.txt.
+# Runtime dependencies for the web app only (the Docker image). Everything else: pip install -e ".[dev]".
 flet==1.0.5
 flet-web==1.0.5
 fastapi==0.162.0

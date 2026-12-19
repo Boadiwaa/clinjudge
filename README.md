@@ -1,93 +1,89 @@
-# Judge the Judge
+# clinjudge
 
-[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
-[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
-[![Live app](https://img.shields.io/badge/app-judge--the--judge.fly.dev-0B6A72.svg)](https://judge-the-judge.fly.dev)
+**An open-source Python toolkit for measuring how well LLM judges, and the rule-based checks in clinical AI
+products, find errors in clinical AI outputs.**
 
-**A clinician-validated mini-study of LLM judges for AI-generated clinical notes.**
+Clinical AI products increasingly rely on automated checks: an LLM judge that reviews an AI scribe's notes, or
+an app's own guardrails that screen a model's text before a patient sees it. Their safety numbers are only as
+good as those checks. clinjudge measures the checks themselves: plant known errors in real or realistic
+outputs, run the judges, and score them against an exact answer key with honest confidence intervals, then
+let clinicians rate blind to validate both the answer key and the judges.
 
-Ambient AI scribes turn consultations into notes, and at scale their safety claims rest on automated
-judges that find documentation errors. If the judge is wrong, every safety number built on it is wrong.
-This project asks *who checks the checker?*
+It started as [Judge the Judge](https://github.com/Boadiwaa/judge-the-judge), a study of LLM judges for
+AI-written clinical notes. That study is now the first of several that plug into the same toolkit.
 
-I planted 174 known errors (omissions, negation flips, wrong side, dose slips and more) in 72 AI-style
-notes written from 24 synthetic UK consultations. Three LLM judge designs (naive, rubric, and
-claim-by-claim checking) were run over every note and scored against the exact answer key, with
-confidence intervals. Clinicians can then rate the notes blind to validate both the answer key and the
-judges.
+> Synthetic data only. Not a medical device. Clinical content is reviewed by a clinician before results are
+> reported; drafts are labelled as drafts everywhere they appear.
 
-It is an independent study on synthetic data. It is not a medical device, and it does not test any
-company's product.
+## Studies
 
-## What's in the app
+| Study | Source → output | Judges | Status |
+| --- | --- | --- | --- |
+| `clinical_notes` | 24 synthetic UK consultations → AI-style notes; 174 planted errors | J0 Naive, J1 Rubric, J2 Claim-check (Gemma 4 E2B) | Complete; clinician-reviewed answer key. Best judge (J1) caught 38/57 high-risk errors (67%, 95% CI 54–78%). |
+| `lab_explanations` | 24 synthetic lab results → explanations Gemma 4 E2B wrote for patients in [Decode My Labs](#decode-my-labs); 97 planted errors | L0 the app's own checks, L1 Rubric, L2 Claim-check | Answer key awaiting clinician review. L0 caught 19/37 high-risk errors (51%, 95% CI 36–67%); LLM judges not yet run. |
+| `example` | 3 one-line medicine summaries | X0 a 20-line rule | The tutorial's study. |
 
-| Page | What it shows |
-| --- | --- |
-| Overview | The headline result, the limitations, and how the study works |
-| Case Explorer | Transcript, note and findings. **Challenge mode:** spot the errors yourself. **Explain mode:** each error's change, transcript proof, risk matrix and each judge's verdict |
-| Scorecard | Sensitivity with 95% CIs, a heatmap by error type, paired comparisons, severity agreement, dangerous misses. Every number links to its cases |
-| Rate notes | Blinded clinician rating and judge-flag adjudication (needs `RATER_CODE`) |
-| Protocol | Pre-registered-style protocol, generated from the code, with full prompts; downloadable |
-| About | Why I built this, and what I'd do next |
+## What the toolkit gives you
 
-_Screenshots: to add once results are final._
+- **A study interface** (`clinjudge.core.study.Study`): say what the source, the output and the error types are,
+  which judges exist and how a finding matches a planted error. Everything else is shared.
+- **LLM and deterministic judges, scored the same way.** An app's own rule-based checks become a judge you can
+  compare with an LLM judge on the same planted errors.
+- **Statistics implemented from first principles and cross-checked:** Wilson intervals, exact McNemar with Holm
+  correction, weighted kappa, Gwet's AC1/AC2 (checked against `irrCAC`) and a case-level cluster bootstrap.
+- **Reproducibility:** frozen prompt hashes, a cached and capped LLM client (local llama.cpp server or the
+  Anthropic API), seeded decoding, and a golden test that rebuilds the published clinical-notes results exactly.
+- **Blinded clinician rating** and flag adjudication in a web app (Flet), with agreement analysis that unlocks
+  once two clinicians have each rated 20 outputs.
+- **A web app per study:** explore each output in challenge mode or explain mode, see a scorecard where every
+  number links to the cases behind it, and read a protocol generated from the code.
 
-## Run locally (three commands)
+## Quick start
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q
-PYTHONPATH=src .venv/bin/python -m jtj.app.main
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -e ".[dev]"
+.venv/bin/python -m pytest -q             # ~150 tests, including the golden test
+.venv/bin/clinjudge studies               # what's installed
+.venv/bin/clinjudge score --study lab_explanations
+.venv/bin/clinjudge serve                 # http://localhost:8080
 ```
 
-Then open http://localhost:8080. The app reads `data/cases/` and `data/results/`. It never calls a model.
+Run a study's LLM judges against a local model (any OpenAI-compatible server):
 
-## The pipeline
-
-```
-data/cases/*.json ──validate_cases.py──► build_notes.py ──► run_judges.py ──► compute_metrics.py ──► data/results/
-                                                             (local Gemma via                   │
-                                                              llama.cpp; cached)                ▼
-                         ratings.sqlite ──────────────────► compute_agreement.py ──────────► agreement.json
+```bash
+llama-server -m gemma-4-E2B-it-Q4_0.gguf --alias gemma-4-E2B-it-Q4_0 --jinja -c 16384 --port 8081
+clinjudge judge --study lab_explanations --judge all --dry-run --limit 1   # look at the prompts first
+clinjudge judge --study lab_explanations --judge all
+clinjudge score --study lab_explanations
 ```
 
-- **Judges** run offline on an open-weight model (Gemma 4 E2B, 4-bit) served by `llama-server`, at
-  temperature 0 with schema-constrained JSON. Every response is cached by hash, so re-runs are free.
-  See `DEPLOY.md` for the exact commands.
-- **Matching** is deterministic (`src/jtj/match.py`): rapidfuzz partial ratio ≥ 80 between the judge's
-  quoted span and the planted change.
-- **Statistics** (`src/jtj/stats.py`): Wilson CIs, exact McNemar with Holm correction, weighted kappa,
-  and Gwet's AC1/AC2 implemented from first principles and cross-checked against `irrCAC`, plus a
-  case-level cluster bootstrap.
+or with the Anthropic API: `JUDGE_PROVIDER=anthropic ANTHROPIC_API_KEY=... clinjudge judge --study ...`.
 
-## Repository map
+## Add your own study
 
-```
-src/jtj/            schema, mutate, match, stats, llm, judges, metrics, agreement, protocol
-src/jtj/app/        Flet web app (main.py, pages/, components, theme, data loader)
-scripts/            validate_cases, build_notes, run_judges, compute_metrics, compute_agreement, show_evidence
-data/cases/         24 case files (transcript, reference note, seeded variants, answer key)
-data/results/       metrics.json, matches.json, flags.json (+ *_strict.json sensitivity analysis)
-tests/              ~115 pytest tests: matcher, stats, pipeline fixture, cases, app smoke tests, rater mode
-```
+`docs/add-a-study.md` walks through `clinjudge/studies/example/study.py`, a complete study in about 100 lines.
+A study can live in another package and register itself through the `clinjudge.studies` entry point.
 
-## Deploy
+## Decode My Labs
 
-Live at https://judge-the-judge.fly.dev. See [DEPLOY.md](DEPLOY.md) for how it is deployed and updated.
-Decisions made along the way are in [DECISIONS.md](DECISIONS.md).
+The `lab_explanations` study uses scenarios and real model output from Decode My Labs, a patient-facing app
+that explains lab results with a model running on the phone, built for Ghanaian and African settings first. The
+app's own checks are JavaScript; clinjudge runs them unchanged through a small Node bridge
+(`studies/lab_explanations/bridge/`) instead of rewriting them in Python.
 
-## Links
+## Documentation
 
-- Author: Dr Paulina Mensah · [github.com/Boadiwaa](https://github.com/Boadiwaa)
+- `docs/index.md`: concepts and the pipeline
+- `docs/add-a-study.md`: the tutorial
+- `docs/studies/`: one page per study, with where its data came from and its limits
+- `docs/statistics.md`, `docs/reproducibility.md`, `docs/deploy.md`
+- `DECISIONS.md`: decisions made while building the toolkit; `docs/history/judge-the-judge-v1/` has the
+  original study's records
+- `REVIEW_QUEUE.md`: what needs the author or a clinician
 
 ## Licence and citation
 
-- **Code** (`src/`, `scripts/`, `tests/`): [MIT](LICENSE).
-- **Dataset** (cases, notes, answer key, results) and protocol text: [CC BY 4.0](LICENSE-DATA.md). Reuse is
-  welcome, including commercially, with credit.
-- Raw judge outputs and bundled fonts have their own terms; see [LICENSE-DATA.md](LICENSE-DATA.md).
+Code: MIT (`LICENSE`). Datasets, answer keys, results and protocol text: CC BY 4.0 (`LICENSE-DATA.md`), except
+raw model outputs and bundled fonts, which keep their own terms. `CITATION.cff` gives the citation.
 
-If you use this work, please cite it (GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff)):
-
-> Mensah P. *Judge the Judge: a clinician-validated mini-study of LLM judges for AI-generated clinical
-> notes* (dataset and code). 2026. https://github.com/Boadiwaa/judge-the-judge
+Author: Dr Paulina Mensah · [github.com/Boadiwaa](https://github.com/Boadiwaa)

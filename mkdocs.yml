@@ -1,0 +1,22 @@
+site_name: clinjudge
+site_description: Measure how well LLM judges and automated checks find errors in clinical AI outputs
+repo_url: https://github.com/Boadiwaa/clinjudge
+nav:
+  - Overview: index.md
+  - Add a study: add-a-study.md
+  - Studies:
+      - Clinical notes: studies/clinical-notes.md
+      - Lab explanations: studies/lab-explanations.md
+  - Statistics: statistics.md
+  - Reproducibility: reproducibility.md
+  - Deploying the web app: deploy.md
+  - History: history/judge-the-judge-v1/INDEX.md
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+# The original study's records are kept verbatim in the repository (their links point at v1.0 paths);
+# only the index page is part of the site.
+exclude_docs: |
+  history/judge-the-judge-v1/*.md
+  !history/judge-the-judge-v1/INDEX.md

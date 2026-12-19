@@ -1,5 +1,5 @@
-# fly.io config for Judge the Judge. Clinical review completed 2026-10-29; first deployed the same day.
-app = "judge-the-judge"
+# fly.io config for the clinjudge web app. Not yet deployed: choose an app name (see docs/deploy.md).
+app = "clinjudge"
 primary_region = "lhr"
 
 [build]
@@ -7,7 +7,7 @@ primary_region = "lhr"
 
 [env]
   PORT = "8080"
-  RATINGS_DB = "/data/ratings.sqlite"
+  RATINGS_DIR = "/data"
 
 [http_service]
   internal_port = 8080
@@ -35,8 +35,8 @@ primary_region = "lhr"
   cpu_kind = "shared"
   cpus = 1
 
-# Volume created 2026-10-29 (`fly volumes create jtj_data --size 1 --region lhr`): clinician ratings and
-# anonymous usage counts persist across deploys and machine restarts.
+# Create the volume before inviting raters (`fly volumes create clinjudge_data --size 1 --region lhr`):
+# clinician ratings and anonymous usage counts then persist across deploys and machine restarts.
 [mounts]
-  source = "jtj_data"
+  source = "clinjudge_data"
   destination = "/data"

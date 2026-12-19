@@ -103,22 +103,21 @@ def cmd_judge(args: argparse.Namespace) -> int:
 
     _load_env_file()
     st = registry.get(args.study)
-    llm_judges = [j.id for j in st.judges if j.kind == "llm"]
-    if not llm_judges:
-        print(f"{st.id} has no LLM judges.")
+    ids = [j.id for j in st.judges]
+    judges = [j for j in ids if st.judge(j).kind == "llm"] if args.judge == "all" else [args.judge]
+    if not judges or any(j not in ids for j in judges):
+        print(f"unknown judge; {st.id} has {', '.join(ids)}")
         return 1
-    judges = llm_judges if args.judge == "all" else [args.judge]
-    if any(j not in llm_judges for j in judges):
-        print(f"unknown LLM judge; {st.id} has {', '.join(llm_judges)}")
-        return 1
-    llm = LLM(model=args.model, dry_run=args.dry_run, provider=args.provider)
-    if not args.dry_run:
-        try:
-            llm.check_ready()
-        except (NoApiKey, ServerUnavailable) as e:
-            print(f"{e}\nUse --dry-run to inspect prompts. No outputs written.")
-            return 1
-    print(f"study={st.id} provider={llm.provider} model={llm.model}")
+    llm = None
+    if any(st.judge(j).kind == "llm" for j in judges):
+        llm = LLM(model=args.model, dry_run=args.dry_run, provider=args.provider)
+        if not args.dry_run:
+            try:
+                llm.check_ready()
+            except (NoApiKey, ServerUnavailable) as e:
+                print(f"{e}\nUse --dry-run to inspect prompts. No outputs written.")
+                return 1
+        print(f"study={st.id} provider={llm.provider} model={llm.model}")
     work = [(it, vid, parts) for it in st.load_items() for vid, parts in st.outputs(it).items()]
     if args.variants:
         keep = set(args.variants.split(","))
@@ -127,10 +126,14 @@ def cmd_judge(args: argparse.Namespace) -> int:
         work = work[: args.limit]
     try:
         for j in judges:
-            out_dir = st.outputs_dir / st.output_folder(j, llm.model)
+            out_dir = st.outputs_dir / st.output_folder(j, llm.model if llm else None)
             out_dir.mkdir(parents=True, exist_ok=True)
             for it, vid, parts in work:
-                rec = st.run_judge(j, llm, it, vid, parts)
+                try:
+                    rec = st.run_judge(j, llm, it, vid, parts)
+                except NotImplementedError:
+                    print(f"{j} is not run by `clinjudge judge`; see `clinjudge {st.id} --help`.")
+                    return 1
                 if rec.get("error") == "dry_run":
                     continue
                 (out_dir / f"{vid}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False))
@@ -138,7 +141,8 @@ def cmd_judge(args: argparse.Namespace) -> int:
                 print(f"{j} {vid}: findings={nf} {rec.get('error') or ''}")
     except (CallCapReached, NoApiKey, ServerUnavailable) as e:
         print(f"STOPPED: {e}")
-    print(f"LLM calls used so far: {llm.calls_used}/{llm.hard_cap}")
+    if llm:
+        print(f"LLM calls used so far: {llm.calls_used}/{llm.hard_cap}")
     return 0
 
 
@@ -227,8 +231,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = with_study(sub.add_parser("outputs", help="write every output variant as JSON"))
     p.add_argument("--out", required=True)
     p.set_defaults(fn=cmd_outputs)
-    p = with_study(sub.add_parser("judge", help="run LLM judges"))
-    p.add_argument("--judge", default="all")
+    p = with_study(sub.add_parser("judge", help="run judges (LLM, or deterministic ones written in Python)"))
+    p.add_argument("--judge", default="all", help="a judge id, or all (every LLM judge)")
     p.add_argument("--model", default=None, help="model name (default: $JUDGE_MODEL or the provider default)")
     p.add_argument("--provider", default=None, choices=["local", "anthropic"], help="default: $JUDGE_PROVIDER or local")
     p.add_argument("--limit", type=int, default=None, help="max outputs per judge")

@@ -1,19 +1,19 @@
-# Deploying to fly.io
+# Deploying the web app to fly.io
 
-**Don't deploy until the clinical content has been reviewed** (cases, answer key, About page). See
-`REVIEW_QUEUE.md`.
+**Don't deploy a study until its clinical content has been reviewed** (items, answer key, About page). See
+`REVIEW_QUEUE.md`. Every study with data is served; the header has a study picker.
 
 The deployed app serves precomputed results only. It never runs a model and needs no API key or GPU.
 
 ## 0. Before you deploy
 
-1. Re-run the pipeline if any case or prompt changed (see "Updating results" below), and commit
-   `data/results/`. Only notes that changed are re-judged; the rest come from the cache.
+1. Re-run the pipeline if any item or prompt changed (see "Updating results" below), and commit each study's
+   `results/`. Only outputs that changed are re-judged; the rest come from the cache.
 2. Test the image locally:
 
    ```bash
-   docker build -t jtj .
-   docker run --rm -p 8080:8080 -e RATER_CODE=local-test -e OWNER_CODE=local-owner jtj
+   docker build -t clinjudge .
+   docker run --rm -p 8080:8080 -e RATER_CODE=local-test -e OWNER_CODE=local-owner clinjudge
    ```
 
    Open http://localhost:8080.
@@ -40,18 +40,18 @@ fly launch --no-deploy --copy-config --name <your-app-name> --region lhr
 fly secrets set RATER_CODE='<code you give clinicians>' OWNER_CODE='<code only you know>'
 ```
 
-- `RATER_CODE` turns on "Rate notes". Without it, rater mode shows as disabled.
-- `OWNER_CODE` turns on the ratings export at `/export/ratings.zip`. Your browser asks for a username
+- `RATER_CODE` turns on the Rate page. Without it, rater mode shows as disabled.
+- `OWNER_CODE` turns on the ratings export at `/export/ratings/<study>.zip`. Your browser asks for a username
   (anything) and a password (this code).
 
 ## 3. Volume for clinician ratings (before inviting raters)
 
 ```bash
-fly volumes create jtj_data --size 1 --region lhr
+fly volumes create clinjudge_data --size 1 --region lhr
 ```
 
-Then uncomment the `[mounts]` block at the end of `fly.toml` (done for judge-the-judge on 2026-10-29). Without a volume, ratings are lost
-whenever the machine restarts.
+`fly.toml` mounts it at `/data` (`RATINGS_DIR=/data`: one database per study, `/data/<study>.sqlite`).
+Without a volume, ratings are lost whenever the machine restarts.
 
 ## 4. Deploy
 
@@ -66,34 +66,34 @@ ratings database is a single SQLite file on the volume.
 ## 5. Anonymous usage counts
 
 The app logs anonymous usage (visits, pages viewed, phone vs desktop, challenge scores, protocol downloads)
-to `/data/usage.sqlite` on the same volume. No cookies, IP addresses or personal data (`src/jtj/app/usage.py`).
+to `/data/usage.sqlite` on the same volume. No cookies, IP addresses or personal data (`src/clinjudge/app/usage.py`).
 Download `https://<your-app>.fly.dev/export/usage.zip` (password: `OWNER_CODE`): it holds `events.csv` and a
 plain-text `summary.txt`.
 
 ## 6. Get the ratings back
 
-Either download the CSVs in the browser, from `https://<your-app>.fly.dev/export/ratings.zip`
+Either download the CSVs in the browser, from `https://<your-app>.fly.dev/export/ratings/<study>.zip`
 (password: `OWNER_CODE`), or copy the raw database:
 
 ```bash
-fly ssh sftp get /data/ratings.sqlite ./data/ratings.sqlite
+fly ssh sftp get /data/lab_explanations.sqlite ./data/lab_explanations/ratings.sqlite
 ```
 
 Then regenerate the agreement results locally, commit, and redeploy:
 
 ```bash
-.venv/bin/python scripts/compute_agreement.py
+clinjudge agree --study lab_explanations
 ```
 
 ## Updating results after a change
 
 ```bash
 llama-server -m <path>/gemma-4-E2B-it-Q4_0.gguf --alias gemma-4-E2B-it-Q4_0 --jinja -c 16384 -ngl 99 --port 8081
-.venv/bin/python scripts/validate_cases.py
-.venv/bin/python scripts/run_judges.py --judge all
-.venv/bin/python scripts/compute_metrics.py
-.venv/bin/python scripts/compute_metrics.py --strict-spec
-git add data/results && git commit -m "Regenerate results" && fly deploy
+clinjudge validate --study clinical_notes
+clinjudge judge --study clinical_notes --judge all
+clinjudge score --study clinical_notes
+clinjudge score --study clinical_notes --strict-spec
+git add data/*/results && git commit -m "Regenerate results" && fly deploy
 ```
 
 ## Costs and behaviour
@@ -101,7 +101,8 @@ git add data/results && git commit -m "Regenerate results" && fly deploy
 - `min_machines_running = 1`: one machine always runs, so visitors never wait for a cold start. This costs
   a few dollars a month; set it to `0` to let the machine sleep when idle (the first visit after a sleep is
   then slower).
-- Link previews, icons and the page title come from `src/jtj/app/assets/` (`scripts/make_web_assets.py`).
+- Link previews, icons and the page title come from `src/clinjudge/app/assets/` (`scripts/make_web_assets.py`;
+  set `CLINJUDGE_URL` to the public address first).
   Re-run that script if the public URL changes or after upgrading Flet.
 - The Flet web client is about 3.5 MB gzipped. A cold first load takes a few seconds while the browser
   starts it.

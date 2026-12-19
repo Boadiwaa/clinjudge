@@ -94,11 +94,12 @@ def load(study_id: str = registry.DEFAULT) -> AppData:
 
 
 def studies_with_data() -> list[str]:
-    """Studies that have items to show, in registry order."""
+    """Studies offered in the app (show_in_app) that have items, in registry order."""
     out = []
     for sid in registry.available():
         try:
-            if registry.get(sid).load_items():
+            st = registry.get(sid)
+            if st.show_in_app and st.load_items():
                 out.append(sid)
         except (ImportError, OSError, ValueError):
             continue

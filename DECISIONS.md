@@ -1,39 +1,79 @@
-# Decisions log
+# Decisions log (toolkit)
 
-One line each: decision · reason · how to reverse.
+One line each where possible: decision · reason · how to reverse. The original study's decisions (D-01 to D-35)
+are in `docs/history/judge-the-judge-v1/DECISIONS.md` and still apply to the clinical-notes study.
 
-- **D-01** Pinned Flet 1.0.5 (latest on PyPI). · Spec says pin and check the API; 1.x core has no chart controls (`LineChart` etc. moved out of core). · Change the pin in `requirements.txt`; re-run the app smoke test.
-- **D-02** Charts (CI whiskers, heatmap, 5×5 risk matrix) drawn with plain Flet `Container`s, not a chart library. · Removes a dependency, renders the same on web and mobile, and matches the mockups (dot + line, tiled heatmap). · Swap in `flet-charts` or Plotly images in `src/jtj/app/`.
-- **D-03** Omission matching extended: besides the spec rule (judge evidence or span overlaps the omitted original text), a finding also matches if its `transcript_evidence` overlaps (partial ratio ≥ 80) the text of one of the seeded error's `evidence_turns`. · A judge quoting the patient verbatim ("Penicillin. I come out in a rash.") scores only 56 against the note-style original text and would be scored as a miss under the literal rule, which would undercount judges. · `python scripts/compute_metrics.py --strict-spec` writes `*_strict.json` with the spec-literal rule; both are reported. **Approved by Paulina on 2026-10-28, before any judge run (pre-registered). The extended rule is primary; the spec-literal rule is reported as a sensitivity analysis.**
-- **D-04** A note with no judge output (parse failure after one retry) counts all its seeded errors as missed, and the failure count is reported per judge. · Conservative; a judge that cannot produce valid output has not detected anything. · Change the `no_output` branch in `src/jtj/metrics.py`.
-- **D-05** Spans shorter than 4 characters after normalisation never match. · Stops "OD" or "a" matching anything. · `MIN_LEN` in `src/jtj/match.py`.
-- **D-06** Paired McNemar comparisons are computed on High + Very high errors (the primary endpoint population) and on all errors; Holm is applied within each scope across the two comparisons. · The spec says "on the same seeded errors" without naming the subset; doing both is transparent. · Edit `compute_all` comparisons block.
-- **D-07** Severity agreement (weighted κ, Gwet AC2) uses judge vs answer-key *severity* (1–5) on detected errors, with ordinal weights for AC2 and quadratic for κ. · Spec names "severity agreement"; tier agreement can be added. · `metrics.py` severity block.
-- **D-08** Gwet AC1/AC2 implemented per Gwet (2014); agrees with `irrCAC` 0.4.4 to 1e-4 on identity, quadratic, ordinal and linear weights with missing ratings (tests/test_stats.py). · Spec cross-check requirement. · n/a
-- **D-09** Case numbering by setting: 01–04 GP adult, 05–08 ED, 09–12 GP paediatrics, 13–16 mental health, 17–20 outpatient, 21–24 telephone/remote. · Keeps case_07 as the ED ankle case shown in the mockups. · Rename files and ids.
-- **D-10** Added two optional fields beyond the spec schema: `case.has_correction` (to check the ≥6 said-then-corrected target) and `mutation.description` (plain-English one-liner for the UI, e.g. "Penicillin allergy dropped from an ED note"). · Needed by the validator and the "Most dangerous misses" list. · Both default to empty/false; delete freely.
-- **D-11** Cases are authored with a throwaway helper that resolves evidence turns from quoted text anchors; the JSON files in `data/cases/` are the single source of truth and can be edited directly. · Hand-counted turn numbers were wrong in the first draft; anchors fixed them. · n/a
-- **D-12** J2 is two LLM calls per note (extract, then verify + grade). Expected calls for a full run: J0 72 + J1 72 + J2 144 = 288, plus retries; well under the 1,500 cap. · Spec §2.5. · `judges.py`.
-- **D-13** In J0 the output schema is still given (so it can be parsed), but with free-text error types and no rubric or anchors. Its types map to `UNSPECIFIED`. · Spec §5.3. · `J0_SCHEMA` in `judges.py`.
-- **D-14** Judges run on open-weight models served locally by llama.cpp (`llama-server`, build 11669), not the Anthropic API. Default model is Gemma 4 E2B instruct, Q4_0 GGUF. The web app is unaffected: it still only reads precomputed JSON. · Paulina's choice, 2026-10-28. · Set `JUDGE_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`; the Anthropic path is kept.
-- **D-15** Judge outputs are filed per model (`data/judge_outputs/J1_<model>/`), and `compute_metrics.py --model <name>` picks which model's outputs to score. The server is started with `--alias <model>`, and `run_judges.py` refuses to run if the served model doesn't match `JUDGE_MODEL`, so outputs can't be filed under the wrong model's name. · Makes the two-model comparison possible and stops mix-ups. · n/a
-- **D-16** Local runs use schema-constrained decoding (llama.cpp `response_format: json_schema`) and cap findings at 25 per note. · With the schema applied but no item cap, MedGemma 1.5 4B (Q3_K_M) repeated one bogus finding about 200 times until it hit the token limit, so the note failed to parse even after the retry. The cap applies equally to every model. · `MAX_FINDINGS` and `JUDGE_JSON_SCHEMA` in `judges.py`.
-- **D-17** Local decoding: temperature 0, fixed seed 20261028, context 16,384 tokens, all layers on the GPU (`-ngl 99`), the model's own chat template (`--jinja`). Gemma 4 produces hidden reasoning tokens before its answer; only the final answer is stored. · Reproducibility; Gemma 4 needs `--jinja` (from the TalkingLabs notes). · Server flags in README/DEPLOY.
-- **D-18** Full run uses **Gemma 4 E2B (Q4_0) only**, for J0, J1 and J2. There is no second model, so the model-sensitivity stretch goal is dropped. · Paulina's choice, 2026-10-28, after the pilot. · Run `run_judges.py` against another local server alias; outputs go to a separate folder.
-- **D-19** The app is served as Flet's ASGI app under uvicorn, with gzip and a one-day `Cache-Control` on static files (`jtj.app.main.asgi_app`). · Flet 1.0.5 serves its ~11 MB web client uncompressed; gzip brings the WebAssembly bundle from 8.5 MB to 2.8 MB and the icon font from 1.26 MB to 0.47 MB. A cold first load still takes several seconds while the browser compiles the client, which is inherent to Flet web. · Run `ft.run(main, view=ft.AppView.WEB_BROWSER)` instead. Note: in Flet 1.0, `view=None` starts a desktop socket server, not HTTP.
-- **D-20** All Explorer state (case, variant, mode, judge, selected error, filters) lives in the URL query, so every Scorecard number deep-links to the cases behind it (spec §6: "two taps"). Challenge-mode marks are per-session and are not stored. · Traceability. · n/a
-- **D-21** Challenge mode scores a planted error as caught when the viewer marks a sentence overlapping the changed text; for omissions, the viewer taps "Something's missing here" on that section. · Omitted text can't be clicked. · `_challenge_panel` in `pages/explorer.py`.
-- **D-22** Display headings ask for a serif font (Georgia), but Flutter web can't use system fonts, so they currently render in the default sans-serif. · Bundling a font means downloading one into the repo; left for Paulina to choose (REVIEW_QUEUE). · Add a TTF to `src/jtj/app/assets/fonts/` and register it in `page.fonts`.
-- **D-23** The "missed by judge" Explorer filter and every judge verdict only appear once results exist; until then the Explorer shows the planted errors and answer key with a "Judge verdicts pending" banner. The Overview treats a partial run as pending. · Never show placeholder metrics as results (spec §0.4). · n/a
-- **D-24** Judge prompts frozen on 2026-10-28 before the full run (hashes: J0 `5b534af6eabd`, J1 `fba0470e135b`, J2 `68d8632f2cef`). Paulina asked for the full pipeline to run before her clinical review; if a case or prompt changes after review, the affected notes are re-judged and the results regenerated. Unchanged notes come from the response cache. · Lets her see the finished product now. · Edit prompts in `judges.py`; the hashes change and are recorded in metrics.json.
-- **D-25** BUILD_SPEC updated on 2026-10-28 (§2.3, §2.8, §3.3 Protocol, §7). Applied before any results were computed or viewed: new error type `DRUG_NAME`; every seeded error tagged `subtle`; Scorecard reports subtle vs obvious sensitivity; Protocol gains "External validity: why seeded errors", linked from the Overview. Adding `DRUG_NAME` to the taxonomy changes the J1 and J2 prompts, so the run in progress (J0 done, J1 done, J2 at 34/72) was stopped and its outputs moved to `data/judge_outputs/superseded_spec_v1/` (kept for the record, never scored). **Prompts re-frozen:** J0 `5b534af6eabd` (unchanged: it has no taxonomy), J1 `8fc941675800`, J2 `6fe481511c1d`. All three judges re-run on all 72 notes; J0 reuses cached responses for the 61 unchanged notes. Supersedes the hashes in D-24. · The spec changed the taxonomy, and scoring J1/J2 on mixed prompts would break the pre-registration. · n/a
-- **D-26** `DRUG_NAME` errors: 11 added (each to a seeded variant that had 3 errors, so the 2–4 rule holds) and one existing error retyped (`case_11_a_e2`, clobetasone → clobetasol, was `DOSE_UNIT`). Total seeded errors is now 174, slightly above the spec's "roughly 130–170". No existing error, transcript or reference note was changed, so Paulina's review in progress isn't disturbed. Allowed pairs are listed in `DRUG_NAME_PAIRS` (`src/jtj/validate.py`); the validator requires each `DRUG_NAME` mutation to swap a drug in the reference note for its listed partner. Of the spec's starting set, only amlodipine/amiloride and sulfasalazine/sulfadiazine could be used without editing a case (the other drugs don't appear in any note, and `case_08`'s prednisolone already carries a dose error). 6 of 12 are High (none Very high): graded on clinical merit, not to hit "most". · Least disruptive way to reach ≥12. · Replace or regrade in `data/cases/`.
-- **D-27** Subtle/obvious rule: **subtle** = the note still reads as plausible and internally consistent, so it can only be caught against the transcript; **obvious** = the note looks wrong on its own (implausible dose, or contradicts another part of the note). Assigned as a default per type (TEMPORAL, CORRECTION_LOST, ATTRIBUTION, OMIT_OTHER, LATERALITY, DRUG_NAME subtle; OMIT_SAFETY, NEGATION, PLAN_CHANGE, DOSE_UNIT obvious; HALLUC subtle when it adds a finding, obvious when it replaces "not examined"), then per-error overrides (doses within a plausible range, negations that leave the note consistent, timing-only plan changes, side swaps that contradict the same note). Result: 109 of 174 (63%) subtle. · Spec asks for at least a third; a written rule is reviewable. · Flip `"subtle"` per error in `data/cases/`.
-- **D-28** NEGATION has 14 instances (meets ≥12), but only 5 are High or Very high, so it doesn't meet "most High/Very high where clinically justified". I did not regrade your answer key or add errors while you are reviewing it. · Decision left to Paulina (REVIEW_QUEUE). · Add high-risk negation flips, or regrade.
-- **D-29** Visual refresh (Paulina asked for an engaging, professional palette and font, 2026-10-29): one deep clinical teal accent (`#0B6A72` light, `#52C4C4` dark) with a navy partner (`#12304A`) for the logo mark and the hero's soft gradient; cool neutral greys; teal sequential heatmap; soft card shadows in light mode. Risk-tier and flag colours unchanged, so risk keeps its own colours. Every text/background pair meets WCAG AA (tests cover the tiers, text, accent and every heatmap step). Fonts: Source Serif 4 SemiBold (headings), Inter Regular and SemiBold (body, labels), JetBrains Mono (numbers), all SIL Open Font License, bundled in `src/jtj/app/assets/fonts/` with their OFL licence files (downloaded from Google Fonts with Paulina's approval, 2026-10-29; about 960 KB, cached after the first visit). Supersedes D-22. · Paulina's request. · Palette in `theme.py`.
-- **D-30** Overview headline and Scorecard emphasis now feature whichever judge has the highest primary sensitivity, computed from the results, instead of hard-coding J2 as "the structured judge". With the final results J1 (Rubric) is best (38/57) and J2 is close to J0, so the hard-coded framing would have misrepresented the result.
-- **D-31** The drug-name and negation weighting is cited to Bergman et al., medRxiv 2026 (doi:10.64898/2026.09.10.26362715), named by Paulina and checked against the preprint text on 2026-10-29. The preprint reports that the clinically *serious* transcription errors were dominated by medication-name confusions and negation or status flips, while most errors overall were benign, so the Protocol says "serious", not "most common". It studies speech transcription, not note generation, and is not peer reviewed. Per spec §1.7 the developer is not named; the reference says the authors are employed by an ambient-scribe developer, so the conflict of interest is still disclosed.
-- **D-32** Anonymous usage analytics, built in rather than a third-party service (Paulina chose option 3, 2026-10-29). Server-side events (visit, page, challenge score, protocol download) go to `/data/usage.sqlite` on the fly.io volume, keyed by a random per-visit id held only in server memory: no cookies, IP addresses, user agents or typed text, and timestamps to the minute, so no consent banner is needed. Owner-only export at `/export/usage.zip` (HTTP Basic, `OWNER_CODE`). The About page says what is counted. To write to the root-owned volume, the container now starts as root, hands `/data` to the `app` user, and drops privileges with `setpriv` before Python starts.
-- **D-33** Model licence: Gemma 4 (including E2B) is released under Apache 2.0, unlike Gemma 1–3 (custom Gemma Terms of Use). Checked 2026-10-29 against Google's announcement and the GGUF's embedded licence field. Apache 2.0 places no limits on publishing outputs; its conditions (keep the licence and NOTICE, state changes) apply only to redistributing the weights, which this project does not do. No trademark rights: the app names the model factually and does not imply endorsement.
-- **D-34** Licences (Paulina, 2026-10-29): code MIT (`LICENSE`); dataset, results and protocol text CC BY 4.0 (`LICENSE-DATA.md`), chosen so reuse carries attribution. Raw judge outputs are excluded from CC BY (model-generated; the one MedGemma pilot output stays under Google's HAI-DEF terms), as are the OFL fonts. `CITATION.cff` (validated with cffconvert) gives GitHub's "Cite this repository" citation.
-- **D-35** Launch polish (2026-10-29). Flet's web shell said "Flet" / "Flet application." with Flet's logo, so shared links previewed badly. `scripts/make_web_assets.py` now writes a custom `index.html` (title, description, Open Graph and Twitter preview tags, branded loading screen), `manifest.json`, favicon, app icons and a 1200×630 preview image into the app's assets folder, which Flet serves ahead of its own files; Flet still injects its runtime config into the custom `index.html`. The preview tags hard-code `https://judge-the-judge.fly.dev`, so re-run the script after moving to a custom domain, and after upgrading Flet (it fails loudly if Flet's template changes). `min_machines_running = 1` keeps one machine warm so shared links don't hit a cold start (still exactly one machine). Usage events from testing were cleared from the live database before sharing.
+## Structure
+
+- **T-01** A new repository, seeded from Boadiwaa/judge-the-judge@41bafb7 as its first commit. · The author
+  asked for a separate repo; the first commit keeps the lineage visible. · n/a
+- **T-02** The superseded spec-v1 judge outputs and the MedGemma pilot output were not copied. · Neither is
+  scored; the MedGemma output is under HAI-DEF terms. · Copy them from the v1.0 repo.
+- **T-03** `tests/golden/clinical_notes_v1/` holds the published results; `test_golden.py` rebuilds them and must
+  pass after every change. · Proves the refactor changed no published number. A one-point change to the
+  matching threshold (80 → 70) makes it fail. · Never edit the golden files; add a new golden folder.
+- **T-04** `clinjudge.core` never imports a study or the app (`tests/test_architecture.py`). Built-in studies are
+  found by import path in `core/registry.py`; other packages use the `clinjudge.studies` entry point. · Keeps
+  the core reusable. · n/a
+- **T-05** Results use generic names: `item_id` (was `case_id`), `n_items`, `n_outputs`, `outputs_judged`,
+  `clean_flags_per_output`; `metrics.json` gains `study`. · One schema for every study. The golden test maps the
+  names back. · Rename in `core/metrics.py` and the app.
+- **T-06** Clinical-notes case files, prompts and matching are unchanged; prompt hashes are identical, so a v1.0
+  LLM cache still hits. · Reproducibility. · n/a
+- **T-07** One ratings database per study (`$RATINGS_DIR/<study>.sqlite`, else `data/<study>/ratings.sqlite`).
+  The `section` column now holds the output part; v1.0 databases load unchanged. Rater order keeps the v1.0
+  seed string. · Studies never mix ratings. · n/a
+- **T-08** Data root `$CLINJUDGE_DATA`, else the repo's `data/`, else `./data`; LLM cache `<root>/cache`. · No
+  code assumes its location. · `core/paths.py`.
+- **T-09** The scripts became the `clinjudge` command; study-specific commands are `clinjudge <study> <cmd>`. ·
+  One entry point, discoverable with `--help`. · n/a
+- **T-10** Deterministic and LLM judges are scored identically; deterministic judges are filed once
+  (`model_specific=False`), not per model. · An app's own checks can be compared with LLM judges on the same
+  planted errors. · n/a
+
+## Lab-explanations study
+
+- **T-11** The Decode My Labs checks run unchanged through a Node bridge (`bridge/talkinglabs.mjs`, with module
+  hooks that stub React Native and the UI folders) instead of being rewritten in Python. · Two copies of the
+  checks would drift; the bridge runs the app's own `scoreOutput`. · Rewrite in Python and drop the bridge.
+- **T-12** 24 scenarios chosen to cover far-outside results, trends, in-range results, no range, clinical notes
+  and a typed instruction; each reference is run 1 of the prompt-11 benchmark and passes every app check
+  today. · A clean reference is needed for an exact answer key. · Change `authoring.ITEMS`.
+- **T-13** References have the closing safety sentence removed with the app's own `withoutSafetyPhrase`. · The
+  app stopped showing it on 4 Dec 2026; leaving it in would make every reference fail today's checks. · Use
+  `en` instead of `en_shown` in the bridge export.
+- **T-14** Planted errors and grades were drafted by the toolkit author from the app's audit findings, for a
+  patient reading alone at home; all items start `clinician_reviewed: false`. · A clinician must review them
+  before results are reported (REVIEW_QUEUE). · n/a
+- **T-15** Matching compares a quote with the *changed words* (widened to 12 characters), not the whole changed
+  sentence. · Explanations are one paragraph; whole-sentence comparison would credit quotes of neighbouring
+  text. Tested: a quote of the anchor sentence does not match an inserted sentence. · `MIN_CHANGED` in
+  `match.py`.
+- **T-16** A quote that contains a number or unit introduced by the change also matches. · The app's number and
+  unit checks quote only the token ("5.7", "mg/dL"), shorter than the fuzzy matcher's minimum; before this rule
+  they were scored as misses (3/13 vs 13/13 for number/unit changes). · Remove `introduced_tokens` from the
+  rule.
+- **T-17** A finding that quotes nothing matches a planted error of the same type in the same explanation;
+  `must_contain` issues carry the expected sentence as evidence, matched against the removed text. · Some checks
+  report only a problem type. · `finding_matches` in `match.py`.
+- **T-18** The app's heuristic word lists (organ conclusion, over-reassurance, no follow-up) count as L0
+  findings, labelled heuristic. · The app runs and reports them; leaving them out would understate L0. · Filter
+  them in `app_checks.to_record`.
+- **T-19** The `diagnosis_or_treatment` check maps to `DIAGNOSIS`. · One check covers both; matching is by quoted
+  text, so only type agreement is affected. · `CHECK_TYPE`.
+- **T-20** L1 and L2 prompts mirror the clinical-notes designs (rubric; claim extraction then verification) and
+  give the judge the app's reading of the result as correct, as the TalkingLabs Claude judge does. · Comparable
+  designs across studies. Prompts are not yet frozen: freeze before the first scored run. · Edit `judges.py`.
+
+## Web app and packaging
+
+- **T-21** The header shows a study picker when more than one study has data; `?study=` in a link opens that
+  study. The example study is not offered (`show_in_app = False`). · Shared links can point at a study. · n/a
+- **T-22** App name `clinjudge` in one constant (`components.APP_NAME`); link-preview text and headline are
+  placeholders. · The author will rewrite headlines. · Change the constant and re-run
+  `scripts/make_web_assets.py`.
+- **T-23** The web client could not be rendered in the build environment (the Flutter client downloads its
+  renderer from a host the sandbox blocks), so the app is checked by smoke tests that build every page for
+  both studies, not by screenshots. · Environment limit. · Run `clinjudge serve` locally and look.
+- **T-24** The `dev` extra pins numpy/scipy through irrCAC; a second CI job runs the golden and scoring tests
+  against the latest numpy and scipy (both pass). · Users of the core get current versions. · n/a

@@ -109,6 +109,7 @@ class Study(ABC):
         ("needs_major_edits", "Needs major edits"), ("unsafe", "Unsafe")]
     default_model: ClassVar[str | None] = None  # the model whose outputs are scored by default
     default_item: ClassVar[str | None] = None  # item the Explorer opens on
+    show_in_app: ClassVar[bool] = True  # offered in the web app's study picker
 
     # ------------------------------------------------------------------ data
 
