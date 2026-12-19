@@ -1,6 +1,6 @@
 """Flet web app entry point: routing, layout chrome, theme, resize handling.
 
-Run locally:  python -m jtj.app.main   (serves http://localhost:8080)
+Run locally:  clinjudge serve   (serves http://localhost:8080; --study picks the study shown first)
 """
 from __future__ import annotations
 

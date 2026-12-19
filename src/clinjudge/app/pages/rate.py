@@ -22,7 +22,7 @@ OTHER_TYPE = ("OTHER", "Other / not sure")
 
 def _order(rater_id: int, items: list[str]) -> list[str]:
     out = sorted(items)
-    random.Random(f"jtj-rater-{rater_id}").shuffle(out)
+    random.Random(f"jtj-rater-{rater_id}").shuffle(out)  # seed kept from v1.0 so existing raters keep their order
     return out
 
 

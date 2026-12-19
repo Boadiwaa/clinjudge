@@ -1,4 +1,5 @@
-"""About page: first person, Paulina's voice; reviewed by Paulina on 2026-10-29 (BUILD_SPEC §3.3.6)."""
+"""About page: first person, Paulina's voice. ABOUT, PRIVACY and NEXT were reviewed by Paulina on 2026-10-29
+for Judge the Judge v1.0; TOOLKIT is a draft for her to rewrite (REVIEW_QUEUE)."""
 from __future__ import annotations
 
 import flet as ft
@@ -17,6 +18,15 @@ ABOUT = [
     "This project is small on purpose: 24 synthetic consultations, 174 planted errors, three judge designs, "
     "honest confidence intervals, and a way for clinicians to check the answer key. It is independent, and it "
     "doesn't test any company's product.",
+]
+
+TOOLKIT = [  # draft
+    "This site now runs on clinjudge, an open-source Python toolkit that grew out of that study. Each study "
+    "plugs in its own source, outputs, error types and judges; planted errors, matching, statistics, blinded "
+    "clinician rating and this site are shared.",
+    "Two studies have data so far: AI-style notes written from consultations, and explanations of lab results "
+    "that a small on-device model writes for patients in Decode My Labs, where the app's own rule-based checks "
+    "are measured as a judge alongside LLM judges. Use the study picker at the top of the page to switch.",
 ]
 
 PRIVACY = ("This site counts anonymous usage so I can see how it is used: which pages are viewed, whether the "
@@ -52,6 +62,8 @@ def build(ctx: C.Ctx) -> ft.Control:
     return ft.Column([
         C.eyebrow("About", ctx), C.h1("Why I built this", ctx) if not ctx.narrow else C.h2("Why I built this", ctx),
         C.card(ft.Column([C.body(p, ctx, size=16) for p in ABOUT] + [links], spacing=14), ctx, padding=28),
+        C.card(ft.Column([C.h3("The toolkit", ctx)] + [C.body(p, ctx, size=15) for p in TOOLKIT], spacing=10), ctx,
+               padding=24),
         C.h2("What I'd do next with production data", ctx), nxt,
         C.card(ft.Column([C.h3("Privacy", ctx), C.body(PRIVACY, ctx, size=14, muted=True)], spacing=8), ctx,
                padding=20),
